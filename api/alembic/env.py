@@ -30,7 +30,7 @@ target_metadata = app.models.base.Base.metadata
 
 # Set the database URL in the Alembic config
 jls_extract_var = config
-jls_extract_var.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"])
+jls_extract_var.set_main_option("sqlalchemy.url", app.config.DATABASE_URL)
 
 
 def run_migrations_offline() -> None:
@@ -84,7 +84,12 @@ async def run_async_migrations() -> None:
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
 
-    asyncio.run(run_async_migrations())
+    connectable = config.attributes.get("connection", None)
+
+    if connectable is None:
+        asyncio.run(run_async_migrations())
+    else:
+        do_run_migrations(connectable)
 
 
 if context.is_offline_mode():
