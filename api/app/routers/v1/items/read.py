@@ -17,7 +17,6 @@ from .annotations import item_id_annotation
 from .router import router
 
 
-# TODO check pagination parameters
 @router.get("", status_code=status.HTTP_200_OK)
 def list_items(
     request: Request,
