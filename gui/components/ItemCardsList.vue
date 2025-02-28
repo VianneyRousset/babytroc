@@ -1,9 +1,5 @@
 <script setup lang="ts">
 
-import type { ApiResponse } from '#open-fetch';
-
-type ItemPreview = ApiResponse<'list_items_v1_items_get'>[number];
-
 const props = defineProps<{
   src: PaginatedSource<ItemPreview>,
   target: string,
