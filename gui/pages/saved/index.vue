@@ -2,8 +2,6 @@
 
 import { Bookmark } from 'lucide-vue-next';
 
-const savedItemsStore = useSavedItemsStore();
-
 const main = useTemplateRef<HTMLElement>("main");
 const { height: mainHeaderHeight } = useElementSize(useTemplateRef("main-header"));
 
