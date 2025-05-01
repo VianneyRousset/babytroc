@@ -6,7 +6,7 @@ import type { AsyncStatus } from "@pinia/colada";
 const props = defineProps<{
 	item: Item;
 	itemAsyncStatus: AsyncStatus;
-	me: User;
+	me?: UserPrivate | User;
 	likedItems: Array<Item | ItemPreview>;
 	likedAsyncStatus: AsyncStatus;
 	loanRequests: Array<LoanRequest>;
@@ -26,10 +26,6 @@ const {
 	loanRequests,
 } = toRefs(props);
 
-const { imagesPaths } = useItemImages(item);
-const { isLikedByUser } = useItemLike(item, likedItems);
-const { formatedTargetedAgeMonths } = useItemTargetedAgeMonths(item);
-const { regions, regionsIds } = useItemRegions(item);
 const { isOwnedByUser } = useIsItemOwnedByUser(item, me);
 const { isRequestedByUser } = useItemLoanRequest(item, loanRequests);
 
@@ -68,51 +64,24 @@ async function request(itemId: number) {
   <div class="ItemPresentation">
 
     <!-- Gallery -->
-    <Gallery :images="imagesPaths" />
+    <ItemImagesGallery :item="item" />
 
     <!-- Availability and likes count -->
-    <div class="status">
-      <Availability :available="item.available" />
-      <IconButton @click="toggleItemLike({ itemId: item.id, isLikedByUser })" :active="activeLikeButton">
-        <Counter v-model="item.likes_count">
-          <Heart :class="{ filled: isLikedByUser }" :size="32" :strokeWidth="2" :absoluteStrokeWidth="true" />
-        </Counter>
-      </IconButton>
-
-    </div>
+    <ItemAvailabilityAndLikesCount
+      :item="item" :itemAsyncStatus="itemAsyncStatus"
+      :likedItems="likedItems" :likedAsyncStatus="likedAsyncStatus"
+    />
 
     <!-- Description and details (age and regions)-->
-    <div>
-      <Fold>
-        <template v-slot:title>Description</template>
-        <div class="name">{{ item.name }}</div>
-        <div>{{ item.description }}</div>
-      </Fold>
-      <Fold>
-        <template v-slot:title>Détails</template>
-        <div class="minitable">
-          <div class="label">Âge</div>
-          <div>{{ formatedTargetedAgeMonths }}</div>
-          <div class="label">Régions</div>
-          <ul>
-            <li v-for="region in regions">{{ region.name }}</li>
-          </ul>
-        </div>
-        <RegionsMap :modelValue="regionsIds" />
-      </Fold>
-    </div>
+		<ItemDescriptionAndDetails :item="item" />
 
     <!-- Owner -->
     <NuxtLink v-if="owner" :to="`/${currentTab}/user/${item.owner_id}`" class="reset-link">
       <UserCard :user="owner" />
     </NuxtLink>
 
-    <!-- Request button -->
-    <TextButton v-if="!isOwnedByUser && !isRequestedByUser" aspect="bezel" size="large" color="primary"
-      :loading="requestItemAsyncStatus === 'loading'" @click="request(item.id)">Demander</TextButton>
-    <TextButton v-if="!isOwnedByUser && isRequestedByUser" aspect="outline" size="large" color="neutral"
-      :loading="requestItemAsyncStatus === 'loading'" @click="unrequestItem(item.id)">Annuler la demande</TextButton>
-
+    <!-- Request -->
+		<ItemRequest :item="item" :me="me" :loanRequests="loanRequests"/>
   </div>
 </template>
 
