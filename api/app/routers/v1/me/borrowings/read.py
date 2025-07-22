@@ -10,9 +10,8 @@ from app.schemas.loan.api import LoanApiQuery
 from app.schemas.loan.query import LoanQueryFilter
 from app.schemas.loan.read import LoanRead
 
+from .annotations import loan_id_annotation
 from .router import router
-
-# READ
 
 
 @router.get("", status_code=status.HTTP_200_OK)
@@ -39,3 +38,20 @@ def list_client_borrowings(
     result.set_response_headers(response, request)
 
     return result.data
+
+
+@router.get("/{loan_id}", status_code=status.HTTP_200_OK)
+def get_client_borrowing(
+    client_id: client_id_annotation,
+    loan_id: loan_id_annotation,
+    db: Annotated[Session, Depends(get_db_session)],
+) -> LoanRead:
+    """Get loan where the client is the owner."""
+
+    return services.loan.get_loan(
+        db=db,
+        loan_id=loan_id,
+        query_filter=LoanQueryFilter(
+            owner_id=client_id,
+        ),
+    )
