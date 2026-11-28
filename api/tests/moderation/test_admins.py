@@ -142,12 +142,12 @@ class TestAdmins:
         alice: UserPrivateRead,
         admin_client: AsyncClient,
     ):
-        """Check cannot to delete admin if the user is already an admin."""
+        """Check cannot delete admin if the user is not admin."""
 
         # check alice is not admin
         resp = await admin_client.get(f"/api/v1/moderation/admins/{alice.id}")
         assert resp.status_code == status.HTTP_404_NOT_FOUND
 
-        # admin tries to make admin
+        # admin tries to delete admin
         resp = await admin_client.delete(f"/api/v1/moderation/admins/{alice.id}")
         assert resp.status_code == status.HTTP_404_NOT_FOUND

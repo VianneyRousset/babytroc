@@ -59,7 +59,7 @@ async def get_all_moderators(
                 for moderator in json.loads(cached)
             ]
 
-    stmt = select(User).where(User.moderator.is_(True)).order_by(User.id)
+    stmt = select(User).where(User.moderator).order_by(User.id)
 
     # execute
     res = await db.execute(stmt)
@@ -71,7 +71,7 @@ async def get_all_moderators(
             admin=user.admin,
             moderator=user.moderator,
         )
-        for user in res.unique().all()
+        for user in res.unique().scalars().all()
     ]
 
     # update cache
