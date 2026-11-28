@@ -71,6 +71,23 @@ async def carol_client(
     await c.aclose()
 
 
+@pytest.fixture
+async def admin_client(
+    app: FastAPI,
+    admin: UserPrivateRead,
+    admin_user_data: UserData,
+) -> AsyncGenerator[AsyncClient]:
+    """HTTP client to the app with admin's credentials."""
+
+    c = await login_as_user(
+        client=create_client(app),
+        username=admin_user_data["email"],
+        password=admin_user_data["password"],
+    )
+    yield c
+    await c.aclose()
+
+
 def create_client(
     app: FastAPI,
 ) -> AsyncClient:

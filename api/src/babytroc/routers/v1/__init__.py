@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
-from . import auth, images, items, me, users, utils
+from . import auth, images, items, me, moderation, users, utils
 
-__all__ = ["auth", "items", "me", "users", "utils"]
+__all__ = ["auth", "items", "me", "moderation", "users", "utils"]
 
 
 router = APIRouter()
@@ -20,6 +20,11 @@ router.include_router(
 router.include_router(
     router=me.router,
     prefix="/me",
+)
+
+router.include_router(
+    router=moderation.router,
+    prefix="/moderation",
 )
 
 router.include_router(
