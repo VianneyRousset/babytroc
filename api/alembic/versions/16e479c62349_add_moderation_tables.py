@@ -1,4 +1,4 @@
-"""add report tables
+"""add moderation tables
 
 Revision ID: 16e479c62349
 Revises: 49ba9ac4237e
@@ -9,6 +9,7 @@ from collections.abc import Sequence
 
 import sqlalchemy as sa
 from sqlalchemy import text
+from sqlalchemy.dialects.postgresql import JSONB
 
 from alembic import op
 
@@ -20,20 +21,20 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
-    create_report_table()
+    create_moderation_report_table()
 
 
 def downgrade() -> None:
-    drop_report_table()
+    drop_moderation_report_table()
 
 
-def create_report_table():
+def create_moderation_report_table():
     op.create_table(
-        "report",
+        "moderation_report",
         sa.Column("description", sa.String(), nullable=False),
         sa.Column(
             "report_type",
-            sa.Enum("user", "item", "chat", name="reporttype"),
+            sa.Enum("user", "item", "chat", name="moderation_report_type"),
             nullable=False,
         ),
         sa.Column("created_by", sa.Integer(), nullable=True),
@@ -43,8 +44,16 @@ def create_report_table():
             server_default=sa.text("now()"),
             nullable=False,
         ),
-        sa.Column("saved_info", sa.String(), nullable=False),
-        sa.Column("context", sa.String(), nullable=False),
+        sa.Column(
+            "saved_info",
+            JSONB(astext_type=sa.Text()),
+            nullable=False,
+        ),
+        sa.Column(
+            "context",
+            JSONB(astext_type=sa.Text()),
+            nullable=False,
+        ),
         sa.Column(
             "id",
             sa.Integer(),
@@ -60,11 +69,16 @@ def create_report_table():
         ),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f("ix_report_id"), "report", ["id"], unique=False)
+    op.create_index(
+        op.f("ix_moderation_report_id"),
+        "moderation_report",
+        ["id"],
+        unique=False,
+    )
 
 
-def drop_report_table():
-    op.drop_index(op.f("ix_report_id"), table_name="report")
-    op.drop_table("report")
+def drop_moderation_report_table():
+    op.drop_index(op.f("ix_moderation_report_id"), table_name="moderation_report")
+    op.drop_table("moderation_report")
 
-    op.execute(text("DROP TYPE reporttype"))
+    op.execute(text("DROP TYPE moderation_report_type"))

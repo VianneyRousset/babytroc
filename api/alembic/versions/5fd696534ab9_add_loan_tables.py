@@ -104,7 +104,7 @@ def drop_loan_table():
     op.drop_index(op.f("ix_loan_id"), table_name="loan")
     op.drop_index(op.f("ix_loan_during"), table_name="loan")
     op.drop_table("loan")
-    op.execute(text("DROP TYPE loanrequeststate"))
+    op.execute(text("DROP TYPE loan_request_state"))
 
 
 def create_loan_request_table():
@@ -120,7 +120,7 @@ def create_loan_request_table():
                 "accepted",
                 "rejected",
                 "executed",
-                name="loanrequeststate",
+                name="loan_request_state",
             ),
             nullable=False,
         ),

@@ -99,7 +99,7 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
     )
 
     message_type: Mapped[ChatMessageType] = mapped_column(
-        Enum(ChatMessageType),
+        Enum(ChatMessageType, name="chat_message_type"),
         default=ChatMessageType.text,
     )
 

@@ -298,7 +298,7 @@ def as_sql_values(messages: list[SendChatMessage]) -> Values:
                 i,
                 sqlcast(msg.chat_id.item_id, Integer),
                 sqlcast(msg.chat_id.borrower_id, Integer),
-                sqlcast(msg.type, Enum(ChatMessageType)),
+                sqlcast(msg.type, Enum(ChatMessageType, name="chat_message_type")),
                 sqlcast(msg.sender_id, Integer),
                 sqlcast(msg.text, Text),
                 sqlcast(msg.loan_request_id, Integer),
