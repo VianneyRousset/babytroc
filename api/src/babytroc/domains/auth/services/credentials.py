@@ -35,6 +35,8 @@ async def login_user(
         user_id=user.id,
         validated=user.validated,
         config=config,
+        admin=user.admin,
+        moderator=user.moderator,
     )
 
 
@@ -64,6 +66,8 @@ async def refresh_user_credentials(
         validated=user.validated,
         config=config,
         refresh_token=refresh_token,
+        admin=user.admin,
+        moderator=user.moderator,
     )
 
 
@@ -75,6 +79,8 @@ async def create_user_credentials(
     config: AuthConfig,
     refresh_token: str | None = None,
     access_token: str | None = None,
+    admin: bool = False,
+    moderator: bool = False,
 ) -> UserCredentials:
     """Creates new credentials for user with `user_id`.
 
@@ -96,6 +102,8 @@ async def create_user_credentials(
             user_id=user_id,
             config=config,
             validated=validated,
+            admin=admin,
+            moderator=moderator,
         )
 
     await clean_user_refresh_tokens(

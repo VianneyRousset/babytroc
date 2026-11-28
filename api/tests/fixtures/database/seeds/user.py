@@ -4,8 +4,9 @@ import random
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from babytroc.domains.moderation import services as moderation_services
+from babytroc.domains.user import services as user_services
 from babytroc.domains.user.schemas.create import UserCreate
-from babytroc.domains.user.services import create_many_users_without_validation
 from babytroc.shared.hash import HashedStr
 from tests.fixtures.database.infrastructure.chain import SeedContext
 from tests.utils import random_str
@@ -14,16 +15,24 @@ _BASELINE_USERS = [
     UserCreate(name="alice", email="alice@babytroc.ch", password="password-Alice-42"),
     UserCreate(name="bob", email="bob@babytroc.ch", password="password-Bob-42"),
     UserCreate(name="carol", email="carol@babytroc.ch", password="password-Carol-42"),
+    UserCreate(name="admin", email="admin@babytroc.ch", password="password-Admin-42"),
 ]
 
 
 async def seed_baseline_users(db: AsyncSession, ctx: SeedContext) -> None:
-    """Insert alice, bob, carol with `validated=True`."""
+    """Insert alice, bob, carol and admin with `validated=True`."""
     del ctx
-    await create_many_users_without_validation(
+    await user_services.create_many_users_without_validation(
         db=db,
         user_creates=_BASELINE_USERS,
         validated=True,
+    )
+
+    # make the admin
+    admin = await user_services.get_user_by_email_private(db, "admin@babytroc.ch")
+    await moderation_services.create_admin(
+        db=db,
+        user_id=admin.id,
     )
 
 
@@ -46,7 +55,7 @@ async def seed_many_users(db: AsyncSession, ctx: SeedContext) -> None:
         for _ in range(n)
     ]
 
-    await create_many_users_without_validation(
+    await user_services.create_many_users_without_validation(
         db=db,
         user_creates=user_creates,
         validated=True,

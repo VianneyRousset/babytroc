@@ -48,6 +48,17 @@ def carol_user_data() -> UserData:
     }
 
 
+@pytest.fixture(scope="session")
+def admin_user_data() -> UserData:
+    """Admin user data."""
+
+    return {
+        "name": "admin",
+        "email": "admin@babytroc.ch",
+        "password": "password-Admin-42",
+    }
+
+
 @pytest.fixture
 async def alice(
     database_sessionmaker: async_sessionmaker,
@@ -84,6 +95,19 @@ async def carol(
         return await user_services.get_user_by_email_private(
             session,
             "carol@babytroc.ch",
+        )
+
+
+@pytest.fixture
+async def admin(
+    database_sessionmaker: async_sessionmaker,
+) -> UserPrivateRead:
+    """Fetches the pre-seeded admin user."""
+
+    async with database_sessionmaker.begin() as session:
+        return await user_services.get_user_by_email_private(
+            session,
+            "admin@babytroc.ch",
         )
 
 

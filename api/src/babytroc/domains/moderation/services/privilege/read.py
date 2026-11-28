@@ -2,8 +2,13 @@ import json
 from typing import TYPE_CHECKING
 
 from sqlalchemy import select
+from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from babytroc.domains.moderation.errors import (
+    AdminNotFoundError,
+    ModeratorNotFoundError,
+)
 from babytroc.domains.moderation.schemas.read import ModerationPrivilegeRead
 from babytroc.domains.user.models import User
 from babytroc.infrastructure.cache_keys import (
@@ -22,8 +27,12 @@ async def get_moderator(
 ) -> ModerationPrivilegeRead:
     """Get moderator by id."""
 
-    stmt = select(User).where(User.moderator & User.id == user_id)
-    user = (await db.execute(stmt)).unique().scalars().one()
+    try:
+        stmt = select(User).where(User.moderator & (User.id == user_id))
+        user = (await db.execute(stmt)).unique().scalars().one()
+
+    except NoResultFound as error:
+        raise ModeratorNotFoundError({"user_id": user_id}) from error
 
     return ModerationPrivilegeRead(
         user_id=user.id,
@@ -82,8 +91,12 @@ async def get_admin(
 ) -> ModerationPrivilegeRead:
     """Get admin by id."""
 
-    stmt = select(User).where(User.admin & User.id == user_id)
-    user = (await db.execute(stmt)).unique().scalars().one()
+    try:
+        stmt = select(User).where(User.admin & (User.id == user_id))
+        user = (await db.execute(stmt)).unique().scalars().one()
+
+    except NoResultFound as error:
+        raise AdminNotFoundError({"user_id": user_id}) from error
 
     return ModerationPrivilegeRead(
         user_id=user.id,
