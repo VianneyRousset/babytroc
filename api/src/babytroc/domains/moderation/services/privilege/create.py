@@ -42,54 +42,54 @@ async def create_many_moderators(
 
     stmt = (
         update(User)
-        .where(User.id.in_(user_ids))
-        .values(moderator=False)
+        .where(User.id.in_(user_ids) & ~User.moderator)
+        .values(moderator=True)
         .returning(User)
     )
 
     async with db.begin_nested() as nested_session:
         res = await db.execute(stmt)
-        users = res.unique().all()
+        users = res.unique().scalars().all()
+
+        if len(users) == len(user_ids):
+            if cache:
+                for user_id in user_ids:
+                    await invalidate_privilege(cache, user_id=user_id)
+
+            return [
+                ModerationPrivilegeRead(
+                    user_id=user.id,
+                    name=user.name,
+                    email=user.email,
+                    admin=user.admin,
+                    moderator=user.moderator,
+                )
+                for user in users
+            ]
 
         # if the number of updated users does not match the query, it means either:
         # 1. some of the users do not exist
         # 2. some of the users are already moderator
         # 3. unexpected error
-        if len(users) != len(user_ids):
-            await nested_session.rollback()
+        await nested_session.rollback()
 
-            # checking missing users (1.)
-            read_users = await get_many_users_private(
-                db=db,
-                user_ids=set(user_ids),
-            )
+    # checking missing users (1.)
+    read_users = await get_many_users_private(
+        db=db,
+        user_ids=set(user_ids),
+    )
 
-            # check if any user is already moderator (2.)
-            for user in read_users:
-                if user.moderator:
-                    raise ModeratorAlreadyExistsError(user_id=user.id)
+    # check if any user is already moderator (2.)
+    for user in read_users:
+        if user.moderator:
+            raise ModeratorAlreadyExistsError(user_id=user.id)
 
-            # unexpected error (3.)
-            msg = (
-                "The number of updated users does not match the number of given unique "
-                " user ids. Unexpected reason."
-            )
-            raise RuntimeError(msg)
-
-        if cache:
-            for user_id in user_ids:
-                await invalidate_privilege(cache, user_id=user_id)
-
-        return [
-            ModerationPrivilegeRead(
-                user_id=user.id,
-                name=user.name,
-                email=user.email,
-                admin=user.admin,
-                moderator=user.moderator,
-            )
-            for user in users
-        ]
+    # unexpected error (3.)
+    msg = (
+        "The number of updated users does not match the number of given unique "
+        " user ids. Unexpected reason."
+    )
+    raise RuntimeError(msg)
 
 
 async def create_admin(
@@ -142,12 +142,11 @@ async def create_many_admins(
                 for user in users
             ]
 
+        # if the number of updated users does not match the query, it means either:
+        # 1. some of the users do not exist
+        # 2. some of the users are already admin
+        # 3. unexpected error
         await nested_session.rollback()
-
-    # if the number of updated users does not match the query, it means either:
-    # 1. some of the users do not exist
-    # 2. some of the users are already admin
-    # 3. unexpected error
 
     # checking missing users (1.)
     read_users = await get_many_users_private(

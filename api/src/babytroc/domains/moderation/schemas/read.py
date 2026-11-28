@@ -7,5 +7,5 @@ class ModerationPrivilegeRead(ReadBase):
     user_id: int
     name: str
     email: EmailStr
-    moderator: bool
     admin: bool
+    moderator: bool
