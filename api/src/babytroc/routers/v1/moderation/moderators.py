@@ -52,7 +52,7 @@ async def create_moderator(
     )
 
 
-@router.post("/{user_id}", status_code=status.HTTP_200_OK)
+@router.delete("/{user_id}", status_code=status.HTTP_200_OK)
 async def delete_moderator(
     user_id: user_id_annotation,
     db: Annotated[AsyncSession, Depends(get_db_session)],
