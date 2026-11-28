@@ -8,6 +8,7 @@ from babytroc.domains.user.schemas.private import UserPrivateRead
 class TestAdmins:
     """
     Test admins CRUD.
+    - Read admin should not work if the client is not admin.
     - Created admin should appear in the list of all admins.
     - Creation should not work if the client is not admin.
     - Creation should not work if the user does not exist.
@@ -66,7 +67,19 @@ class TestAdmins:
         alice_client: AsyncClient,
         bob_client: AsyncClient,
     ):
-        """Check unauthorized to create/delete admin if not admin."""
+        """Check unauthorized to read/create/delete admin if not admin."""
+
+        # alice tries to read the list of all admins
+        resp = await alice_client.get("/api/v1/moderation/admins")
+        assert resp.status_code == status.HTTP_401_UNAUTHORIZED
+
+        # alice tries to read if bob is admin
+        resp = await alice_client.get(f"/api/v1/moderation/admins/{bob.id}")
+        assert resp.status_code == status.HTTP_401_UNAUTHORIZED
+
+        # alice tries to read if admin is admin
+        resp = await alice_client.get(f"/api/v1/moderation/admins/{admin.id}")
+        assert resp.status_code == status.HTTP_401_UNAUTHORIZED
 
         # alice tries to make bob admin
         resp = await alice_client.post(f"/api/v1/moderation/admins/{bob.id}")
