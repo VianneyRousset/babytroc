@@ -49,7 +49,7 @@ class LoanRequest(IntegerIdentifier, CreationDate, Base):
         index=True,
     )
     state: Mapped[LoanRequestState] = mapped_column(
-        Enum(LoanRequestState),
+        Enum(LoanRequestState, name="loan_request_state"),
         default=LoanRequestState.pending,
     )
     item: Mapped["Item"] = relationship(

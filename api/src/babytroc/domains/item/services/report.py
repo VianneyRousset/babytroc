@@ -1,5 +1,3 @@
-import json
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from babytroc.domains.item.services.read import get_item
@@ -30,23 +28,20 @@ async def report_item(
     item = await get_item(db=db, item_id=item_id)
 
     # snapshot item state
-    saved_info = json.dumps(
-        {
-            "id": item.id,
-            "name": item.name,
-            "description": item.description,
-            "targeted_age_months": str(item.targeted_age_months),
-            "owner": {
-                "id": item.owner.id,
-                "name": item.owner.name,
-            },
-            "region_ids": sorted(item.region_ids),
-            "image_names": item.image_names,
-            "available": item.available,
-            "likes_count": item.likes_count,
+    saved_info = {
+        "id": item.id,
+        "name": item.name,
+        "description": item.description,
+        "targeted_age_months": str(item.targeted_age_months),
+        "owner": {
+            "id": item.owner.id,
+            "name": item.owner.name,
         },
-        ensure_ascii=False,
-    )
+        "region_ids": sorted(item.region_ids),
+        "image_names": item.image_names,
+        "available": item.available,
+        "likes_count": item.likes_count,
+    }
 
     # create report
     report = ModerationReport(

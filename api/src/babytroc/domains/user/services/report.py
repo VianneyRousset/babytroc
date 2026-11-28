@@ -1,5 +1,3 @@
-import json
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from babytroc.domains.moderation.enums import ModerationReportType
@@ -30,19 +28,16 @@ async def report_user(
     user = await get_user_private(db=db, user_id=user_id)
 
     # snapshot user state
-    saved_info = json.dumps(
-        {
-            "id": user.id,
-            "name": user.name,
-            "email": user.email,
-            "avatar_seed": user.avatar_seed,
-            "stars_count": user.stars_count,
-            "items_count": user.items_count,
-            "likes_count": user.likes_count,
-            "validated": user.validated,
-        },
-        ensure_ascii=False,
-    )
+    saved_info = {
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "avatar_seed": user.avatar_seed,
+        "stars_count": user.stars_count,
+        "items_count": user.items_count,
+        "likes_count": user.likes_count,
+        "validated": user.validated,
+    }
 
     # create report
     report = ModerationReport(
@@ -52,6 +47,7 @@ async def report_user(
         saved_info=saved_info,
         context=report_create.context,
     )
+
     db.add(report)
     await db.flush()
     await db.refresh(report)

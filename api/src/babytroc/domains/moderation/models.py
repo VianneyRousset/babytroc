@@ -22,7 +22,7 @@ class ModerationReport(IntegerIdentifier, CreationDate, Base):
     )
 
     report_type: Mapped[ModerationReportType] = mapped_column(
-        Enum(ModerationReportType),
+        Enum(ModerationReportType, name="moderation_report_type"),
     )
 
     created_by: Mapped[int] = mapped_column(
@@ -35,10 +35,6 @@ class ModerationReport(IntegerIdentifier, CreationDate, Base):
         nullable=True,
     )
 
-    saved_info: Mapped[dict] = mapped_column(
-        JSONB,
-    )
+    saved_info: Mapped[dict] = mapped_column(JSONB)
 
-    context: Mapped[dict] = mapped_column(
-        JSONB,
-    )
+    context: Mapped[dict] = mapped_column(JSONB)

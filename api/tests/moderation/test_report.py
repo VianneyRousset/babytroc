@@ -1,5 +1,3 @@
-import json
-
 import pytest
 from fastapi import status
 from httpx import AsyncClient
@@ -45,9 +43,8 @@ class TestReportUser:
             report = reports[-1]
             assert report.description == "Inappropriate behavior"
             assert report.context == {"chat_id": "42-77"}
-            info = json.loads(report.saved_info)
-            assert info["name"] == bob.name
-            assert info["email"] == bob.email
+            assert report.saved_info["name"] == bob.name
+            assert report.saved_info["email"] == bob.email
 
     async def test_report_user_snapshot_preserved(
         self,
@@ -61,7 +58,7 @@ class TestReportUser:
 
         resp = await alice_client.post(
             f"/api/v1/users/{bob.id}/report",
-            json={"message": "Bad content", "context": "Profile"},
+            json={"message": "Bad content", "context": {"user_id": bob.id}},
         )
         assert resp.status_code == status.HTTP_201_CREATED
 
@@ -74,7 +71,7 @@ class TestReportUser:
 
         # verify snapshot still has original name
         async with database_sessionmaker.begin() as session:
-            reports = (
+            report = (
                 (
                     await session.execute(
                         select(ModerationReport).where(
@@ -83,11 +80,10 @@ class TestReportUser:
                     )
                 )
                 .scalars()
-                .all()
+                .one()
             )
-            report = reports[-1]
-            info = json.loads(report.saved_info)
-            assert info["name"] == original_name
+
+            assert report.saved_info["name"] == original_name
 
     async def test_report_non_existent_user(
         self,
@@ -131,7 +127,7 @@ class TestReportItem:
         assert resp.status_code == status.HTTP_201_CREATED
 
         async with database_sessionmaker.begin() as session:
-            reports = (
+            report = (
                 (
                     await session.execute(
                         select(ModerationReport).where(
@@ -140,16 +136,13 @@ class TestReportItem:
                     )
                 )
                 .scalars()
-                .all()
+                .one()
             )
-            assert len(reports) >= 1
-            report = reports[-1]
-            info = json.loads(report.saved_info)
-            assert info["id"] == item.id
-            assert info["name"] == item.name
-            assert info["description"] == item.description
-            assert "owner" in info
-            assert info["owner"]["id"] == item.owner.id
+            assert report.saved_info["id"] == item.id
+            assert report.saved_info["name"] == item.name
+            assert report.saved_info["description"] == item.description
+            assert "owner" in report.saved_info
+            assert report.saved_info["owner"]["id"] == item.owner.id
 
     async def test_report_non_existent_item(
         self,
@@ -157,7 +150,7 @@ class TestReportItem:
     ):
         resp = await alice_client.post(
             "/api/v1/items/999999/report",
-            json={"message": "test", "context": "test"},
+            json={"message": "test", "context": {"test": "test"}},
         )
         assert resp.status_code == status.HTTP_404_NOT_FOUND
 
@@ -168,7 +161,7 @@ class TestReportItem:
     ):
         resp = await client.post(
             f"/api/v1/items/{bob_items[0].id}/report",
-            json={"message": "test", "context": "test"},
+            json={"message": "test", "context": {"test": "test"}},
         )
         assert resp.status_code == status.HTTP_401_UNAUTHORIZED
 
@@ -187,12 +180,12 @@ class TestReportChat:
 
         resp = await alice_client.post(
             f"/api/v1/me/chats/{chat_id}/report",
-            json={"message": "Harassment", "context": {"chat_id": chat_id}},
+            json={"message": "Harassment", "context": {"chat_id": str(chat_id)}},
         )
         assert resp.status_code == status.HTTP_201_CREATED
 
         async with database_sessionmaker.begin() as session:
-            reports = (
+            report = (
                 (
                     await session.execute(
                         select(ModerationReport).where(
@@ -201,16 +194,13 @@ class TestReportChat:
                     )
                 )
                 .scalars()
-                .all()
+                .one()
             )
-            assert len(reports) >= 1
-            report = reports[-1]
-            info = json.loads(report.saved_info)
-            assert "messages" in info
-            assert len(info["messages"]) >= 1
-            assert "owner" in info
-            assert "borrower" in info
-            assert "item" in info
+            assert "messages" in report.saved_info
+            assert len(report.saved_info["messages"]) >= 1
+            assert "owner" in report.saved_info
+            assert "borrower" in report.saved_info
+            assert "item" in report.saved_info
 
     async def test_report_chat_not_member(
         self,

@@ -1,4 +1,3 @@
-import json
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -51,35 +50,32 @@ async def report_chat(
     messages = messages_result.data
 
     # snapshot chat state
-    saved_info = json.dumps(
-        {
-            "chat_id": str(chat.id),
-            "item": {
-                "id": chat.item.id,
-                "name": chat.item.name,
-            },
-            "owner": {
-                "id": chat.owner.id,
-                "name": chat.owner.name,
-            },
-            "borrower": {
-                "id": chat.borrower.id,
-                "name": chat.borrower.name,
-            },
-            "messages": [
-                {
-                    "id": msg.id,
-                    "sender_id": msg.sender_id,
-                    "text": msg.text,
-                    "message_type": msg.message_type.name,
-                    "creation_date": str(msg.creation_date),
-                    "seen": msg.seen,
-                }
-                for msg in messages
-            ],
+    saved_info = {
+        "chat_id": str(chat.id),
+        "item": {
+            "id": chat.item.id,
+            "name": chat.item.name,
         },
-        ensure_ascii=False,
-    )
+        "owner": {
+            "id": chat.owner.id,
+            "name": chat.owner.name,
+        },
+        "borrower": {
+            "id": chat.borrower.id,
+            "name": chat.borrower.name,
+        },
+        "messages": [
+            {
+                "id": msg.id,
+                "sender_id": msg.sender_id,
+                "text": msg.text,
+                "message_type": msg.message_type.name,
+                "creation_date": str(msg.creation_date),
+                "seen": msg.seen,
+            }
+            for msg in messages
+        ],
+    }
 
     # create report
     report = ModerationReport(

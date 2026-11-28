@@ -71,7 +71,7 @@ def create_chat_message_table():
                 "loan_ended",
                 "item_not_available",
                 "item_available",
-                name="chatmessagetype",
+                name="chat_message_type",
             ),
             nullable=False,
         ),
@@ -148,4 +148,4 @@ def create_chat_message_table():
 def drop_chat_message_table():
     op.drop_index(op.f("ix_chat_message_id"), table_name="chat_message")
     op.drop_table("chat_message")
-    op.execute(text("DROP TYPE chatmessagetype"))
+    op.execute(text("DROP TYPE chat_message_type"))
