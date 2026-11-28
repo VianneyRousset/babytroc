@@ -14,7 +14,7 @@ from babytroc.routers.v1.users.annotations import user_id_annotation
 router = APIRouter()
 
 
-@router.get("/", status_code=status.HTTP_200_OK)
+@router.get("", status_code=status.HTTP_200_OK)
 async def list_all_moderators(
     db: Annotated[AsyncSession, Depends(get_db_session)],
     client_id: client_id_annotation_admin,

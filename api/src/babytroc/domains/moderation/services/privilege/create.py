@@ -126,42 +126,43 @@ async def create_many_admins(
         res = await db.execute(stmt)
         users = res.unique().scalars().all()
 
-        # if the number of updated users does not match the query, it means either:
-        # 1. some of the users do not exist
-        # 2. some of the users are already admin
-        # 3. unexpected error
-        if len(users) != len(user_ids):
-            await nested_session.rollback()
+        if len(users) == len(user_ids):
+            if cache:
+                for user_id in user_ids:
+                    await invalidate_privilege(cache, user_id=user_id)
 
-            # checking missing users (1.)
-            read_users = await get_many_users_private(
-                db=db,
-                user_ids=set(user_ids),
-            )
+            return [
+                ModerationPrivilegeRead(
+                    user_id=user.id,
+                    name=user.name,
+                    email=user.email,
+                    admin=user.admin,
+                    moderator=user.moderator,
+                )
+                for user in users
+            ]
 
-            # check if any user is already admin (2.)
-            for user in read_users:
-                if user.admin:
-                    raise AdminAlreadyExistsError(user_id=user.id)
+        await nested_session.rollback()
 
-            # unexpected error (3.)
-            msg = (
-                "The number of updated users does not match the number of given unique "
-                " user ids. Unexpected reason."
-            )
-            raise RuntimeError(msg)
+    # if the number of updated users does not match the query, it means either:
+    # 1. some of the users do not exist
+    # 2. some of the users are already admin
+    # 3. unexpected error
 
-        if cache:
-            for user_id in user_ids:
-                await invalidate_privilege(cache, user_id=user_id)
+    # checking missing users (1.)
+    read_users = await get_many_users_private(
+        db=db,
+        user_ids=set(user_ids),
+    )
 
-        return [
-            ModerationPrivilegeRead(
-                user_id=user.id,
-                name=user.name,
-                email=user.email,
-                admin=user.admin,
-                moderator=user.moderator,
-            )
-            for user in users
-        ]
+    # check if any user is already admin (2.)
+    for user in read_users:
+        if user.admin:
+            raise AdminAlreadyExistsError(user_id=user.id)
+
+    # unexpected error (3.)
+    msg = (
+        "The number of updated users does not match the number of given unique "
+        " user ids. Unexpected reason."
+    )
+    raise RuntimeError(msg)
