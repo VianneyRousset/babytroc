@@ -1,10 +1,10 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from babytroc.domains.item.services.read import get_item
-from babytroc.domains.moderation.enums import ModerationReportType
-from babytroc.domains.moderation.events import ModerationReportCreated
-from babytroc.domains.moderation.models import ModerationReport
-from babytroc.domains.moderation.schemas.create import ModerationReportCreate
+from babytroc.domains.moderation.enums import ModerationReportingType
+from babytroc.domains.moderation.events import ModerationReportingCreated
+from babytroc.domains.moderation.models import ModerationReporting
+from babytroc.domains.moderation.schemas.create import ModerationReportingCreate
 from babytroc.infrastructure.events import emit
 
 
@@ -12,13 +12,13 @@ async def report_item(
     db: AsyncSession,
     item_id: int,
     reported_by_user_id: int,
-    report_create: ModerationReportCreate,
+    reporting_create: ModerationReportingCreate,
     *,
     email_client=None,
     app_name: str = "",
     moderator_email: str = "",
 ) -> None:
-    """Create a report for the item with `item_id`.
+    """Create a moderation reporting for the item with `item_id`.
 
     Snapshots the item's current state so evidence is preserved
     even if the item is later modified.
@@ -43,16 +43,16 @@ async def report_item(
         "likes_count": item.likes_count,
     }
 
-    # create report
-    report = ModerationReport(
-        description=report_create.message,
-        report_type=ModerationReportType.item,
+    # create reporting
+    reporting = ModerationReporting(
+        description=reporting_create.message,
+        reporting_type=ModerationReportingType.item,
         created_by=reported_by_user_id,
         saved_info=saved_info,
-        context=report_create.context,
+        context=reporting_create.context,
     )
-    db.add(report)
+    db.add(reporting)
     await db.flush()
-    await db.refresh(report)
+    await db.refresh(reporting)
 
-    await emit(db, ModerationReportCreated.from_report(report))
+    await emit(db, ModerationReportingCreated.from_report(reporting))

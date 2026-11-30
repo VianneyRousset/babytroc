@@ -12,7 +12,7 @@ class PrivilegeError(ApiError):
     """Exception related to priviledge."""
 
 
-class ModerationReportError(ApiError):
+class ModerationReportingError(ApiError):
     """Exception related to moderation reports."""
 
 
@@ -53,6 +53,18 @@ class ModeratorNotFoundError(PrivilegeError, NotFoundError):
 
         super().__init__(
             datatype="moderator",
+            key=key,
+            **kwargs,
+        )
+
+
+class ModerationReportingNotFoundError(ModerationReportingError, NotFoundError):
+    """Exception related to non-existing moderation reporting."""
+
+    def __init__(self, key: Mapping[str, Any], **kwargs):
+
+        super().__init__(
+            datatype="moderation_reporting",
             key=key,
             **kwargs,
         )

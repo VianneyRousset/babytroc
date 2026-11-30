@@ -1,5 +1,9 @@
+from datetime import datetime
+
 from pydantic import EmailStr
 
+from babytroc.domains.moderation.enums import ModerationReportingType
+from babytroc.domains.user.schemas.preview import UserPreviewRead
 from babytroc.shared.schemas import ReadBase
 
 
@@ -9,3 +13,12 @@ class ModerationPrivilegeRead(ReadBase):
     email: EmailStr
     admin: bool
     moderator: bool
+
+
+class ModerationReportingRead(ReadBase):
+    description: str
+    reporting_type: ModerationReportingType
+    reporter: UserPreviewRead
+    creation_date: datetime
+    saved_info: dict
+    context: dict

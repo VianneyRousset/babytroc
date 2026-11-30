@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from babytroc.domains.chat import services as chat_services
 from babytroc.domains.chat.schemas.base import ChatId
 from babytroc.domains.chat.schemas.query import ChatReadQueryFilter
-from babytroc.domains.moderation.schemas.create import ModerationReportCreate
+from babytroc.domains.moderation.schemas.create import ModerationReportingCreate
 from babytroc.infrastructure.database import get_db_session
 from babytroc.routers.v1.auth import client_id_annotation
 
@@ -21,9 +21,9 @@ from .router import router
 async def report_client_chat(
     client_id: client_id_annotation,
     chat_id: chat_id_annotation,
-    report_create: Annotated[
-        ModerationReportCreate,
-        Body(title="Report fields."),
+    reporting_create: Annotated[
+        ModerationReportingCreate,
+        Body(title="Reporting fields."),
     ],
     db: Annotated[AsyncSession, Depends(get_db_session)],
 ):
@@ -36,5 +36,5 @@ async def report_client_chat(
         chat_id=parsed_chat_id,
         query_filter=ChatReadQueryFilter(member_id=client_id),
         reported_by_user_id=client_id,
-        report_create=report_create,
+        reporting_create=reporting_create,
     )
