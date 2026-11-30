@@ -51,10 +51,3 @@ class BackgroundTaskManager:
             await asyncio.gather(*self._tasks, return_exceptions=True)
 
             raise
-
-
-def get_background_task_manager() -> BackgroundTaskManager:
-    return _background_task_manager
-
-
-_background_task_manager = BackgroundTaskManager()
