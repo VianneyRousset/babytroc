@@ -1,8 +1,15 @@
 import logging
+import inspect
+import functools
 from collections import defaultdict
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Any
+
+from fastapi_mail import FastMail
+
+from .config import Config
+from .tasks import BackgroundTaskManager
 
 logger = logging.getLogger(__name__)
 
@@ -15,7 +22,43 @@ class _Registration:
     critical: bool
 
 
+class UnintializedEventManagementError(RuntimeError):
+    def __init__(self):
+        super().__init__("Uninitialized event management.")
+
+
 _handlers: dict[type, list[_Registration]] = defaultdict(list)
+_background_task_manager = BackgroundTaskManager()
+
+
+async def init_event_management(
+    config: Config,
+    email_client: FastMail,
+):
+    """Prepare the event management dependencies injection."""
+
+    injected_arguments = {
+        "config": (Config, config),
+        "email_client": (FastMail, email_client),
+        "background_task_manager": (BackgroundTaskManager, _background_task_manager),
+    }
+
+    for key, handler in _handlers.items():
+        kwargs = {
+            p.name: injected_arguments[p.name][1]
+            for p in inspect.signature(handler).parameters
+            if p.name in injected_arguments
+            and p.kind != inspect.Parameter.POSITIONAL_ONLY
+            and p.annotation is injected_arguments[p.name][0]
+        }
+
+        _handlers[key] = functools.partial(handler, **kwargs)
+
+
+async def shutdown_event_management():
+    """Shutdown the event management."""
+
+    await _background_task_manager.shutdown()
 
 
 def on(event_type: type, *, critical: bool = True):
@@ -34,6 +77,7 @@ async def emit(db: Any, event: object) -> None:
     Critical handlers propagate exceptions (rolling back the transaction).
     Non-critical handlers log and swallow exceptions.
     """
+
     for reg in _handlers[type(event)]:
         if reg.critical:
             await reg.handler(db, event)
