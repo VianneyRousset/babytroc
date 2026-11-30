@@ -1,4 +1,3 @@
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from babytroc.domains.chat.schemas.base import ChatId
@@ -8,10 +7,10 @@ from babytroc.domains.chat.schemas.query import (
 )
 from babytroc.domains.chat.services.chat.read import get_chat
 from babytroc.domains.chat.services.message.read import list_messages
-from babytroc.domains.moderation.enums import ModerationReportType
-from babytroc.domains.moderation.events import ModerationReportCreated
-from babytroc.domains.moderation.models import ModerationReport
-from babytroc.domains.moderation.schemas.create import ModerationReportCreate
+from babytroc.domains.moderation.enums import ModerationReportingType
+from babytroc.domains.moderation.events import ModerationReportingCreated
+from babytroc.domains.moderation.models import ModerationReporting
+from babytroc.domains.moderation.schemas.create import ModerationReportingCreate
 from babytroc.infrastructure.events import emit
 
 
@@ -21,12 +20,12 @@ async def report_chat(
     *,
     query_filter: ChatReadQueryFilter | None = None,
     reported_by_user_id: int,
-    report_create: ModerationReportCreate,
+    reporting_create: ModerationReportingCreate,
     email_client=None,
     app_name: str = "",
     moderator_email: str = "",
 ):
-    """Create a report for the chat with `chat_id`.
+    """Create a moderation reporting for the chat with `chat_id`.
 
     Snapshots all messages, members, and item info so evidence
     is preserved even if messages are later deleted or modified.
@@ -77,16 +76,16 @@ async def report_chat(
         ],
     }
 
-    # create report
-    report = ModerationReport(
-        description=report_create.message,
-        report_type=ModerationReportType.chat,
+    # create reporting
+    reporting = ModerationReporting(
+        description=reporting_create.message,
+        reporting_type=ModerationReportingType.chat,
         created_by=reported_by_user_id,
         saved_info=saved_info,
-        context=report_create.context,
+        context=reporting_create.context,
     )
-    db.add(report)
+    db.add(reporting)
     await db.flush()
-    await db.refresh(report)
+    await db.refresh(reporting)
 
-    await emit(db, ModerationReportCreated.from_report(report))
+    await emit(db, ModerationReportingCreated.from_report(reporting))

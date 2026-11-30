@@ -9,5 +9,5 @@ class ModerationPrivilege(Base):
     pass
 
 
-class ModerationReportBase(ModerationBase):
+class ModerationReportingBase(ModerationBase):
     pass

@@ -27,6 +27,7 @@ from .infrastructure.email import init_email_dependency
 from .infrastructure.image_processing import init_image_processing_dependency
 from .infrastructure.pubsub import init_broadcast_dependency
 from .infrastructure.redis import create_redis_client
+from .infrastructure.tasks import background_task_manager
 from .routers.v1 import router
 
 
@@ -36,6 +37,9 @@ async def lifespan(app: FastAPI):
     async with app.state.broadcast:
         yield
     await app.state.redis.aclose()
+
+    async with asyncio.timeout(30):
+        await background_task_manager.shutdown()
 
 
 class RootPathMiddleware:

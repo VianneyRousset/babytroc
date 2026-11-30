@@ -6,8 +6,8 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from babytroc.domains.item.schemas.read import ItemRead
 from babytroc.domains.loan.schemas.read import LoanRequestRead
-from babytroc.domains.moderation.enums import ModerationReportType
-from babytroc.domains.moderation.models import ModerationReport
+from babytroc.domains.moderation.enums import ModerationReportingType
+from babytroc.domains.moderation.models import ModerationReporting
 from babytroc.domains.user.schemas.private import UserPrivateRead
 
 
@@ -31,8 +31,9 @@ class TestReportUser:
             reports = (
                 (
                     await session.execute(
-                        select(ModerationReport).where(
-                            ModerationReport.report_type == ModerationReportType.user
+                        select(ModerationReporting).where(
+                            ModerationReporting.report_type
+                            == ModerationReportingType.user
                         )
                     )
                 )
@@ -74,8 +75,9 @@ class TestReportUser:
             report = (
                 (
                     await session.execute(
-                        select(ModerationReport).where(
-                            ModerationReport.report_type == ModerationReportType.user
+                        select(ModerationReporting).where(
+                            ModerationReporting.report_type
+                            == ModerationReportingType.user
                         )
                     )
                 )
@@ -130,8 +132,9 @@ class TestReportItem:
             report = (
                 (
                     await session.execute(
-                        select(ModerationReport).where(
-                            ModerationReport.report_type == ModerationReportType.item
+                        select(ModerationReporting).where(
+                            ModerationReporting.report_type
+                            == ModerationReportingType.item
                         )
                     )
                 )
@@ -188,8 +191,9 @@ class TestReportChat:
             report = (
                 (
                     await session.execute(
-                        select(ModerationReport).where(
-                            ModerationReport.report_type == ModerationReportType.chat
+                        select(ModerationReporting).where(
+                            ModerationReporting.report_type
+                            == ModerationReportingType.chat
                         )
                     )
                 )
