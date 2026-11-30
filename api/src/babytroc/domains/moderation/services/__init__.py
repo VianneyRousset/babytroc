@@ -16,7 +16,7 @@ from .privilege.read import (
     get_all_moderators,
     get_moderator,
 )
-from .report.read import get_report
+from .report.read import get_reporting
 
 __all__ = [
     "create_admin",
@@ -31,5 +31,5 @@ __all__ = [
     "get_all_admins",
     "get_all_moderators",
     "get_moderator",
-    "get_report",
+    "get_reporting",
 ]

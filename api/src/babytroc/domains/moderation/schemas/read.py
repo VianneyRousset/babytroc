@@ -17,7 +17,7 @@ class ModerationPrivilegeRead(ReadBase):
 
 class ModerationReportingRead(ReadBase):
     description: str
-    reporting_type: ModerationReportingType
+    type: ModerationReportingType
     reporter: UserPreviewRead
     creation_date: datetime
     saved_info: dict

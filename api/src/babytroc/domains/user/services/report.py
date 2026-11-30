@@ -52,4 +52,4 @@ async def report_user(
     await db.flush()
     await db.refresh(reporting)
 
-    await emit(db, ModerationReportingCreated.from_reporting(reporting))
+    await emit(db, ModerationReportingCreated(reporting.id))

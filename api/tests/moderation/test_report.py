@@ -32,8 +32,7 @@ class TestReportUser:
                 (
                     await session.execute(
                         select(ModerationReporting).where(
-                            ModerationReporting.report_type
-                            == ModerationReportingType.user
+                            ModerationReporting.type == ModerationReportingType.user
                         )
                     )
                 )
@@ -76,8 +75,7 @@ class TestReportUser:
                 (
                     await session.execute(
                         select(ModerationReporting).where(
-                            ModerationReporting.report_type
-                            == ModerationReportingType.user
+                            ModerationReporting.type == ModerationReportingType.user
                         )
                     )
                 )
@@ -133,8 +131,7 @@ class TestReportItem:
                 (
                     await session.execute(
                         select(ModerationReporting).where(
-                            ModerationReporting.report_type
-                            == ModerationReportingType.item
+                            ModerationReporting.type == ModerationReportingType.item
                         )
                     )
                 )
@@ -192,8 +189,7 @@ class TestReportChat:
                 (
                     await session.execute(
                         select(ModerationReporting).where(
-                            ModerationReporting.report_type
-                            == ModerationReportingType.chat
+                            ModerationReporting.type == ModerationReportingType.chat
                         )
                     )
                 )

@@ -24,22 +24,28 @@ from .infrastructure.cache_client import RedisCache
 from .infrastructure.config import Config
 from .infrastructure.database import create_session_maker, init_db_session_dependency
 from .infrastructure.email import init_email_dependency
+from .infrastructure.events import init_event_management, shutdown_event_management
 from .infrastructure.image_processing import init_image_processing_dependency
 from .infrastructure.pubsub import init_broadcast_dependency
 from .infrastructure.redis import create_redis_client
-from .infrastructure.tasks import background_task_manager
 from .routers.v1 import router
 
 
 # TODO check usefull ?
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
+    await init_event_management(
+        config=app.state.config,
+        email_client=app.state.email_client,
+    )
+
     async with app.state.broadcast:
         yield
     await app.state.redis.aclose()
 
     async with asyncio.timeout(30):
-        await background_task_manager.shutdown()
+        await shutdown_event_management()
 
 
 class RootPathMiddleware:
