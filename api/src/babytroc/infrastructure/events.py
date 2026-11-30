@@ -1,6 +1,6 @@
-import logging
-import inspect
 import functools
+import inspect
+import logging
 from collections import defaultdict
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -37,22 +37,33 @@ async def init_event_management(
 ):
     """Prepare the event management dependencies injection."""
 
+    global _handlers
+
     injected_arguments = {
         "config": (Config, config),
         "email_client": (FastMail, email_client),
         "background_task_manager": (BackgroundTaskManager, _background_task_manager),
     }
 
-    for key, handler in _handlers.items():
-        kwargs = {
-            p.name: injected_arguments[p.name][1]
-            for p in inspect.signature(handler).parameters
-            if p.name in injected_arguments
-            and p.kind != inspect.Parameter.POSITIONAL_ONLY
-            and p.annotation is injected_arguments[p.name][0]
-        }
-
-        _handlers[key] = functools.partial(handler, **kwargs)
+    _handlers = {
+        event_type: [
+            _Registration(
+                functools.partial(
+                    reg.handler,
+                    **{
+                        p.name: injected_arguments[p.name][1]
+                        for p in inspect.signature(reg.handler).parameters.values()
+                        if p.name in injected_arguments
+                        and p.kind != inspect.Parameter.POSITIONAL_ONLY
+                        and p.annotation is injected_arguments[p.name][0]
+                    },
+                ),
+                critical=reg.critical,
+            )
+            for reg in handlers
+        ]
+        for event_type, handlers in _handlers.items()
+    }
 
 
 async def shutdown_event_management():

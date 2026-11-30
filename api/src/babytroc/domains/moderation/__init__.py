@@ -1,3 +1,3 @@
-from babytroc.domains.moderation.models import ModerationReport
+from babytroc.domains.moderation.models import ModerationReporting
 
-__all__ = ["ModerationReport"]
+__all__ = ["ModerationReporting"]
