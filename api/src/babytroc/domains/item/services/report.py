@@ -46,8 +46,8 @@ async def report_item(
     # create reporting
     reporting = ModerationReporting(
         description=reporting_create.message,
-        reporting_type=ModerationReportingType.item,
-        created_by=reported_by_user_id,
+        type=ModerationReportingType.item,
+        reporter_id=reported_by_user_id,
         saved_info=saved_info,
         context=reporting_create.context,
     )

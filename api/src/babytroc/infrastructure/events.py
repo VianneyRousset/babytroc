@@ -4,14 +4,17 @@ import logging
 from collections import defaultdict
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Concatenate, TypeVar
 
 from fastapi_mail import FastMail
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from .config import Config
 from .tasks import BackgroundTaskManager
 
 logger = logging.getLogger(__name__)
+T1 = TypeVar("T1")
+T2 = TypeVar("T2")
 
 type EventHandler = Callable[[Any, Any], Awaitable[None]]
 
@@ -27,8 +30,36 @@ class UnintializedEventManagementError(RuntimeError):
         super().__init__("Uninitialized event management.")
 
 
+class DependencyInjector:
+    def __init__(self, ressources: dict[str, Any] | None = None):
+        self._ressources: dict[str, Any] = ressources or {}
+
+    def register(self, **kwargs):
+        self._ressources = self._ressources | kwargs
+
+    def inject(
+        self,
+        fun: Callable[Concatenate[AsyncSession, T1, ...], T2],
+    ) -> Callable[[AsyncSession, T1], T2]:
+
+        return functools.update_wrapper(
+            functools.partial(
+                fun,
+                **{
+                    p.name: self._ressources[p.name]
+                    for p in inspect.signature(fun).parameters.values()
+                    if p.name in self._ressources
+                    and p.kind != inspect.Parameter.POSITIONAL_ONLY
+                    and isinstance(self._ressources[p.name], p.annotation)
+                },
+            ),
+            fun,
+        )
+
+
 _handlers: dict[type, list[_Registration]] = defaultdict(list)
 _background_task_manager = BackgroundTaskManager()
+_dependency_injector = DependencyInjector()
 
 
 async def init_event_management(
@@ -37,33 +68,27 @@ async def init_event_management(
 ):
     """Prepare the event management dependencies injection."""
 
+    _dependency_injector.register(
+        config=config,
+        email_client=email_client,
+        background_task_manager=_background_task_manager,
+    )
+
     global _handlers
 
-    injected_arguments = {
-        "config": (Config, config),
-        "email_client": (FastMail, email_client),
-        "background_task_manager": (BackgroundTaskManager, _background_task_manager),
-    }
-
-    _handlers = {
-        event_type: [
-            _Registration(
-                functools.partial(
-                    reg.handler,
-                    **{
-                        p.name: injected_arguments[p.name][1]
-                        for p in inspect.signature(reg.handler).parameters.values()
-                        if p.name in injected_arguments
-                        and p.kind != inspect.Parameter.POSITIONAL_ONLY
-                        and p.annotation is injected_arguments[p.name][0]
-                    },
-                ),
-                critical=reg.critical,
-            )
-            for reg in handlers
-        ]
-        for event_type, handlers in _handlers.items()
-    }
+    _handlers = defaultdict(
+        list,
+        {
+            event_type: [
+                _Registration(
+                    _dependency_injector.inject(reg.handler),
+                    critical=reg.critical,
+                )
+                for reg in registrations
+            ]
+            for event_type, registrations in _handlers.items()
+        },
+    )
 
 
 async def shutdown_event_management():
@@ -76,7 +101,12 @@ def on(event_type: type, *, critical: bool = True):
     """Register a handler for an event type."""
 
     def decorator(fn: EventHandler):
-        _handlers[event_type].append(_Registration(handler=fn, critical=critical))
+        _handlers[event_type].append(
+            _Registration(
+                handler=_dependency_injector.inject(fn),
+                critical=critical,
+            )
+        )
         return fn
 
     return decorator
