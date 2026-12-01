@@ -17,7 +17,7 @@ from babytroc.shared.models import Base, CreationDate, IntegerIdentifier
 
 
 class ModerationReporting(IntegerIdentifier, CreationDate, Base):
-    __tablename__ = "moderation_report"
+    __tablename__ = "moderation_reporting"
 
     description: Mapped[str] = mapped_column(
         String,

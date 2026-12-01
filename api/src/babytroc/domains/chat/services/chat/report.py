@@ -79,8 +79,8 @@ async def report_chat(
     # create reporting
     reporting = ModerationReporting(
         description=reporting_create.message,
-        reporting_type=ModerationReportingType.chat,
-        created_by=reported_by_user_id,
+        type=ModerationReportingType.chat,
+        reporter_id=reported_by_user_id,
         saved_info=saved_info,
         context=reporting_create.context,
     )

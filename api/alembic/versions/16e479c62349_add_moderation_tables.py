@@ -21,23 +21,23 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
-    create_moderation_report_table()
+    create_moderation_reporting_table()
 
 
 def downgrade() -> None:
-    drop_moderation_report_table()
+    drop_moderation_reporting_table()
 
 
-def create_moderation_report_table():
+def create_moderation_reporting_table():
     op.create_table(
-        "moderation_report",
+        "moderation_reporting",
         sa.Column("description", sa.String(), nullable=False),
         sa.Column(
-            "report_type",
-            sa.Enum("user", "item", "chat", name="moderation_report_type"),
+            "type",
+            sa.Enum("user", "item", "chat", name="moderation_reporting_type"),
             nullable=False,
         ),
-        sa.Column("created_by", sa.Integer(), nullable=True),
+        sa.Column("reporter_id", sa.Integer(), nullable=True),
         sa.Column(
             "creation_date",
             sa.DateTime(timezone=True),
@@ -62,7 +62,7 @@ def create_moderation_report_table():
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
-            ["created_by"],
+            ["reporter_id"],
             ["user.id"],
             onupdate="CASCADE",
             ondelete="SET NULL",
@@ -70,15 +70,15 @@ def create_moderation_report_table():
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(
-        op.f("ix_moderation_report_id"),
-        "moderation_report",
+        op.f("ix_moderation_reporting_id"),
+        "moderation_reporting",
         ["id"],
         unique=False,
     )
 
 
-def drop_moderation_report_table():
-    op.drop_index(op.f("ix_moderation_report_id"), table_name="moderation_report")
-    op.drop_table("moderation_report")
+def drop_moderation_reporting_table():
+    op.drop_index(op.f("ix_moderation_reporting_id"), table_name="moderation_reporting")
+    op.drop_table("moderation_reporting")
 
-    op.execute(text("DROP TYPE moderation_report_type"))
+    op.execute(text("DROP TYPE moderation_reporting_type"))
