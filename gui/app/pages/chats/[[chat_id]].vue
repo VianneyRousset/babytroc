@@ -92,7 +92,7 @@ const { mutateAsync: reportChat } = useReportChatMutation(
           </template>
 
         </ChatView>
-        
+
         <FloatingToggle
           v-model="chatsDrawerOpen"
         >
