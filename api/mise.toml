@@ -22,7 +22,7 @@ run = "uv sync --group dev"
 [tasks.dev]
 description = "Run the application"
 depends = ["deps", "deps-dev", "prepare"]
-run = "uv run babycli server start"
+run = "uv run babycli server run"
 
 [tasks.prepare]
 description = "Prepare database"

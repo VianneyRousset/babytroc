@@ -4,9 +4,9 @@ from collections.abc import Sequence
 from pathlib import Path as SyncPath
 from random import choice, randint, sample
 
+from aiopathlib import AsyncPath
 from sqlalchemy.ext.asyncio import AsyncSession
 from tqdm import tqdm
-from trio import Path
 from wonderwords import RandomSentence, RandomWord
 
 from babytroc.domains.category.services import list_categories
@@ -53,7 +53,7 @@ async def upload_image(
     db: AsyncSession,
     config: Config,
     semaphore: asyncio.Semaphore,
-    fp: Path,
+    fp: AsyncPath,
     owner_id: int,
 ) -> str:
     """Upload image."""
@@ -122,12 +122,12 @@ def random_item_categories(categories: Sequence[str]) -> list[str]:
 
 async def populate_items(
     db: AsyncSession,
-    images_dir: Path | SyncPath | str,
+    images_dir: AsyncPath | SyncPath | str,
     count: int,
 ) -> None:
     """Populate items."""
 
-    images_dir = Path(images_dir)
+    images_dir = AsyncPath(images_dir)
 
     logger.debug("Populating items: started")
 
@@ -143,7 +143,7 @@ async def populate_items(
         cat.slug for cat in categories if cat.parent_slug is not None
     ]
 
-    images_fp = list(await images_dir.iterdir())
+    images_fp = list(images_dir.iterdir())
 
     images = {}
 

@@ -1,5 +1,6 @@
 # babycli/server.py
 import sys
+from os import environ
 from typing import Annotated
 
 from cyclopts import App, Parameter
@@ -8,12 +9,12 @@ from ._utils import console_ok, run_subprocess
 
 server_app = App(
     name="server",
-    help="Start the API server.",
+    help="Run the API server.",
 )
 
 
-@server_app.command(name="start")
-def start(
+@server_app.command(name="run")
+def run(
     host: Annotated[
         str,
         Parameter(name="--host", help="Bind host."),
@@ -30,18 +31,26 @@ def start(
         bool,
         Parameter(name="--reload", help="Enable auto-reload (dev only)."),
     ] = False,
+    root_path: Annotated[
+        str | None,
+        Parameter(name="--root_path"),
+    ] = None,
 ):
-    """Start uvicorn server (runs migrations first)."""
+    """Run uvicorn server (runs migrations first)."""
     migrate_code = run_subprocess(["alembic", "upgrade", "head"])
     if migrate_code != 0:
         sys.exit(migrate_code)
     console_ok("Migrations applied")
+
+    if root_path is None:
+        root_path = environ.get("ROOT_PATH")
 
     cmd = [
         "uvicorn",
         "babytroc.main:application",
         f"--host={host}",
         f"--port={port}",
+        f"--root-path={root_path}",
     ]
     if workers is not None:
         cmd.append(f"--workers={workers}")

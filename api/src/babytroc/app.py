@@ -55,6 +55,7 @@ class RootPathMiddleware:
         self.app = app
 
     async def __call__(self, scope, receive, send):
+
         if scope["type"] in ("http", "websocket"):
             root_path = scope.get("root_path", "")
             path = scope.get("path", "")
@@ -79,7 +80,6 @@ def create_app(
 
     app = FastAPI(
         lifespan=lifespan,
-        root_path=config.root_path,
     )
 
     app.state.config = config
