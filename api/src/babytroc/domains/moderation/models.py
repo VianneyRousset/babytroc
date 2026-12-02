@@ -1,4 +1,5 @@
 from sqlalchemy import (
+    Boolean,
     Enum,
     ForeignKey,
     Integer,
@@ -19,9 +20,7 @@ from babytroc.shared.models import Base, CreationDate, IntegerIdentifier
 class ModerationReporting(IntegerIdentifier, CreationDate, Base):
     __tablename__ = "moderation_reporting"
 
-    description: Mapped[str] = mapped_column(
-        String,
-    )
+    description: Mapped[str] = mapped_column(String)
 
     type: Mapped[ModerationReportingType] = mapped_column(
         Enum(ModerationReportingType, name="moderation_reporting_type"),
@@ -46,3 +45,9 @@ class ModerationReporting(IntegerIdentifier, CreationDate, Base):
     saved_info: Mapped[dict] = mapped_column(JSONB)
 
     context: Mapped[dict] = mapped_column(JSONB)
+
+    treated: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        server_default="false",
+    )

@@ -61,6 +61,12 @@ def create_moderation_reporting_table():
             autoincrement=True,
             nullable=False,
         ),
+        sa.Column(
+            "treated",
+            sa.Boolean(),
+            server_default="false",
+            nullable=False,
+        ),
         sa.ForeignKeyConstraint(
             ["reporter_id"],
             ["user.id"],
