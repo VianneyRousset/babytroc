@@ -25,8 +25,6 @@ async def send_emails_to_moderators_on_report_created(
     )
     moderators = await moderation_services.get_all_moderators(db)
 
-    print("Send reporting email to all moderators")
-
     for moderator in moderators:
         background_task_manager.add_task(
             send_moderation_reporting_email(
