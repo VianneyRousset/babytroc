@@ -23,7 +23,6 @@ class ModerationReportingTreatedApiQueryBase(ApiQueryBase):
     treated: Annotated[
         ModerationReportingQueryTreated | None,
         Field(
-            name="treated",
             title="Filter by state of treatment of the reporting.",
             examples=["y", "n", "a"],
         ),
@@ -34,7 +33,6 @@ class ModerationReportingTypeApiQueryBase(ApiQueryBase):
     type: Annotated[
         ModerationReportingType | None,
         Field(
-            name="type",
             title="Filter by type of reporting",
         ),
     ] = None
