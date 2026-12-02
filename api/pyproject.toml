@@ -24,11 +24,8 @@ dependencies = [
   "aiohttp-asgi-connector>=1.1.0",
   "aioboto3>=13.0.0",
   "botocore>=1.40.61",
-  "trio>=0.33.0",
+  "aiopathlib>=0.7.0",
 ]
-
-[project.scripts]
-babycli = "babycli:main"
 
 [build-system]
 requires = ["uv_build>=0.10.9,<0.11.0"]
@@ -62,6 +59,9 @@ dev = [
   "wonderwords>=2.2.0",
   "pytest-rerunfailures>=16.1",
 ]
+
+[project.scripts]
+babycli = "babycli:main"
 
 [tool.ruff]
 exclude = ["stubs"]
