@@ -29,14 +29,11 @@ class ModerationReportingQueryFilterTreated(ReadQueryFilter):
 class ModerationReportingQueryFilterType(ReadQueryFilter):
     """Filters by type of the moderation reporting query."""
 
-    type: ModerationReportingType | list[ModerationReporting] | None = None
+    type: ModerationReportingType | None = None
 
     def _filter_read(self, stmt: Select) -> Select:
 
-        if isinstance(self.type, list):
-            stmt = stmt.where(ModerationReporting.type.in_(self.type))
-
-        if isinstance(self.type, ModerationReporting):
+        if self.type is not None:
             stmt = stmt.where(ModerationReporting.type == self.type)
 
         return super()._filter_read(stmt)

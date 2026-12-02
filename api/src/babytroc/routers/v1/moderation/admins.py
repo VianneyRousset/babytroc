@@ -8,7 +8,7 @@ from babytroc.domains.moderation.schemas.read import ModerationPrivilegeRead
 from babytroc.infrastructure.cache import get_cache
 from babytroc.infrastructure.cache_client import Cache
 from babytroc.infrastructure.database import get_db_session
-from babytroc.routers.v1.auth.annotations import client_id_annotation_admin
+from babytroc.routers.v1.auth.annotations import client_id_admin_annotation
 from babytroc.routers.v1.users.annotations import user_id_annotation
 
 router = APIRouter()
@@ -17,7 +17,7 @@ router = APIRouter()
 @router.get("", status_code=status.HTTP_200_OK)
 async def list_all_admins(
     db: Annotated[AsyncSession, Depends(get_db_session)],
-    client_id: client_id_annotation_admin,
+    client_id: client_id_admin_annotation,
     cache: Annotated[Cache, Depends(get_cache)],
 ) -> list[ModerationPrivilegeRead]:
     """List all admins."""
@@ -29,7 +29,7 @@ async def list_all_admins(
 async def get_admin(
     user_id: user_id_annotation,
     db: Annotated[AsyncSession, Depends(get_db_session)],
-    client_id: client_id_annotation_admin,
+    client_id: client_id_admin_annotation,
 ) -> ModerationPrivilegeRead:
     """Get admin."""
 
@@ -41,7 +41,7 @@ async def create_admin(
     user_id: user_id_annotation,
     db: Annotated[AsyncSession, Depends(get_db_session)],
     cache: Annotated[Cache, Depends(get_cache)],
-    client_id: client_id_annotation_admin,
+    client_id: client_id_admin_annotation,
 ) -> ModerationPrivilegeRead:
     """Add admin privilege to user."""
 
@@ -57,7 +57,7 @@ async def delete_admin(
     user_id: user_id_annotation,
     db: Annotated[AsyncSession, Depends(get_db_session)],
     cache: Annotated[Cache, Depends(get_cache)],
-    client_id: client_id_annotation_admin,
+    client_id: client_id_admin_annotation,
 ) -> None:
     """Remove admin privilege to user."""
 

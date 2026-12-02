@@ -13,11 +13,11 @@ client_id_annotation = Annotated[
     int,
     Depends(verify_request_credentials),
 ]
-client_id_annotation_admin = Annotated[
+client_id_admin_annotation = Annotated[
     int,
     Depends(verify_request_credentials_admin),
 ]
-client_id_annotation_moderator = Annotated[
+client_id_moderator_annotation = Annotated[
     int, Depends(verify_request_credentials_moderator)
 ]
 maybe_client_id_annotation = Annotated[
