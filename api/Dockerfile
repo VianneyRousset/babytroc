@@ -23,4 +23,4 @@ RUN uv sync --no-group dev
 
 
 # Define entrypoint
-ENTRYPOINT ["uv", "run", "babycli", "server", "start"]
+ENTRYPOINT ["uv", "run", "babycli", "server", "run"]
