@@ -92,7 +92,7 @@ async function sendMessage() {
     <ReportDialog
       v-model="reportDialogOpen"
       :submit="reportChat"
-      :context="`chat:${chatId}`"
+      :context="{chat_id: chatId}"
     />
 
     <WithLoading :loading="chatIsLoading || ((messages == null || messages.length == 0) && messagesIsLoading)">

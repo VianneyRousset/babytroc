@@ -325,7 +325,7 @@ async function submitUnsave() {
     <ReportDialog
       v-model="reportDialogOpen"
       :submit="reportItem"
-      :context="`item:${itemId}`"
+      :context="{item_id: itemId}"
     />
   </AppPage>
 </template>

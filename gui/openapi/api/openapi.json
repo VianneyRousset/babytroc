@@ -506,6 +506,26 @@
 							"minimum": 0,
 							"title": "The ID of the item"
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"requestBody": {
@@ -513,8 +533,8 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/ReportCreate",
-								"title": "Report creation fields."
+								"$ref": "#/components/schemas/ModerationReportingCreate",
+								"title": "Reporting creation fields."
 							}
 						}
 					}
@@ -551,6 +571,26 @@
 							"minimum": 0,
 							"title": "The ID of the item"
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -586,6 +626,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item"
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -659,6 +719,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -711,6 +791,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -759,6 +859,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -806,6 +926,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the loan request."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -879,6 +1019,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -931,6 +1091,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -979,6 +1159,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1007,6 +1207,28 @@
 				"description": "Create an item owned by the client.",
 				"operationId": "create_client_item_v1_me_items_post",
 				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
+					}
+				],
 				"requestBody": {
 					"required": true,
 					"content": {
@@ -1120,6 +1342,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1162,6 +1404,26 @@
 							"minimum": 0,
 							"title": "The ID of the item."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1193,6 +1455,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1229,6 +1511,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1313,6 +1615,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1365,6 +1687,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1412,6 +1754,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the loan request."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1461,6 +1823,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1498,6 +1880,26 @@
 							"type": "string",
 							"pattern": "\\d+-\\d+",
 							"title": "The ID of the chat."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1578,6 +1980,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1633,6 +2055,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1674,6 +2116,26 @@
 							"type": "string",
 							"pattern": "\\d+-\\d+",
 							"title": "The ID of the chat."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1723,6 +2185,26 @@
 							"minimum": 0,
 							"title": "The ID of the chat message."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1761,6 +2243,26 @@
 							"pattern": "\\d+-\\d+",
 							"title": "The ID of the chat."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"requestBody": {
@@ -1768,8 +2270,8 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/ReportCreate",
-								"title": "Report fields."
+								"$ref": "#/components/schemas/ModerationReportingCreate",
+								"title": "Reporting fields."
 							}
 						}
 					}
@@ -1815,6 +2317,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the chat message."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -1878,6 +2400,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1920,6 +2462,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1958,6 +2520,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -1995,6 +2577,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the loan request."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2058,6 +2660,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2100,6 +2722,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2137,6 +2779,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the loan."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2200,6 +2862,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2242,6 +2924,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2280,6 +2982,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan request."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2317,6 +3039,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the loan request."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2380,6 +3122,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2422,6 +3184,26 @@
 							"minimum": 0,
 							"title": "The ID of the loan."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2449,6 +3231,29 @@
 				"summary": "Get Client User",
 				"description": "Get client user.",
 				"operationId": "get_client_user_v1_me_get",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "Successful Response",
@@ -2457,15 +3262,46 @@
 								"schema": { "$ref": "#/components/schemas/UserPrivateRead" }
 							}
 						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
 					}
-				},
-				"security": [{ "OAuth2PasswordBearer": [] }]
+				}
 			},
 			"post": {
 				"summary": "Update Client User",
 				"description": "Update client user.",
 				"operationId": "update_client_user_v1_me_post",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
+					}
+				],
 				"requestBody": {
+					"required": true,
 					"content": {
 						"application/json": {
 							"schema": {
@@ -2473,8 +3309,7 @@
 								"title": "User fields to update."
 							}
 						}
-					},
-					"required": true
+					}
 				},
 				"responses": {
 					"200": {
@@ -2493,15 +3328,46 @@
 							}
 						}
 					}
-				},
-				"security": [{ "OAuth2PasswordBearer": [] }]
+				}
 			},
 			"delete": {
 				"summary": "Delete Client User",
 				"description": "Delete client user.",
 				"operationId": "delete_client_user_v1_me_delete",
-				"responses": { "204": { "description": "Successful Response" } },
-				"security": [{ "OAuth2PasswordBearer": [] }]
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
+					}
+				],
+				"responses": {
+					"204": { "description": "Successful Response" },
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
 			}
 		},
 		"/v1/me/liked/{item_id}": {
@@ -2519,6 +3385,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2551,6 +3437,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2587,6 +3493,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2690,6 +3616,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2732,6 +3678,26 @@
 							"minimum": 0,
 							"title": "The ID of the item."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2763,6 +3729,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2799,6 +3785,26 @@
 							"type": "integer",
 							"minimum": 0,
 							"title": "The ID of the item."
+						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
 						}
 					}
 				],
@@ -2902,6 +3908,26 @@
 							"default": 32
 						},
 						"description": "Limit the number of results."
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"responses": {
@@ -2916,6 +3942,274 @@
 								}
 							}
 						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/moderation/admins": {
+			"get": {
+				"summary": "List All Admins",
+				"description": "List all admins.",
+				"operationId": "list_all_admins_v1_moderation_admins_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ModerationPrivilegeRead"
+									},
+									"type": "array",
+									"title": "Response List All Admins V1 Moderation Admins Get"
+								}
+							}
+						}
+					}
+				},
+				"security": [{ "OAuth2PasswordBearer": [] }]
+			}
+		},
+		"/v1/moderation/admins/{user_id}": {
+			"get": {
+				"summary": "Get Admin",
+				"description": "Get admin.",
+				"operationId": "get_admin_v1_moderation_admins__user_id__get",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ModerationPrivilegeRead"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"summary": "Create Admin",
+				"description": "Add admin privilege to user.",
+				"operationId": "create_admin_v1_moderation_admins__user_id__post",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"201": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ModerationPrivilegeRead"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"summary": "Delete Admin",
+				"description": "Remove admin privilege to user.",
+				"operationId": "delete_admin_v1_moderation_admins__user_id__delete",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": { "application/json": { "schema": {} } }
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/moderation/moderators": {
+			"get": {
+				"summary": "List All Moderators",
+				"description": "List all moderators.",
+				"operationId": "list_all_moderators_v1_moderation_moderators_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ModerationPrivilegeRead"
+									},
+									"type": "array",
+									"title": "Response List All Moderators V1 Moderation Moderators Get"
+								}
+							}
+						}
+					}
+				},
+				"security": [{ "OAuth2PasswordBearer": [] }]
+			}
+		},
+		"/v1/moderation/moderators/{user_id}": {
+			"get": {
+				"summary": "Get Moderator",
+				"description": "Get moderator.",
+				"operationId": "get_moderator_v1_moderation_moderators__user_id__get",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ModerationPrivilegeRead"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"summary": "Create Moderator",
+				"description": "Add moderator privilege to user.",
+				"operationId": "create_moderator_v1_moderation_moderators__user_id__post",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"201": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ModerationPrivilegeRead"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"summary": "Delete Moderator",
+				"description": "Remove moderator privilege to user.",
+				"operationId": "delete_moderator_v1_moderation_moderators__user_id__delete",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "user_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the user."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": { "application/json": { "schema": {} } }
 					},
 					"422": {
 						"description": "Validation Error",
@@ -3147,6 +4441,26 @@
 							"minimum": 0,
 							"title": "The ID of the user."
 						}
+					},
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
 					}
 				],
 				"requestBody": {
@@ -3154,8 +4468,8 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/ReportCreate",
-								"title": "Report fields."
+								"$ref": "#/components/schemas/ModerationReportingCreate",
+								"title": "Reporting fields."
 							}
 						}
 					}
@@ -3249,15 +4563,38 @@
 				"summary": "Upload Image",
 				"description": "Upload item image.",
 				"operationId": "upload_image_v1_images_post",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "require_admin",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Admin"
+						}
+					},
+					{
+						"name": "require_moderator",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "boolean",
+							"default": false,
+							"title": "Require Moderator"
+						}
+					}
+				],
 				"requestBody": {
+					"required": true,
 					"content": {
 						"multipart/form-data": {
 							"schema": {
 								"$ref": "#/components/schemas/Body_upload_image_v1_images_post"
 							}
 						}
-					},
-					"required": true
+					}
 				},
 				"responses": {
 					"201": {
@@ -3276,8 +4613,7 @@
 							}
 						}
 					}
-				},
-				"security": [{ "OAuth2PasswordBearer": [] }]
+				}
 			}
 		}
 	},
@@ -3821,6 +5157,32 @@
 					"executed"
 				]
 			},
+			"ModerationPrivilegeRead": {
+				"properties": {
+					"user_id": { "type": "integer", "title": "User Id" },
+					"name": { "type": "string", "title": "Name" },
+					"email": { "type": "string", "format": "email", "title": "Email" },
+					"admin": { "type": "boolean", "title": "Admin" },
+					"moderator": { "type": "boolean", "title": "Moderator" }
+				},
+				"type": "object",
+				"required": ["user_id", "name", "email", "admin", "moderator"],
+				"title": "ModerationPrivilegeRead"
+			},
+			"ModerationReportingCreate": {
+				"properties": {
+					"message": { "type": "string", "title": "Message" },
+					"context": {
+						"additionalProperties": true,
+						"type": "object",
+						"title": "Context"
+					}
+				},
+				"additionalProperties": false,
+				"type": "object",
+				"required": ["message", "context"],
+				"title": "ModerationReportingCreate"
+			},
 			"MonthRange": { "type": "string", "title": "MonthRange" },
 			"PasswordResetRequest": {
 				"properties": {
@@ -3846,16 +5208,6 @@
 				"type": "object",
 				"required": ["id", "name"],
 				"title": "RegionRead"
-			},
-			"ReportCreate": {
-				"properties": {
-					"message": { "type": "string", "title": "Message" },
-					"context": { "type": "string", "title": "Context" }
-				},
-				"additionalProperties": false,
-				"type": "object",
-				"required": ["message", "context"],
-				"title": "ReportCreate"
 			},
 			"UserCreateRequest": {
 				"properties": {
@@ -3936,7 +5288,9 @@
 					"avatar_seed": { "type": "string", "title": "Avatar Seed" },
 					"items_count": { "type": "integer", "title": "Items Count" },
 					"stars_count": { "type": "integer", "title": "Stars Count" },
-					"likes_count": { "type": "integer", "title": "Likes Count" }
+					"likes_count": { "type": "integer", "title": "Likes Count" },
+					"admin": { "type": "boolean", "title": "Admin" },
+					"moderator": { "type": "boolean", "title": "Moderator" }
 				},
 				"type": "object",
 				"required": [
@@ -3947,7 +5301,9 @@
 					"avatar_seed",
 					"items_count",
 					"stars_count",
-					"likes_count"
+					"likes_count",
+					"admin",
+					"moderator"
 				],
 				"title": "UserPrivateRead"
 			},
