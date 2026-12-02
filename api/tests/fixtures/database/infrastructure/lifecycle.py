@@ -63,6 +63,7 @@ def admin_database_url() -> URL:
 async def primary_databases(
     worker_id: str,
     admin_database_url: URL,
+    mock_s3_uploads: None,
 ) -> AsyncGenerator[dict[str, URL]]:
     """Build the full template chain once per xdist worker. Yields name → URL."""
     config = get_config()
