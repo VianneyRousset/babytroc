@@ -3,10 +3,9 @@ import sys
 from typing import Annotated
 
 from cyclopts import App, Parameter
-from sqlalchemy import or_, select
 
-from babytroc.domains.user import services as user_services
 from babytroc.domains.moderation import services as moderation_services
+from babytroc.domains.user import services as user_services
 
 from ._utils import async_db_session, confirm_prompt, console_err, console_ok
 from .danger import require_danger
@@ -40,7 +39,7 @@ async def user_list(
     """List users."""
 
     async with async_db_session() as db:
-        user_ids = [u.id for u in await user_services.list_users(db)]
+        user_ids = {u.id for u in await user_services.list_users(db)}
         users = await user_services.get_many_users_private(db, user_ids)
 
     print(f"  {'ID':<6} {'Name':<20} {'Email':<30} {'Valid':>5}")

@@ -16,6 +16,7 @@ class ModerationPrivilegeRead(ReadBase):
 
 
 class ModerationReportingRead(ReadBase):
+    id: int
     description: str
     type: ModerationReportingType
     reporter: UserPreviewRead
