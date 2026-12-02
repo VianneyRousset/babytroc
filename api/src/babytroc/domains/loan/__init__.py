@@ -6,3 +6,5 @@ from babytroc.domains.loan.errors import (  # noqa: F401
     LoanRequestOwnItemError,
     LoanRequestStateError,
 )
+
+from . import handlers  # noqa: F401

@@ -1,11 +1,11 @@
 from sqlalchemy import select
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from babytroc.domains.moderation.errors import ModerationReportingNotFoundError
 from babytroc.domains.moderation.models import ModerationReporting
 from babytroc.domains.moderation.schemas.read import ModerationReportingRead
-from babytroc.domains.user.models import User
 from babytroc.domains.user.schemas.preview import UserPreviewRead
 
 
@@ -19,7 +19,7 @@ async def get_reporting(
         stmt = (
             select(ModerationReporting)
             .where(ModerationReporting.id == moderation_reporting_id)
-            .join(User)
+            .options(selectinload(ModerationReporting.reporter))
         )
         reporting = (await db.execute(stmt)).unique().scalars().one()
 
