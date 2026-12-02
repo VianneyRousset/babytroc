@@ -69,7 +69,7 @@ async def list_reportings(
     res = await db.execute(stmt)
     reportings = [
         ModerationReportingRead.model_validate(reporting)
-        for reporting in res.unique().all()
+        for reporting in res.unique().scalars().all()
     ]
 
     return QueryPageResult[ModerationReportingRead, ModerationReportingQueryPageCursor](

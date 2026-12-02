@@ -23,3 +23,4 @@ class ModerationReportingRead(ReadBase):
     creation_date: datetime
     saved_info: dict
     context: dict
+    treated: bool
