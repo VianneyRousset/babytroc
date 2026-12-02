@@ -19,7 +19,7 @@ def FieldWithAlias(  # noqa: N802
     return Field(
         *args,
         alias=alias,
-        validation_alias=AliasChoices(name, alias),
+        validation_alias=AliasChoices(alias, name),
         serialization_alias=alias,
         **kwargs,
     )
