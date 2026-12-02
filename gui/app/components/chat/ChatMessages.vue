@@ -14,7 +14,7 @@ const { isUserBorrowing } = useChatRoles(chat, me);
 </script>
 
 <template>
-  <List class="ChatMessages">
+  <div class="ChatMessages">
     <div
       v-for="dateGroup in dateGroups"
       :key="dateGroup.date"
@@ -158,7 +158,7 @@ const { isUserBorrowing } = useChatRoles(chat, me);
         {{ dateGroup.formattedDate }}
       </div>
     </div>
-  </List>
+  </div>
 </template>
 
 <style scoped lang="scss">
