@@ -2,8 +2,11 @@
 const model = defineModel<boolean>({ default: false });
 
 const props = defineProps<{
-	submit: (data: { message: string; context: string }) => Promise<unknown>;
-	context: string;
+	submit: (data: {
+		message: string;
+		context: { [key: string]: unknown };
+	}) => Promise<unknown>;
+	context: { [key: string]: unknown };
 }>();
 
 const message = ref("");

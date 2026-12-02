@@ -116,7 +116,7 @@ const { mutateAsync: reportChat } = useReportChatMutation(
       v-if="chatId"
       v-model="reportDialogOpen"
       :submit="reportChat"
-      :context="`chat:${chatId}`"
+      :context="{ chat_id: chatId }"
     />
   </AppPage>
 </template>
