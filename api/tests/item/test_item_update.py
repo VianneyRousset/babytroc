@@ -28,6 +28,7 @@ class TestItemsUpdate:
                 "targeted_age_months": "10-14",
                 "images": [*alice_new_item.image_names, alice_items_image.name],
                 "regions": [1, 2],
+                "categories": alice_new_item.category_slugs,
             },
         )
         resp.raise_for_status()

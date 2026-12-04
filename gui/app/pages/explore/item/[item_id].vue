@@ -46,8 +46,9 @@ const { mutateAsync: deleteItem, isLoading: deleteItemIsLoading } =
 // save
 const { save, unsave } = useItemSave({ itemId });
 
-async function submitUpdateItem(data: ItemUpdate) {
-	await updateItem(data).catch((err) => {
+async function submitUpdateItem(data: ItemFormData) {
+	const { cap_token, website, ...item_update } = data;
+	await updateItem(item_update).catch((err) => {
 		$toast.error("Échec de la modification de l'objet");
 		throw err;
 	});
@@ -171,6 +172,7 @@ async function submitUnsave() {
               :item="item"
               :is-loading="updateItemIsLoading"
               @submit="submitUpdateItem"
+              :captcha="false"
             />
           </Panel>
         </WithLoading>

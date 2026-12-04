@@ -8,10 +8,12 @@ const props = withDefaults(
 		item?: ItemData;
 		isLoading?: boolean;
 		submitDisabled?: boolean;
+		captcha?: boolean;
 	}>(),
 	{
 		isLoading: false,
 		submitDisabled: false,
+		captcha: false,
 	},
 );
 
@@ -87,16 +89,12 @@ tryOnUnmounted(stop);
 // all field validation must pass and upload succeeded
 const valid = computed(
 	() =>
-		[
-			nameValid,
-			descriptionValid,
-			regionsValid,
-			imagesValid,
-			capConfigured,
-		].every((v) => unref(v) === true) &&
+		[nameValid, descriptionValid, regionsValid, imagesValid].every(
+			(v) => unref(v) === true,
+		) &&
+		(!props.captcha || (unref(capConfigured) && unref(capToken) !== "")) &&
 		unref(imagesStatus) === "success" &&
-		unref(images).every((img: string | undefined) => img != null) &&
-		unref(capToken) !== "",
+		unref(images).every((img: string | undefined) => img != null),
 );
 
 function openStudioOverlay() {
@@ -137,8 +135,8 @@ function onclick() {
 		regions: [...unref(regions)],
 		categories: [...unref(categories)],
 		blocked: false,
-		cap_token: unref(capToken),
 		website: unref(website),
+		cap_token: unref(capToken),
 	});
 
 	capToken.value = "";
@@ -224,7 +222,7 @@ function onclick() {
     <Honeypot v-model="website" />
 
     <CapWidget
-      v-if="capConfigured"
+      v-if="capConfigured && captcha "
       :api-url="cap.apiUrl"
       :site-key="cap.siteKey"
       :reset-signal="capResetSignal"
@@ -233,7 +231,7 @@ function onclick() {
       @expire="capToken = ''"
     />
     <PanelBanner
-      v-else
+      v-else-if="captcha"
       color="red"
       :icon="OctagonAlert"
     >

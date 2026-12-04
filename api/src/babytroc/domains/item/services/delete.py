@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from babytroc.domains.item.errors import ItemNotFoundError
 from babytroc.domains.item.models import Item
+from babytroc.domains.item.models.category import ItemCategoryAssociation
 from babytroc.domains.item.models.image import ItemImageAssociation
 from babytroc.domains.item.models.region import ItemRegionAssociation
 from babytroc.domains.item.schemas.query import ItemDeleteQueryFilter
@@ -63,5 +64,18 @@ async def _delete_all_item_image_associations_of_item(
     """Delete all item-images associations with the given item_id."""
 
     stmt = delete(ItemImageAssociation).where(ItemImageAssociation.item_id == item_id)
+
+    await db.execute(stmt)
+
+
+async def _delete_all_item_category_associations_of_item(
+    db: AsyncSession,
+    item_id: int,
+) -> None:
+    """Delete all item-category associations with the given item_id."""
+
+    stmt = delete(ItemCategoryAssociation).where(
+        ItemCategoryAssociation.item_id == item_id
+    )
 
     await db.execute(stmt)

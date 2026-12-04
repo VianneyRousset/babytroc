@@ -14,12 +14,15 @@ from babytroc.domains.item.schemas.read import ItemRead
 from babytroc.domains.item.schemas.update import ItemUpdate
 
 from .create import (
+    InsertItemCategoryAssociation,
     InsertItemImageAssociation,
     InsertItemRegionAssociation,
+    _insert_item_category_associations,
     _insert_item_image_associations,
     _insert_item_region_associations,
 )
 from .delete import (
+    _delete_all_item_category_associations_of_item,
     _delete_all_item_image_associations_of_item,
     _delete_all_item_region_associations_of_item,
 )
@@ -61,6 +64,14 @@ async def update_item(
             image_names=item_update.images,
         )
 
+    if item_update.categories is not None:
+        await _update_item_category_associations(
+            db=db,
+            item_id=item_id,
+            owner_id=item.owner_id,
+            category_slugs=set(item_update.categories),
+        )
+
     if cache is not None:
         from babytroc.domains.item.services.cache import invalidate_item_updated
 
@@ -87,7 +98,7 @@ async def _update_item_attributes(
     stmt = query_filter.filter_update(
         update(Item)
         .where(Item.id == item_id)
-        .values(item_update.as_sql_values(exclude={"images", "regions"}))
+        .values(item_update.as_sql_values(exclude={"images", "regions", "categories"}))
     ).returning(Item)
 
     # execute item update
@@ -140,5 +151,28 @@ async def _update_item_image_associations(
             item_id=item_id,
             owner_id=owner_id,
             image_names=image_names,
+        ),
+    )
+
+
+async def _update_item_category_associations(
+    db: AsyncSession,
+    *,
+    item_id: int,
+    owner_id: int,
+    category_slugs: set[str],
+) -> None:
+    # delete previous item-category associations
+    await _delete_all_item_category_associations_of_item(
+        db=db,
+        item_id=item_id,
+    )
+
+    # re-insert new item-category associattions
+    await _insert_item_category_associations(
+        db=db,
+        associations=InsertItemCategoryAssociation.from_item_categories(
+            item_id=item_id,
+            category_slugs=category_slugs,
         ),
     )
