@@ -11,8 +11,10 @@ export function useLogout() {
 		},
 
 		onSettled: () => {
-			queryCache.invalidateQueries({ key: ["auth"] });
 			queryCache.invalidateQueries({ key: ["me"] });
+			queryCache.invalidateQueries({ key: ["auth"] });
+			queryCache.invalidateQueries({ key: ["item"] }, "all");
+			queryCache.invalidateQueries({ key: ["chats"] }, "all");
 			liveChatStore.reset();
 		},
 
