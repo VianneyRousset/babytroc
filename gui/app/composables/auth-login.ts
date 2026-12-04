@@ -1,6 +1,7 @@
 export function useLogin() {
 	const { $api } = useNuxtApp();
 	const queryCache = useQueryCache();
+	const liveChatStore = useLiveChatStore();
 
 	const { mutateAsync: login, ...mutation } = useMutation({
 		mutation: (ctx: { username: string; password: string }) => {
@@ -20,6 +21,9 @@ export function useLogin() {
 		onSettled: () => {
 			queryCache.invalidateQueries({ key: ["me"] });
 			queryCache.invalidateQueries({ key: ["auth"] });
+			queryCache.invalidateQueries({ key: ["item"] }, "all");
+			queryCache.invalidateQueries({ key: ["chats"] }, "all");
+			liveChatStore.reset();
 		},
 
 		onSuccess: () => {
