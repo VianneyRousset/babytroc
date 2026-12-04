@@ -34,6 +34,7 @@ class ItemUpdate(ItemBase, UpdateBase):
         Field(min_length=1),
     ] = None
     blocked: bool | None = False
+    categories: list[str] | None = None
 
     def as_sql_values(self, *, exclude=None):
         exclude = exclude or {}
