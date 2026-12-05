@@ -139,9 +139,9 @@ async def populate_items(
     users = await list_users(db)
     regions = await list_regions(db, _cache)
     categories = await list_categories(db, _cache)
-    child_category_slugs = [
-        cat.slug for cat in categories if cat.parent_slug is not None
-    ]
+    category_slugs = {cat.slug for cat in categories if cat.parent_slug is not None} | {
+        cat.slug for cat in categories
+    }
 
     images_fp = list(images_dir.iterdir())
 
@@ -177,7 +177,7 @@ async def populate_items(
                 images=random_item_images(images[user.id]),
                 targeted_age_months=random_item_targeted_age_months(),
                 regions=set(random_item_regions([reg.id for reg in regions])),
-                categories=set(random_item_categories(child_category_slugs)),
+                categories=set(random_item_categories(sorted(category_slugs))),
                 blocked=False,
             ),
         )
