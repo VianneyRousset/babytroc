@@ -9,10 +9,6 @@ const { chatId } = toRefs(props);
 
 const { chat, isLoading: chatIsLoading, addMessage } = useChat(chatId);
 
-// report
-const reportDialogOpen = ref(false);
-const { mutateAsync: reportChat } = useReportChatMutation(chatId);
-
 // TODO add meIsLoading
 const { me } = useMe();
 const {
@@ -67,33 +63,10 @@ async function sendMessage() {
 
 <template>
   <div class="ChatView">
-    <div
-      v-if="chat"
-      class="chat-menu"
-    >
-      <DropdownMenu>
-        <DropdownItem
-          :icon="Package"
-          :target="`/explore/item/${chat.item.id}`"
-        >
-          Voir l'objet
-        </DropdownItem>
-        <DropdownItem
-          :icon="ShieldAlert"
-          red
-          @click="reportDialogOpen = true"
-        >
-          Signaler
-        </DropdownItem>
-      </DropdownMenu>
-    </div>
 
-    <!-- Report dialog -->
-    <ReportDialog
-      v-model="reportDialogOpen"
-      :submit="reportChat"
-      :context="{chat_id: chatId}"
-    />
+    <div class="chat-menu">
+      <slot name="menu" />
+    </div>
 
     <WithLoading :loading="chatIsLoading || ((messages == null || messages.length == 0) && messagesIsLoading)">
       <WithFloating>

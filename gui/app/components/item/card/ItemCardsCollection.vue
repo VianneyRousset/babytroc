@@ -59,7 +59,7 @@ const fontSize = computed(() => {
       Une erreur est survenue.
     </ListError>
     <ListEmpty v-else-if="!loading && items?.length === 0">
-      Aucun résultat. Essayez avec moins de filtres.
+      Aucun résultat.
     </ListEmpty>
     <div class="cards">
       <ItemCard

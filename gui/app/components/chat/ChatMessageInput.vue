@@ -119,6 +119,7 @@ tryOnUnmounted(stop);
     line-height: 1.2rem;
     padding-left: 1rem;
     padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
     padding-right: 64px;
 
     font-family: 'Inter',
@@ -145,7 +146,7 @@ tryOnUnmounted(stop);
 
     position: absolute;
     right: 28px;
-    bottom: 28px;
+    bottom: 24px;
 
     background: $primary-500;
     box-shadow: $shadow-sm;
