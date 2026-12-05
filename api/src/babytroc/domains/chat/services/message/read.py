@@ -1,4 +1,6 @@
-from sqlalchemy import desc, select
+from datetime import timedelta
+
+from sqlalchemy import desc, func, select
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -78,3 +80,29 @@ async def list_messages(
         if messages
         else None,
     )
+
+
+async def get_all_messages_requiring_notification(
+    db: AsyncSession,
+) -> list[ChatMessageRead]:
+    """Get all messages requiring notification."""
+
+    filter_unseen = ~ChatMessage.seen
+    filter_not_notified_old = ChatMessage.last_notification_date._is(None) & (
+        (func.utcnow() - ChatMessage.creation_date) > timedelta(minutes=30)
+    )
+    filter_notified_old = ChatMessage.last_notification_date.is_not(None) & (
+        (func.utcnow() - ChatMessage.last_notification_date) > timedelta(days=2)
+    )
+
+    # selection
+    stmt = (
+        select(ChatMessage)
+        .where(filter_unseen)
+        .where(filter_not_notified_old | filter_notified_old)
+        .order_by(desc(ChatMessage.id))
+    )
+
+    messages = list((await db.execute(stmt)).scalars().all())
+
+    return [ChatMessageRead.model_validate(msg) for msg in messages]
