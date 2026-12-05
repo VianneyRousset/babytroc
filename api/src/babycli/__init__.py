@@ -10,6 +10,7 @@ from .logs import logs_app
 from .server import server_app
 from .setup import setup_app
 from .stats import stats_app
+from .test import test_app
 from .user import user_app
 
 app = App(
@@ -28,6 +29,7 @@ app.command(server_app)
 app.command(setup_app)
 app.command(stats_app)
 app.command(user_app)
+app.command(test_app)
 
 
 def main():
