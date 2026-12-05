@@ -93,6 +93,12 @@ def create_chat_message_table():
             server_default=sa.text("now()"),
             nullable=False,
         ),
+        sa.Column(
+            "last_notification_date",
+            sa.DateTime(timezone=True),
+            server_default=sa.null(),
+            nullable=True,
+        ),
         sa.ForeignKeyConstraint(
             ["item_id", "borrower_id"],
             ["chat.item_id", "chat.borrower_id"],
@@ -143,9 +149,23 @@ def create_chat_message_table():
         ["sender_id"],
         unique=False,
     )
+    op.create_index(
+        "idx_only_unseen_messages",
+        "chat_message",
+        ["id", "seen"],
+        unique=True,
+        postgresql_where=sa.text("NOT seen"),
+    )
 
 
 def drop_chat_message_table():
-    op.drop_index(op.f("ix_chat_message_id"), table_name="chat_message")
+    op.drop_index(
+        op.f("ix_chat_message_id"),
+        table_name="chat_message",
+    )
+    op.drop_index(
+        "idx_only_unseen_messages",
+        table_name="chat_message",
+    )
     op.drop_table("chat_message")
     op.execute(text("DROP TYPE chat_message_type"))
