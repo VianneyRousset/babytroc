@@ -85,7 +85,11 @@ async def list_messages(
 async def get_all_messages_requiring_notification(
     db: AsyncSession,
 ) -> list[ChatMessageRead]:
-    """Get all messages requiring notification."""
+    """Get all messages requiring notification.
+
+    TODO can be implemented better. Find all chats with unseen old/unotified messages,
+         and return all the unseen messages in thoses chats.
+    """
 
     filter_unseen = ~ChatMessage.seen
     filter_not_notified_old = ChatMessage.last_notification_date._is(None) & (
