@@ -71,7 +71,28 @@ const { mutateAsync: reportChat } = useReportChatMutation(
           v-if="chatId && me"
           :chat-id="chatId"
           :me="me"
-        />
+        >
+
+          <template #menu>
+            <DropdownMenu v-if="chat">
+              <DropdownItem
+                :icon="Package"
+                :target="`/explore/item/${chat.item.id}`"
+              >
+                Voir l'objet
+              </DropdownItem>
+              <DropdownItem
+                :icon="ShieldAlert"
+                red
+                @click="reportDialogOpen = true"
+              >
+                Signaler
+              </DropdownItem>
+            </DropdownMenu>
+          </template>
+
+        </ChatView>
+
         <FloatingToggle
           v-model="chatsDrawerOpen"
         >
@@ -130,7 +151,7 @@ const { mutateAsync: reportChat } = useReportChatMutation(
 }
 
 main.mobile {
-  height: calc(100% - var(--app-header-bar-height) - var(--app-footer-bar-height));
+  height: 100%;
 
   .ChatView {
     height: 100%;
