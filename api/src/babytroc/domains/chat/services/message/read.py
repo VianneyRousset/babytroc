@@ -92,11 +92,11 @@ async def get_all_messages_requiring_notification(
     """
 
     filter_unseen = ~ChatMessage.seen
-    filter_not_notified_old = ChatMessage.last_notification_date._is(None) & (
-        (func.utcnow() - ChatMessage.creation_date) > timedelta(minutes=30)
+    filter_not_notified_old = ChatMessage.last_notification_date.is_(None) & (
+        (func.now() - ChatMessage.creation_date) > timedelta(minutes=3)
     )
     filter_notified_old = ChatMessage.last_notification_date.is_not(None) & (
-        (func.utcnow() - ChatMessage.last_notification_date) > timedelta(days=2)
+        (func.now() - ChatMessage.last_notification_date) > timedelta(days=2)
     )
 
     # selection
