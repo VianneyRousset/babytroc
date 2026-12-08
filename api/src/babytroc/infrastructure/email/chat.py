@@ -2,11 +2,18 @@ import logging
 from itertools import groupby
 
 from fastapi_mail import FastMail, MessageSchema, MessageType
+from jinja2 import Environment, PackageLoader, select_autoescape
 from pydantic import NameEmail
 
-from babytroc.domains.chat.schemas.read import ChatMessageRead
+from babytroc.domains.chat.schemas.read import ChatMessageExpendedRead
 
 logger = logging.getLogger("email_chat")
+
+
+env = Environment(
+    loader=PackageLoader("babytroc"),
+    autoescape=select_autoescape(),
+)
 
 
 async def send_unseen_chat_messages_email(
@@ -15,7 +22,7 @@ async def send_unseen_chat_messages_email(
     app_name: str,
     host_name: str,
     recipient: NameEmail,
-    messages: list[ChatMessageRead],
+    messages: list[ChatMessageExpendedRead],
 ) -> None:
     """Send an unseen chat messages notification email."""
 
@@ -25,10 +32,13 @@ async def send_unseen_chat_messages_email(
 
     subject = "Nouveaux messages" if len(messages) > 1 else "Nouveau message"
 
-    messages = sorted(messages, key=lambda m: m.chat_id)
+    messages = sorted(messages, key=lambda m: m.chat.id)
+
+    template = env.get_template("email_unseen_chat_messages.html")
+    await template.render_async()
 
     body = f"<h2>Nouveaux messages sur {app_name}</h2>"
-    for chat_id, chat_messages in groupby(messages, key=lambda m: m.chat_id):
+    for chat_id, chat_messages in groupby(messages, key=lambda m: m.chat.id):
         n = len(list(chat_messages))
 
         body += f"<p>{n} "

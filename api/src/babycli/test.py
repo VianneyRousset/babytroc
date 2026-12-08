@@ -23,7 +23,7 @@ async def get_messages():
     for m in messages:
         seen = "Y" if m.seen else ""
         print(
-            f"  {m.id:<6} {m.chat_id!s:<8} "
+            f"  {m.id:<6} {m.chat.id!s:<8} "
             f"{m.creation_date.isoformat():<30} {seen:<2} {m.text or '':<30}"
         )
     print()

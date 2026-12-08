@@ -3,14 +3,17 @@ from datetime import timedelta
 from sqlalchemy import desc, func, select
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from babytroc.domains.chat.errors import ChatMessageNotFoundError
-from babytroc.domains.chat.models import ChatMessage
+from babytroc.domains.chat.models import Chat, ChatMessage
 from babytroc.domains.chat.schemas.query import (
     ChatMessageQueryPageCursor,
     ChatMessageReadQueryFilter,
 )
-from babytroc.domains.chat.schemas.read import ChatMessageRead
+from babytroc.domains.chat.services.chat.read import get_many_chats
+from babytroc.domains.chat.schemas.read import ChatMessageExpendedRead, ChatMessageRead
+from babytroc.domains.item.models import Item
 from babytroc.shared.pagination import QueryPageOptions, QueryPageResult
 
 
@@ -84,7 +87,7 @@ async def list_messages(
 
 async def get_all_messages_requiring_notification(
     db: AsyncSession,
-) -> list[ChatMessageRead]:
+) -> list[ChatMessageExpendedRead]:
     """Get all messages requiring notification.
 
     TODO can be implemented better. Find all chats with unseen old/unotified messages,
@@ -93,7 +96,7 @@ async def get_all_messages_requiring_notification(
 
     filter_unseen = ~ChatMessage.seen
     filter_not_notified_old = ChatMessage.last_notification_date.is_(None) & (
-        (func.now() - ChatMessage.creation_date) > timedelta(minutes=3)
+        (func.now() - ChatMessage.creation_date) > timedelta(minutes=1)
     )
     filter_notified_old = ChatMessage.last_notification_date.is_not(None) & (
         (func.now() - ChatMessage.last_notification_date) > timedelta(days=2)
@@ -105,8 +108,30 @@ async def get_all_messages_requiring_notification(
         .where(filter_unseen)
         .where(filter_not_notified_old | filter_notified_old)
         .order_by(desc(ChatMessage.id))
+    ).options(
+        selectinload(ChatMessage.sender),
     )
 
     messages = list((await db.execute(stmt)).scalars().all())
 
-    return [ChatMessageRead.model_validate(msg) for msg in messages]
+    chats = {
+        chat.id: chat
+        for chat in await get_many_chats(
+            db=db,
+            chat_ids={msg.chat_id for msg in messages},
+        )
+    }
+
+    return [
+        ChatMessageExpendedRead.model_validate(
+            {
+                **{
+                    attr: getattr(msg, attr)
+                    for attr in ChatMessageExpendedRead.model_fields
+                    if attr != "chat"
+                },
+                "chat": chats[msg.chat_id],
+            }
+        )
+        for msg in messages
+    ]
