@@ -11,7 +11,7 @@ from babytroc.domains.auth.models import AuthAccountPasswordResetAuthorization
 from babytroc.domains.user.models import User
 from babytroc.domains.user.services import get_user_by_email_private
 from babytroc.infrastructure.config import AuthConfig
-from babytroc.infrastructure.email_auth import send_account_password_reset_authorization
+from babytroc.infrastructure.email import send_account_password_reset_authorization
 from babytroc.shared.hash import HashedStr
 
 

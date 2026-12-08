@@ -12,7 +12,7 @@ from babytroc.domains.chat.schemas.read import ChatMessageRead, ChatRead
 from babytroc.domains.user import services as user_services
 from babytroc.infrastructure.config import Config
 from babytroc.infrastructure.database import get_session_maker
-from babytroc.infrastructure.email_chat import send_unseen_chat_messages_email
+from babytroc.infrastructure.email import send_unseen_chat_messages_email
 from babytroc.shared.schemas import Base
 
 logger = logging.getLogger("jobs")
