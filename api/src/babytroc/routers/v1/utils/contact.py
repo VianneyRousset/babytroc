@@ -4,8 +4,7 @@ from fastapi import APIRouter, BackgroundTasks, Body, Depends, Request, status
 from fastapi.responses import Response
 from pydantic import BaseModel, EmailStr, StringConstraints
 
-from babytroc.infrastructure.email import get_email_client
-from babytroc.infrastructure.email_contact import send_contact_email
+from babytroc.infrastructure.email import get_email_client, send_contact_email
 from babytroc.routers.v1.auth.verification import maybe_verify_request_credentials
 from babytroc.shared.antibot import AntiBotMixin, verify_antibot
 from babytroc.shared.rate_limit import make_rate_limit_dep
