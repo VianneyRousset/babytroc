@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from asyncio import TaskGroup
 from contextlib import asynccontextmanager
 
@@ -50,12 +51,13 @@ async def lifespan(app: FastAPI):
     )
 
     async with app.state.broadcast, TaskGroup() as tg:
-        tg.create_task(
-            notify_unseen_chat_messages(
-                app.state.config,
-                app.state.email_client,
+        if "PYTEST_CURRENT_TEST" not in os.environ:
+            tg.create_task(
+                notify_unseen_chat_messages(
+                    app.state.config,
+                    app.state.email_client,
+                )
             )
-        )
         yield
     await app.state.redis.aclose()
 
