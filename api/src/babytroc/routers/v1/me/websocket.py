@@ -138,5 +138,5 @@ async def open_websocket(
     finally:
         try:
             await websocket.close(1000)
-        except RuntimeError:
+        except (WebSocketDisconnect, RuntimeError):
             pass
