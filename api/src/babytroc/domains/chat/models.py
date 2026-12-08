@@ -115,6 +115,7 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
             onupdate="CASCADE",
         ),
         index=True,
+        nullable=False,
     )
 
     sender: Mapped["User"] = relationship(

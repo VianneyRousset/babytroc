@@ -24,6 +24,7 @@ async def send_loan_request_created_message(db, event: LoanRequestCreated):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.borrower_id,
                 loan_request_id=event.loan_request_id,
             )
         ],
@@ -45,6 +46,7 @@ async def send_loan_request_accepted_message(db, event: LoanRequestAccepted):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.owner_id,
                 loan_request_id=event.loan_request_id,
             )
         ],
@@ -65,6 +67,7 @@ async def send_loan_request_rejected_message(db, event: LoanRequestRejected):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.owner_id,
                 loan_request_id=event.loan_request_id,
             )
         ],
@@ -85,6 +88,7 @@ async def send_loan_request_cancelled_message(db, event: LoanRequestCancelled):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.borrower_id,
                 loan_request_id=event.loan_request_id,
             )
         ],
@@ -105,6 +109,7 @@ async def send_loan_started_message(db, event: LoanStarted):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.borrower_id,
                 loan_id=event.loan_id,
             )
         ],
@@ -125,6 +130,7 @@ async def send_loan_ended_message(db, event: LoanEnded):
                     item_id=event.item_id,
                     borrower_id=event.borrower_id,
                 ),
+                sender_id=event.owner_id,
                 loan_id=event.loan_id,
             )
         ],

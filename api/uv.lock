@@ -369,6 +369,15 @@ wheels = [
 ]
 
 [[package]]
+name = "asynciolimiter"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/5b/95/e419550994947b564302c6d6641462d1c154e535df7e6a4bedc2801ec6d5/asynciolimiter-1.2.0.tar.gz", hash = "sha256:ac1a237c3dbd3c33041c9f9fc1a687c8e6b5268af69da84399967173a344b265", size = 8343, upload-time = "2025-03-18T08:44:43.489Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ee/91/2fd273f5c9d041e987cb03f487722355527c412870ece6f803fe2799f2a7/asynciolimiter-1.2.0-py3-none-any.whl", hash = "sha256:0d255de14459f961c8baee7f91e114a6ffb9ce5615e9b19c0049e8ae7e2ac84c", size = 8372, upload-time = "2025-03-18T08:44:42.2Z" },
+]
+
+[[package]]
 name = "asyncpg"
 version = "0.32.0"
 source = { registry = "https://pypi.org/simple" }
@@ -459,6 +468,7 @@ dependencies = [
     { name = "aiopathlib" },
     { name = "alembic" },
     { name = "asgi-lifespan" },
+    { name = "asynciolimiter" },
     { name = "asyncpg-listen" },
     { name = "bcrypt" },
     { name = "botocore" },
@@ -509,12 +519,13 @@ requires-dist = [
     { name = "aiopathlib", specifier = ">=0.7.0" },
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "asgi-lifespan", specifier = "==2.*" },
+    { name = "asynciolimiter", specifier = ">=1.2.0" },
     { name = "asyncpg-listen", specifier = ">=0.0.9" },
     { name = "bcrypt", specifier = ">=4.3.0" },
     { name = "botocore", specifier = ">=1.40.61" },
     { name = "broadcaster", extras = ["redis"], git = "https://github.com/encode/broadcaster.git?rev=6b3ea71d4f8fb038fa7d357a1fb3750d58ac614d" },
     { name = "fastapi", extras = ["standard"], specifier = "==0.*" },
-    { name = "fastapi-mail", specifier = ">=1.5.0" },
+    { name = "fastapi-mail", specifier = ">=1.6.8" },
     { name = "pillow", specifier = ">=11.2.1" },
     { name = "posix-ipc", specifier = ">=1.3.2" },
     { name = "pydantic", extras = ["email"] },

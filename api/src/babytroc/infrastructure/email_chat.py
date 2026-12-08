@@ -1,9 +1,12 @@
+import logging
 from itertools import groupby
 
 from fastapi_mail import FastMail, MessageSchema, MessageType
-from pydantic import EmailStr
+from pydantic import NameEmail
 
 from babytroc.domains.chat.schemas.read import ChatMessageRead
+
+logger = logging.getLogger("email_chat")
 
 
 async def send_unseen_chat_messages_email(
@@ -11,7 +14,7 @@ async def send_unseen_chat_messages_email(
     *,
     app_name: str,
     host_name: str,
-    email: EmailStr,
+    recipient: NameEmail,
     messages: list[ChatMessageRead],
 ) -> None:
     """Send an unseen chat messages notification email."""
@@ -20,18 +23,13 @@ async def send_unseen_chat_messages_email(
         msg = "No message given"
         raise ValueError(msg)
 
-    subject = f"Vous avez {len(messages)} "
-
-    if len(messages) > 1:
-        subject += "nouveaux messages."
-    else:
-        subject += "nouveau message."
+    subject = "Nouveaux messages" if len(messages) > 1 else "Nouveau message"
 
     messages = sorted(messages, key=lambda m: m.chat_id)
 
     body = f"<h2>Nouveaux messages sur {app_name}</h2>"
     for chat_id, chat_messages in groupby(messages, key=lambda m: m.chat_id):
-        n = len(chat_messages)
+        n = len(list(chat_messages))
 
         body += f"<p>{n} "
         if n > 1:
@@ -45,9 +43,11 @@ async def send_unseen_chat_messages_email(
 
     message = MessageSchema(
         subject=f"[{app_name}] {subject}",
-        recipients=[email],
+        recipients=[recipient],
         body=body,
         subtype=MessageType.html,
     )
+
+    logger.info("send messages %s", message)
 
     await email_client.send_message(message)

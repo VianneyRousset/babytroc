@@ -84,6 +84,8 @@ async def mark_many_messages_as_notified(
         ChatMessageRead.model_validate(msg) for msg in result.unique().scalars().all()
     ]
 
+    print(updated_messages)
+
     # if not all given messages were updated it means some message ids do not exist
     if len(updated_messages) != len(message_ids):
         missing_message_ids = message_ids - {m.id for m in updated_messages}
