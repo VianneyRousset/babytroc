@@ -64,6 +64,7 @@ async function submit(data: ItemFormData) {
       <Panel :max-width="600">
         <ItemEditionForm
           :is-loading="isLoading"
+					:captcha="true"
           @submit="submit"
         />
       </Panel>

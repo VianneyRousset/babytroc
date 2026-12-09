@@ -13,7 +13,7 @@ from babytroc.domains.auth.errors import (
 from babytroc.domains.auth.events import AccountValidated
 from babytroc.domains.user.models import User
 from babytroc.infrastructure.config import Config
-from babytroc.infrastructure.email_auth import send_account_validation_email
+from babytroc.infrastructure.email import send_account_validation_email
 from babytroc.infrastructure.events import emit
 
 

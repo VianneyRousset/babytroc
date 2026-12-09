@@ -1,0 +1,38 @@
+<body style="margin: 0; padding: 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: sans; padding: 1rem;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="400" cellpadding="0" cellspacing="0" border="0" style="background: #eef0ee; padding: 2rem; border-radius: 1em;">
+          <tr align="center">
+            <td>
+              {% include 'logo.html' %}
+            </td>
+          </tr>
+          <tr align="center">
+            <td>
+              <h3 style="color: #272a27; font-family: sans; margin: 2rem 0; text-align: left;">Vous avez de nouveaux messages:</h3>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: sans">
+                {% for chat in chat_notifications %}
+                <tr>
+                  <td>
+                    <div style="color: #3d5e44; font-size: 1.2rem; font-weight: 600;">{{ chat.sender_name }}</div>
+                    <div style="color: #424a42;">{{ chat.item_name }}</div>
+                  </td>
+                  <td>
+                    <a href="http://localhost/chats/{{ chat.chat_id }}" style="color: black; text-decoration: none;">
+                      <div style="background: #88a98c; border-radius: 0.5rem; padding: 0.8rem 1.2rem; text-align: center; cursor: pointer;">{{ chat.unseen_messages_count }} message</div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>

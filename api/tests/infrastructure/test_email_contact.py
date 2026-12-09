@@ -3,7 +3,7 @@ from email.message import Message
 from fastapi_mail import ConnectionConfig, FastMail
 from pydantic import SecretStr
 
-from babytroc.infrastructure.email_contact import send_contact_email
+from babytroc.infrastructure.email import send_contact_email
 
 
 def _html_body(msg: Message) -> str:

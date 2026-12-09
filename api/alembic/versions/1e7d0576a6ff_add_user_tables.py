@@ -40,6 +40,7 @@ def create_user_table():
         sa.Column("name", sa.String(), nullable=False),
         sa.Column("validated", sa.Boolean(), nullable=False),
         sa.Column("validation_code", sa.UUID(), nullable=False),
+        sa.Column("disabled", sa.Boolean(), server_default="false", nullable=False),
         sa.Column("password_hash", sa.String(), nullable=False),
         sa.Column("admin", sa.Boolean(), server_default="false", nullable=False),
         sa.Column("moderator", sa.Boolean(), server_default="false", nullable=False),
