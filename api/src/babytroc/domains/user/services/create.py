@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from babytroc.domains.user.models import User
 from babytroc.domains.user.schemas.create import UserCreate
 from babytroc.domains.user.schemas.private import UserPrivateRead
-from babytroc.infrastructure.email_auth import send_account_validation_email
+from babytroc.infrastructure.email import send_account_validation_email
 from babytroc.shared.hash import HashedStr
 
 from .read import get_many_users_private, get_user_private

@@ -14,7 +14,7 @@ dependencies = [
   "broadcaster[redis] @ git+https://github.com/encode/broadcaster.git@6b3ea71d4f8fb038fa7d357a1fb3750d58ac614d",
   "redis[hiredis]>=5.0.0",
   "pydantic[email]",
-  "fastapi-mail>=1.5.0",
+  "fastapi-mail>=1.6.8",
   "bcrypt>=4.3.0",
   "posix-ipc>=1.3.2",
   "aiohttp>=3.13.2",
@@ -25,6 +25,8 @@ dependencies = [
   "aioboto3>=13.0.0",
   "botocore>=1.40.61",
   "aiopathlib>=0.7.0",
+  "asynciolimiter>=1.2.0",
+  "jinja2>=3.1.6",
 ]
 
 [build-system]

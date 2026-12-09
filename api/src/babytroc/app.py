@@ -1,4 +1,7 @@
 import asyncio
+import logging
+import os
+from asyncio import TaskGroup
 from contextlib import asynccontextmanager
 
 import redis.asyncio as redis_async
@@ -26,9 +29,16 @@ from .infrastructure.database import create_session_maker, init_db_session_depen
 from .infrastructure.email import init_email_dependency
 from .infrastructure.events import init_event_management, shutdown_event_management
 from .infrastructure.image_processing import init_image_processing_dependency
+from .infrastructure.job import notify_unseen_chat_messages
 from .infrastructure.pubsub import init_broadcast_dependency
 from .infrastructure.redis import create_redis_client
 from .routers.v1 import router
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
 
 
 # TODO check usefull ?
@@ -40,7 +50,14 @@ async def lifespan(app: FastAPI):
         email_client=app.state.email_client,
     )
 
-    async with app.state.broadcast:
+    async with app.state.broadcast, TaskGroup() as tg:
+        if "PYTEST_CURRENT_TEST" not in os.environ:
+            tg.create_task(
+                notify_unseen_chat_messages(
+                    app.state.config,
+                    app.state.email_client,
+                )
+            )
         yield
     await app.state.redis.aclose()
 
@@ -79,6 +96,7 @@ def create_app(
         config = Config.from_env()
 
     app = FastAPI(
+        title=config.app_name,
         lifespan=lifespan,
     )
 

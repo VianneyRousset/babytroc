@@ -1,15 +1,19 @@
+from datetime import datetime
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    DateTime,
     Enum,
     ForeignKey,
     ForeignKeyConstraint,
+    Index,
     Integer,
     PrimaryKeyConstraint,
     Text,
     and_,
+    null,
     or_,
 )
 from sqlalchemy.ext.hybrid import hybrid_property
@@ -111,6 +115,7 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
             onupdate="CASCADE",
         ),
         index=True,
+        nullable=False,
     )
 
     sender: Mapped["User"] = relationship(
@@ -148,6 +153,13 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
     seen: Mapped[bool] = mapped_column(
         Boolean,
         default=False,
+    )
+
+    last_notification_date: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        server_default=null(),
+        default=None,
     )
 
     @hybrid_property
@@ -198,5 +210,12 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
                 message_type == ChatMessageType.item_available,
             ),
             name="message_type_non_null_attributes",
+        ),
+        Index(
+            "idx_only_unseen_messages",
+            "id",
+            seen,
+            unique=True,
+            postgresql_where=(~seen),
         ),
     )

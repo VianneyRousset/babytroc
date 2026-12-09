@@ -5,7 +5,7 @@ from fastapi_mail import FastMail
 from babytroc.domains.moderation import services as moderation_services
 from babytroc.domains.moderation.events import ModerationReportingCreated
 from babytroc.infrastructure.config import Config
-from babytroc.infrastructure.email_report import send_moderation_reporting_email
+from babytroc.infrastructure.email import send_moderation_reporting_email
 from babytroc.infrastructure.events import on
 from babytroc.infrastructure.tasks import BackgroundTaskManager
 
