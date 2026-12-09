@@ -10,7 +10,10 @@ from babytroc.domains.chat import services as chat_services
 from babytroc.domains.user import services as user_services
 from babytroc.infrastructure.config import Config
 from babytroc.infrastructure.database import get_session_maker
-from babytroc.infrastructure.email import send_unseen_chat_messages_email
+from babytroc.infrastructure.email import (
+    ChatNotification,
+    send_unseen_chat_messages_email,
+)
 
 logger = logging.getLogger("jobs")
 
@@ -58,8 +61,16 @@ async def notify_unseen_chat_messages(
             }
 
         async with TaskGroup() as tg:
-            for receiver_id, messages in messages_grouped_by_receiver.items():
+            for receiver_id, receiver_messages in messages_grouped_by_receiver.items():
                 recipient = recipients[receiver_id]
+
+                messages_grouped_by_chat = [
+                    list(messages)
+                    for _, messages in groupby(
+                        sorted(receiver_messages, key=lambda m: m.chat.id),
+                        key=lambda m: m.chat.id,
+                    )
+                ]
 
                 tg.create_task(
                     send_unseen_chat_messages_email(
@@ -70,7 +81,15 @@ async def notify_unseen_chat_messages(
                             name=recipient.name,
                             email=recipient.email,
                         ),
-                        messages=messages,
+                        chat_notifications=[
+                            ChatNotification(
+                                chat_id=str(messages[0].chat.id),
+                                sender_name=messages[0].sender.name,
+                                item_name=messages[0].chat.item.name,
+                                unseen_messages_count=len(messages),
+                            )
+                            for messages in messages_grouped_by_chat
+                        ],
                     )
                 )
 
