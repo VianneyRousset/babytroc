@@ -1,11 +1,9 @@
 import logging
-from itertools import groupby
+from dataclasses import dataclass
 
 from fastapi_mail import FastMail, MessageSchema, MessageType
 from jinja2 import Environment, PackageLoader, select_autoescape
 from pydantic import NameEmail
-
-from babytroc.domains.chat.schemas.read import ChatMessageExpendedRead
 
 logger = logging.getLogger("email_chat")
 
@@ -13,7 +11,16 @@ logger = logging.getLogger("email_chat")
 env = Environment(
     loader=PackageLoader("babytroc"),
     autoescape=select_autoescape(),
+    enable_async=True,
 )
+
+
+@dataclass
+class ChatNotification:
+    chat_id: str
+    sender_name: str
+    item_name: str
+    unseen_messages_count: int
 
 
 async def send_unseen_chat_messages_email(
@@ -22,37 +29,19 @@ async def send_unseen_chat_messages_email(
     app_name: str,
     host_name: str,
     recipient: NameEmail,
-    messages: list[ChatMessageExpendedRead],
+    chat_notifications: list[ChatNotification],
 ) -> None:
     """Send an unseen chat messages notification email."""
 
-    if len(messages) == 0:
-        msg = "No message given"
+    if not chat_notifications:
+        msg = "No chat notification provided"
         raise ValueError(msg)
 
-    subject = "Nouveaux messages" if len(messages) > 1 else "Nouveau message"
-
-    messages = sorted(messages, key=lambda m: m.chat.id)
-
     template = env.get_template("email_unseen_chat_messages.html")
-    await template.render_async()
-
-    body = f"<h2>Nouveaux messages sur {app_name}</h2>"
-    for chat_id, chat_messages in groupby(messages, key=lambda m: m.chat.id):
-        n = len(list(chat_messages))
-
-        body += f"<p>{n} "
-        if n > 1:
-            body += "nouveaux messages "
-        else:
-            body += "nouveau message "
-
-        body += (
-            f'dans <a href="https://{host_name}/chats/{chat_id!s}">{chat_id}</a></p>'
-        )
+    body = await template.render_async(chat_notifications=chat_notifications)
 
     message = MessageSchema(
-        subject=f"[{app_name}] {subject}",
+        subject=f"[{app_name}] Nouveaux messages",
         recipients=[recipient],
         body=body,
         subtype=MessageType.html,

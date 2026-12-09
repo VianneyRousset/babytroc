@@ -6,14 +6,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from babytroc.domains.chat.errors import ChatMessageNotFoundError
-from babytroc.domains.chat.models import Chat, ChatMessage
+from babytroc.domains.chat.models import ChatMessage
 from babytroc.domains.chat.schemas.query import (
     ChatMessageQueryPageCursor,
     ChatMessageReadQueryFilter,
 )
-from babytroc.domains.chat.services.chat.read import get_many_chats
 from babytroc.domains.chat.schemas.read import ChatMessageExpendedRead, ChatMessageRead
-from babytroc.domains.item.models import Item
+from babytroc.domains.chat.services.chat.read import get_many_chats
 from babytroc.shared.pagination import QueryPageOptions, QueryPageResult
 
 
