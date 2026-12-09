@@ -4,37 +4,6 @@ definePageMeta({
 	appBack: true,
 	appTitle: "FAQ",
 });
-
-const faq = [
-	{
-		q: "Qu'est-ce que Babytroc\u00a0?",
-		a: "Babytroc est une plateforme lausannoise qui permet aux parents de pr\u00eater et d'emprunter des articles pour enfants entre particuliers. L'objectif est de r\u00e9duire le gaspillage et de rendre la parentalit\u00e9 plus accessible.",
-	},
-	{
-		q: "Comment \u00e7a marche\u00a0?",
-		a: "Cr\u00e9ez un compte, publiez les articles que vous souhaitez pr\u00eater, et parcourez les annonces pour trouver ce dont vous avez besoin. Contactez le pr\u00eateur via la messagerie int\u00e9gr\u00e9e pour organiser l'emprunt.",
-	},
-	{
-		q: "Est-ce gratuit\u00a0?",
-		a: "Oui, Babytroc est enti\u00e8rement gratuit. Aucun frais n'est appliqu\u00e9 pour publier une annonce ou emprunter un article.",
-	},
-	{
-		q: "Comment cr\u00e9er un compte\u00a0?",
-		a: "Rendez-vous sur la page de connexion et suivez les instructions pour cr\u00e9er votre compte. Vous aurez besoin d'une adresse email valide.",
-	},
-	{
-		q: "Comment contacter un pr\u00eateur\u00a0?",
-		a: "Sur la page d'un article, utilisez le bouton de contact pour envoyer un message au pr\u00eateur via notre messagerie int\u00e9gr\u00e9e.",
-	},
-	{
-		q: "Que faire en cas de probl\u00e8me avec un article\u00a0?",
-		a: "Contactez-nous via la page Contact. Nous ferons de notre mieux pour vous aider \u00e0 r\u00e9soudre la situation.",
-	},
-	{
-		q: "Mes donn\u00e9es sont-elles prot\u00e9g\u00e9es\u00a0?",
-		a: "Oui, nous prenons la protection de vos donn\u00e9es tr\u00e8s au s\u00e9rieux. Consultez notre page Politiques pour en savoir plus sur notre politique de confidentialit\u00e9.",
-	},
-];
 </script>
 
 <template>
@@ -43,14 +12,192 @@ const faq = [
     :max-width="600"
   >
     <main>
-      <details
-        v-for="(item, i) in faq"
-        :key="i"
-        class="faq-item"
-      >
-        <summary>{{ item.q }}</summary>
-        <p>{{ item.a }}</p>
-      </details>
+      <section>
+        <h2>Le rôle de Babytroc</h2>
+
+        <details>
+          <summary>Qu'est-ce que Babytroc ?</summary>
+          <p>Babytroc est une plateforme lausannoise gratuite qui met des particuliers en relation pour se prêter du matériel de puériculture. Babytroc ne possède, ne stocke, ne vérifie et ne transporte aucun objet.</p>
+        </details>
+
+        <details>
+          <summary>Babytroc est-il responsable si un objet pose problème ?</summary>
+          <p>Non. Babytroc est un simple intermédiaire technique. L’état, la sécurité et la conformité des objets, ainsi que le déroulement du prêt, relèvent de la responsabilité du prêteur et de l’emprunteur. Babytroc ne garantit ni l’exactitude des annonces, ni l’identité ou le sérieux des membres.</p>
+        </details>
+
+        <details>
+          <summary>Pourquoi babytroc ne contrôle pas les objets ?</summary>
+          <p>Parce que les objets passent directement de main en main, sans jamais transiter par la plateforme. C’est à vous de les inspecter avant de les utiliser, en particulier pour tout ce qui touche à la sécurité de votre enfant.</p>
+          <p><b>Notre conseil:</b> faites un état des lieux, prenez quelques photos de l’objet au moment de la remise et du retour.</p>
+        </details>
+
+        <details>
+          <summary>Est-ce que babytroc peut intervenir en cas de litige ?</summary>
+          <p>Nous pouvons suspendre un compte qui ne respecte pas les règles, mais nous ne sommes ni arbitre, ni assurance. Un désaccord se règle entre les deux personnes concernées (voir <a href="#damaged-lost-items">Objet abîmé, perdu ou non rendu</a>).</p>
+        </details>
+
+      </section>
+      <section>
+        <h2>Le prêt entre particuliers</h2>
+
+        <details>
+          <summary>Comment emprunter un objet ?</summary>
+          <p>Créez un compte, publiez les objets que vous souhaitez prêter, et parcourez les annonces pour trouver ce dont vous avez besoin. Contactez le prêteur via la messagerie intégrée pour organiser l'emprunt.</p>
+        </details>
+
+        <details>
+          <summary>Avec qui est-ce que je conclus le prêt ?</summary>
+          <p>Avec l’autre membre concerné par le prêt. En droit suisse, prêter un objet gratuitement est un « prêt à usage » (art. 305 et suivants du Code des obligations). Le prêt existe dès que l’objet est remis, même en l’absence de toute preuve écrite ou signature.</p>
+          <p><b>Notre conseil:</b> noter les coordonnées exactes du prêteur ou de l’emprunter (nom, prénom, adresse), ainsi que son numéro de téléphone, afin de vous assurer que vous avez d’autres moyens de communication que la plateforme babytroc.ch.</p>
+        </details>
+
+        <details>
+          <summary>Le prêt est-il vraiment gratuit ?</summary>
+          <p>Oui. Aucune somme ne peut être demandée pour l’usage d’un objet, ni location déguisée (« participation aux frais »), ni caution. Aucun frais n’est appliqué pour publier une annonce.</p>
+          <p><b>Notre conseil:</b> ne prêtez pas d’objets fragiles, de grande valeur ou auxquels vous tenez particulièrement.</p>
+        </details>
+
+        <details>
+          <summary>Puis-je utiliser babytroc pour vendre ou louer ?</summary>
+          <p>Non, babytroc est réservés aux prêts gratuits entre particuliers. Sont interdits : la vente, la location, l’échange contre paiement, la publicité et les comptes de professionnels (magasins, loueurs, crèches qui équipent leurs structures).</p>
+        </details>
+
+        <details>
+          <summary>Puis-je revendre un objet emprunté ?</summary>
+          <p>Non, jamais. L’objet reste la propriété du prêteur pendant toute la durée du prêt. Le revendre, le donner ou le garder est un abus de confiance et peut faire l’objet d’une plainte pénale.</p>
+        </details>
+
+        <details>
+          <summary>Que se passe-t-il en cas d’usage commercial ?</summary>
+          <p>Les annonces sont retirées et le compte peut être suspendu sans préavis.</p>
+        </details>
+
+        <details>
+          <summary>Que doit faire le prêteur ?</summary>
+          <ul>
+            <li>Décrire l’objet honnêtement : défauts, pièces manquantes, âge, historique (ancienneté ou réparation)</li>
+            <li>Publiez des photos authentiques de l’objet (pas de photos de catalogue). Ne publiez jamais de photos montrant le visage d’enfants. Montrez le minimum nécessaire de votre intérieur.</li>
+            <li>Signaler tout défaut connu qui pourrait mettre un enfant en danger.</li>
+            <li>Si disponible et utile, fournir la notice d’utilisation</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Que doit faire l’emprunteur ?</summary>
+          <ul>
+            <li>Utiliser l’objet normalement, selon son usage prévu et la notice du fabricant.</li>
+            <li>Ne pas le prêter à son tour sans l’accord du prêteur.</li>
+            <li>Assumer les petits frais d’entretien courant (nettoyage par exemple).</li>
+            <li>Le rendre à la date convenue, propre et dans l’état reçu, usure normale mise à part.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Combien de temps dure un prêt ?</summary>
+          <p>Ce que vous convenez ensemble. Fixez une date de retour par écrit dans la messagerie babytroc : c’est votre meilleure preuve en cas de désaccord. Sans date convenue, le prêteur peut demander le retour à sa convenance. </p>
+        </details>
+
+      </section>
+      <section>
+        <h2 id="item-safety">Sécurité des objets</h2>
+
+        <details>
+          <summary>Qui vérifie qu’un objet est sûr ?</summary>
+          <p>Vous. Inspectez chaque objet avant de l’utiliser avec un enfant : solidité, fixations, freins, sangles, pièces manquantes. En cas de doute, ne l’utilisez pas.</p>
+        </details>
+
+        <details>
+          <summary>Quels objets sont interdits au prêt ?</summary>
+          <ul>
+            <li>Les sièges auto ayant subi un accident, trop anciens (la législation fixe un délai de 7 ans dès la date de fabrication inscrite sur le siège auto) ou non-réglementaires en Suisse (mention ECE R44 ou ECE R129 / « i-Size »).</li>
+            <li>Les casques de ski ou de vélo, pour raisons de sécurité.</li>
+            <li>Les objets ayant fait l’objet d’un rappel par le fabricant ou des autorités.</li>
+            <li>Les petits objets d’hygiène personnelle ou d’alimentation (tétines, biberons, téterelle, thermomètres, cuillères).</li>
+            <li>Les habits quotidiens et maillots de bain (sont admis les combinaisons d’hiver, gigoteuses, autres vêtements fonctionnels).</li>
+            <li>Les tire-laits pour raisons d’hygiène.</li>
+            <li>Les dispositifs médicaux soumis à réglementation</li>
+            <li>Tout ce qui n’est pas du matériel de puériculture.</li>
+          </ul>
+        </details>
+
+        </section>
+        <section>
+          <h2>Compte et données personnelles</h2>
+
+        <details>
+          <summary>Comment est créé mon compte ?</summary>
+          <p>Suivez les instructions depuis <a :href="`/me/account/new`">la page de connexion</a> pour créer votre compte. Vous aurez besoin d'une adresse email valide.</p>
+        </details>
+
+        <details>
+          <summary>Comment contacter un prêteur ?</summary>
+          <p>Allez sur la page de l’objet qui vous intéresse, puis utilisez le bouton de contact pour envoyer un message au prêteur via notre messagerie intégrée.</p>
+        </details>
+
+        <details>
+          <summary>Quelles données collectez-vous ?</summary>
+          <p>Nous prenons la protection de vos données très au sérieux. Nous collectons le strict nécessaire pour les besoins de la plateforme (gestion du compte, communication entre utilisateurs et amélioration du service). Consultez notre page <a href="/me/politics#privacy">Politique de confidentialité</a> pour plus d’informations.</p>
+        </details>
+
+        </section>
+        <section>
+        <h2 id="damaged-lost-items">Objet abîmé, perdu ou non-rendu</h2>
+
+        <details>
+          <summary>L’objet m’est rendu abîmé, que faire ?</summary>
+          <ol>
+            <li>Prenez des photos et écrivez à l’emprunteur dans la messagerie, en restant factuel</li>
+            <li>Cherchez un accord : réparation, remplacement ou dédommagement.</li>
+            <li>L’usure normale n’est pas un dommage. L’emprunter répond des dégâts causés par un usage anormal ou négligent.</li>
+            <li>Votre assurance responsabilité civile (RC) privée, ou celle de l’emprunteur, peut souvent couvrir le dommage. Renseignez-vous quant aux « objets confiés » ou « dommages matériels à des tiers » auprès de vos assurances respectives.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>On ne me rend pas l’objet, que faire ?</summary>
+          <ol>
+            <li>Relancez par la messagerie, en rappelant la date convenue.</li>
+            <li>Sans réponse après quelques jours, signalez le membre à babytroc. Nous pouvons contacter la personne par email ou suspendre son compte.</li>
+            <li>Pour récupérer l’objet ou sa valeur, la démarche se fait entre vous, au besoin devant l’autorité de conciliation de votre commune ou par une plainte pénale (abus de confiance). Babytroc ne peut pas le faire à votre place.</li>
+          </ol>
+          <p><b>Notre conseil:</b> au moment du prêt, notez les coordonnées exactes du prêteur ou de l’emprunter (nom, prénom, adresse), ainsi que son numéro de téléphone, afin d’avoir d’autres moyens de communication que la plateforme babytroc.</p>
+        </details>
+
+        <details>
+          <summary>Babytroc peut-il me donner les coordonnées de l’emprunteur ?</summary>
+          <p>Nous ne transmettons pas de données personnelles à un autre membre. Nous ne les communiquons qu’aux autorités, sur demande légale (police, justice).</p>
+        </details>
+
+        <details>
+          <summary>J’ai abîmé ou perdu un objet emprunté, que faire ?</summary>
+          <p>Prévenez le prêteur tout de suite et proposez une solution. C’est la base de la confiance sur Babytroc. Contactez aussi votre assurance RC pour savoir si elle peut entrer en matière.</p>
+        </details>
+
+        </section>
+        <section>
+        <h2>Signaler un abus</h2>
+
+        <details>
+          <summary>Que puis-je signaler ?</summary>
+          <p>Une annonce d’objet interdit ou dangereux (voir <a href="#item-safety">sécurité des objets</a>), une demande d’argent, un objet non rendu, un message insultant ou insistant, un faux profil, une tentative d’arnaque, ou tout comportement inquiétant envers des enfants. </p>
+        </details>
+
+        <details>
+          <summary>Comment signaler ?</summary>
+          <p>Avec le bouton « signaler » présent sur chaque annonce, profil ou conversation. Décrivez ce qui s’est passé en quelques lignes. Le membre signalé ne sait pas qui l’a signalé.</p>
+        </details>
+
+        <details>
+          <summary>Que fait babytroc ensuite ?</summary>
+          <p>Nous examinons chaque signalement et pouvons retirer une annonce, avertir, suspendre ou supprimer un compte dans un délai de 72 heures ouvrables.</p>
+        </details>
+
+        <details>
+          <summary>Et en cas de danger ?</summary>
+          <p>Si vous pensez qu’un enfant est en danger ou si vous êtes victime d’une infraction, contactez directement la police (117). Babytroc n’est pas un service d’urgence.</p>
+        </details>
+
+      </section>
     </main>
   </AppPage>
 </template>
@@ -62,11 +209,38 @@ main {
   padding: $space-4;
 }
 
-.faq-item {
+section {
+  @include flex-column;
+  align-items: stretch;
+  gap: $space-3;
+  padding: $space-6 0;
+
+  h2 {
+    transition: all 0.3s ease;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+
+    &:target {
+      color: $primary-500;
+      text-shadow: 0 0 1rem $primary-200;
+    }
+  }
+
+  a {
+    color: $primary-500;
+    font-weight: 600;
+  }
+}
+
+details {
   background: $bg-surface;
   border-radius: $radius-md;
   box-shadow: $shadow-sm;
   overflow: hidden;
+
 
   summary {
     padding: $space-4;
