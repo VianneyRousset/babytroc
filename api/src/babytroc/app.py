@@ -29,7 +29,7 @@ from .infrastructure.database import create_session_maker, init_db_session_depen
 from .infrastructure.email import init_email_dependency
 from .infrastructure.events import init_event_management, shutdown_event_management
 from .infrastructure.image_processing import init_image_processing_dependency
-from .infrastructure.jobs import notify_unseen_chat_messages
+from .infrastructure.job import notify_unseen_chat_messages
 from .infrastructure.pubsub import init_broadcast_dependency
 from .infrastructure.redis import create_redis_client
 from .routers.v1 import router
