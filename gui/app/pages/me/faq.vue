@@ -279,7 +279,7 @@ details {
     li {
       padding: 0.2rem 0 0.2rem 0.2rem;
     }
-    
+
   }
 
   ol {
