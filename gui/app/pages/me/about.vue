@@ -16,53 +16,35 @@ definePageMeta({
         <template #icon>
           <img src="/babytroc-logo-name.svg" />
         </template>
-        <p class="tagline">
-          La plateforme lausannoise de prêt d'articles pour enfants entre particuliers.
-        </p>
+        <p class="tagline">La plateforme de prêt gratuit d’articles pour bébé</p>
       </PanelBanner>
 
-      <section class="section">
-        <h2>Notre mission</h2>
-        <p>
-          Babytroc est née d'une idée simple : les enfants grandissent vite,
-          mais leurs affaires peuvent encore servir. Notre mission est de réduire le
-          gaspillage, renforcer la confiance entre parents et rendre la parentalité
-          plus accessible en facilitant le prêt d'articles pour enfants entre familles.
-        </p>
+      <section>
+        <h2>Mission</h2>
+        <p>Babytroc est né d’une idée simple: les enfants grandissent vite, mais leurs affaires peuvent encore servir. La mission de babytroc est de faciliter le prêt gratuit d’objets pour bébé: davantage de place dans la cave pour les prêteurs, moins de dépenses pour les emprunteurs... et pour tous: une charge mentale divisée par deux!</p>
+        <p>Un cododo, une baignoire pour bébé, un transat, tapis d’éveil ou coussin d’allaitement... Toutes ces affaires de bébé qu’on utilise quelques mois et qui restent ensuite des mois ou des années dans la cave... pourraient tout aussi bien rendre service au nouveau bébé des amis ou des voisins.</p>
+        <p>Mais jeune parent, prêter à droite à gauche, ça veut souvent dire plus de charge mentale... Avec babytroc, tout est sous contrôle : qu’ai-je prêté, à qui et depuis quand.</p>
+        <p>Même si vous ne prêtez qu’à vos proches, c’est le moyen le plus simple de garder une trace.</p>
       </section>
 
       <hr class="divider">
 
-      <section class="section">
+      <section>
         <h2>Comment ça marche</h2>
         <ol>
-          <li>
-            <strong>Publiez</strong> vos articles pour enfants que vous n'utilisez plus
-          </li>
-          <li>
-            <strong>Empruntez</strong> ce dont vous avez besoin près de chez vous
-          </li>
-          <li>
-            <strong>Restituez</strong> l'article une fois que vous n'en avez plus besoin
-          </li>
+          <li>Publiez vos objets pour bébé que vous n’utilisez pas actuellement et commencez à les prêter à vos voisins</li>
+          <li>Empruntez ce dont vous avez besoin près de chez vous</li>
+          <li>Restituez l’objet à la date convenue avec l’autre membre</li>
         </ol>
       </section>
 
       <hr class="divider">
 
-      <section class="section">
+      <section>
         <h2>Nos valeurs</h2>
-        <ul>
-          <li>
-            <strong>Confiance :</strong> une communauté fondée sur la confiance entre parents
-          </li>
-          <li>
-            <strong>Durabilité :</strong> donner une seconde vie aux objets plutôt que d'acheter du neuf
-          </li>
-          <li>
-            <strong>Communauté :</strong> connecter les familles locales et renforcer les liens de voisinage
-          </li>
-        </ul>
+        <p><b>Confiance</b> Babytroc souhaite créer une communauté fondée sur la confiance entre parents.</p>
+        <p><b>Durabilité:</b> babytroc permet de donner une seconde vie aux objets, plutôt que d’acheter du neuf</p>
+        <p><b>Communauté:</b> Babytroc connecte les familles à l’échelle local et renforce les liens de voisinage.</p>
       </section>
     </main>
   </AppPage>
@@ -97,7 +79,7 @@ main {
   margin: $space-2 0;
 }
 
-.section {
+section {
   @include flex-column;
   align-items: stretch;
   gap: $space-3;
@@ -107,12 +89,9 @@ main {
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.25rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0;
   }
 
   p {
-    margin: 0;
     color: $text-secondary;
     line-height: 1.6;
   }
@@ -120,17 +99,15 @@ main {
   li {
     color: $text-secondary;
     line-height: 1.6;
-    &::marker {
-      font-weight: bold;
-    }
   }
 
-  ol, ul {
-    margin: 0;
-    padding-left: 2em;
-    display: table;
-
-    gap: $space-2;
+  ol {
+    list-style: decimal;
   }
+
+  ul {
+    list-style: disc;
+  }
+
 }
 </style>
