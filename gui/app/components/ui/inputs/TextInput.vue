@@ -52,6 +52,7 @@ const _type = computed(() => {
       :size="1"
       :placeholder="props.placeholder"
       :type="_type"
+      :autocomplete="autocomplete"
       :disabled="props.disabled"
       :readonly="props.readonly"
       :tabindex="props.tabindex"
