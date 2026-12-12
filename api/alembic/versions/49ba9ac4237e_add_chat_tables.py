@@ -114,13 +114,13 @@ def create_chat_message_table():
         sa.ForeignKeyConstraint(
             ["loan_request_id"],
             ["loan_request.id"],
-            ondelete="SET NULL",
+            ondelete="CASCADE",
             onupdate="CASCADE",
         ),
         sa.ForeignKeyConstraint(
             ["loan_id"],
             ["loan.id"],
-            ondelete="SET NULL",
+            ondelete="CASCADE",
             onupdate="CASCADE",
         ),
         sa.CheckConstraint(
