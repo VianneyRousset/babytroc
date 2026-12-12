@@ -12,7 +12,6 @@ class TestUserDelete:
     - Deletion should work even if user has saved items.
     - Deletion should work even if user has loan requests.
     - Deletion should work even if user has chat messages.
-    - Deletion should work even if user is loaning an item.
     """
 
     async def test_delete_user(
@@ -53,15 +52,6 @@ class TestUserDelete:
             },
         )
 
-        # create bob borrowing alice's item
-        resp = await bob_client.post(f"/api/v1/items/{alice_items[0].id}/request")
-        resp.raise_for_status()
-        req_id = resp.json()["id"]
-        resp = await alice_client.post(f"/api/v1/me/loans/requests/{req_id}/accept")
-        resp.raise_for_status()
-        resp = await bob_client.post(f"/api/v1/me/borrowings/requests/{req_id}/execute")
-        resp.raise_for_status()
-
         # delete user
         resp = await alice_client.delete("/api/v1/me")
         resp.raise_for_status()
@@ -74,10 +64,11 @@ class TestUserDelete:
 class TestUserCannotDelete:
     """
     Test user cannot be deleted.
-    - Deletion should be impossible if the user if borring an item.
+    - Deletion should be impossible if the user is borrowing an item.
+    - Deletion should be impossible if the user is loaning an item.
     """
 
-    async def test_delete_user_fails_active_borrowing(
+    async def test_delete_user_fails_active_loan(
         self,
         client: AsyncClient,
         alice_client: AsyncClient,
@@ -87,7 +78,7 @@ class TestUserCannotDelete:
         bob_items: list[ItemRead],
         bob_client: AsyncClient,
     ):
-        """Check an user cannot delete the account."""
+        """Check an user cannot delete the account if the user has an active loan."""
 
         # create bob borrowing alice's item
         resp = await bob_client.post(f"/api/v1/items/{alice_items[0].id}/request")
@@ -98,8 +89,16 @@ class TestUserCannotDelete:
         resp = await bob_client.post(f"/api/v1/me/borrowings/requests/{req_id}/execute")
         resp.raise_for_status()
 
-        # delete user
+        # deleting alice should fail
         resp = await alice_client.delete("/api/v1/me")
+        assert not resp.is_success
+
+        # ensure user still exists
+        resp = await client.get(f"/api/v1/users/{alice.id}")
+        assert resp.is_success
+
+        # deleting bob should fail
+        resp = await bob_client.delete("/api/v1/me")
         assert not resp.is_success
 
         # ensure user still exists
