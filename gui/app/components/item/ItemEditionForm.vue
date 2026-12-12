@@ -61,6 +61,9 @@ const capConfigured = computed<boolean>(
 	() => cap.apiUrl !== "" && cap.siteKey !== "",
 );
 
+// read terms of use
+const acceptedTerms = ref(false);
+
 // honeypot
 const website = ref("");
 
@@ -94,7 +97,8 @@ const valid = computed(
 		) &&
 		(!props.captcha || (unref(capConfigured) && unref(capToken) !== "")) &&
 		unref(imagesStatus) === "success" &&
-		unref(images).every((img: string | undefined) => img != null),
+		unref(images).every((img: string | undefined) => img != null) &&
+		unref(acceptedTerms),
 );
 
 function openStudioOverlay() {
@@ -237,7 +241,12 @@ function onclick() {
     >
       Captcha indisponible. Création désactivée.
     </PanelBanner>
-  
+
+    <div class="checkbox">
+      <input v-model="acceptedTerms" type="checkbox" id="terms-of-use" name="terms-of-use" />
+      <label for="term-of-use">J'ai lu et accepté les <a href="/me/politics#terms-of-use" target="_blank" rel="noopener">conditions d'utilisation</a></label>
+    </div>
+
     <TextButton
       aspect="flat"
       color="primary"
@@ -274,6 +283,26 @@ section {
     color: $text-secondary;
     margin: 0;
   }
+
+}
+
+.checkbox {
+
+  @include flex-row;
+  gap: 1rem;
+
+  input {
+    height: 1.5rem;
+    width: 1.5rem;
+    background: red;
+    cursor: pointer;
+  }
+
+  a {
+    color: $primary-600;
+    font-weight: 600;
+  }
+
 }
 
 .ItemImagesInput {
