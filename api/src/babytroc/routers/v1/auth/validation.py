@@ -34,11 +34,11 @@ async def resend_validation_email(
     )
 
     # send email
-    await auth_services.send_validation_email(
+    background_tasks.add_task(
+        auth_services.send_validation_email,
         db=db,
         user_id=client_id,
         email_client=email_client,
-        background_tasks=background_tasks,
         config=request.app.state.config,
     )
 
