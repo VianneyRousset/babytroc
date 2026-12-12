@@ -116,6 +116,7 @@ async function go() {
       <TextInput
         v-model="email"
         type="email"
+				autocomplete="email"
         placeholder="Email"
         :tabindex="1"
         autofocus

@@ -42,6 +42,7 @@ tryOnUnmounted(stop);
       <TextInput
         v-model="password"
         v-bind="props"
+				autocomplete="new-password"
         :status="status"
         @keyup.enter="next"
         @blur="() => (touched = true)"

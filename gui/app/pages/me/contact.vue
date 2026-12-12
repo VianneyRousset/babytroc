@@ -149,6 +149,7 @@ function resetForNewMessage() {
               Nom
               <TextInput
                 v-model="nom"
+                autocomplete="nickname"
                 placeholder="Votre nom"
                 :readonly="loggedIn === true"
                 :disabled="isLoading"
@@ -159,6 +160,7 @@ function resetForNewMessage() {
               <TextInput
                 v-model="email"
                 type="email"
+                autocomplete="email"
                 placeholder="Votre adresse email"
                 :readonly="loggedIn === true"
                 :disabled="isLoading"

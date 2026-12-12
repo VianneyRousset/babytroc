@@ -42,6 +42,7 @@ tryOnUnmounted(stop);
       <TextInput
         v-model="email"
         v-bind="props"
+				autocomplete="email"
         :status="status"
         @keyup.enter="next"
         @blur="() => (touched = true)"
