@@ -77,7 +77,6 @@ async def apply_account_password_reset(
         authorization_code=authorization_code,
         new_password=user_password_update.password,
         email_client=email_client,
-        background_tasks=background_tasks,
         app_name=request.app.state.config.app_name,
         config=request.app.state.config.auth,
     )
