@@ -12,8 +12,6 @@ class TestUserDelete:
     - Deletion should work even if user has saved items.
     - Deletion should work even if user has loan requests.
     - Deletion should work even if user has chat messages.
-    - Deletion should be impossible if the user is borrowing an item.
-    - Deletion should be impossible if the user is loaning an item.
     """
 
     async def test_delete_user(
@@ -91,6 +89,14 @@ class TestUserDelete:
         # ensure user does not exist anymore
         resp = await client.get(f"/api/v1/users/{alice.id}")
         assert resp.status_code == 404
+
+
+class TestInvalidUserDelete:
+    """
+    Test invalid user delete.
+    - Deletion should be impossible if the user is borrowing an item.
+    - Deletion should be impossible if the user is loaning an item.
+    """
 
     async def test_delete_user_fails_active_loan(
         self,

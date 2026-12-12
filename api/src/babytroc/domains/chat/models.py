@@ -134,7 +134,7 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
         Integer,
         ForeignKey(
             "loan_request.id",
-            ondelete="SET NULL",
+            ondelete="CASCADE",
             onupdate="CASCADE",
         ),
         nullable=True,
@@ -144,7 +144,7 @@ class ChatMessage(IntegerIdentifier, CreationDate, Base):
         Integer,
         ForeignKey(
             "loan.id",
-            ondelete="SET NULL",
+            ondelete="CASCADE",
             onupdate="CASCADE",
         ),
         nullable=True,
