@@ -39,9 +39,9 @@ async def create_account_password_reset_authrorization(
     authorization_code = (await db.execute(stmt)).unique().scalar_one()
 
     if send_email:
-        send_account_password_reset_authorization(
+        background_tasks.add_task(
+            send_account_password_reset_authorization,
             email_client=email_client,
-            background_tasks=background_tasks,
             host_name=host_name,
             app_name=app_name,
             username=user.name,
@@ -55,7 +55,6 @@ async def apply_account_password_reset(
     authorization_code: UUID,
     new_password: str | HashedStr,
     email_client: FastMail,
-    background_tasks: BackgroundTasks,
     app_name: str,
     config: AuthConfig,
     send_email: bool = True,
