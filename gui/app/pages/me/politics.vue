@@ -13,7 +13,7 @@ definePageMeta({
   >
     <main>
       <section>
-        <h2>Conditions d'utilisation</h2>
+        <h2 id="terms-of-use">Conditions d'utilisation</h2>
         <p><b>Babytroc est une plateforme</b> qui met en relation des particuliers pour le prêt gratuit d’articles pour bébé.</p>
         <p><b>Le prêt est gratuit</b>. Il est conclu directement entre les membres. Tout usage commercial est interdit. La communication entre utilisateurs doit rester respectueuse et bienveillante.</p>
         <p><b>Ce que je m’engage à prêter:</b> uniquement un objet pour bébé m’appartenant, complet, propre, en état de fonctionner, conforme à leur description et sans rappel connu.</p>
