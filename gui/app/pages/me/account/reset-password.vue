@@ -16,11 +16,10 @@ const {
 const route = useRoute();
 
 const password = ref("");
-const passwordStatus = ref<AsyncStatus>("idle");
+const valid = ref(false);
+const { goBack } = useNavigation();
 
 async function reset() {
-	if (unref(passwordStatus) !== "success") return;
-
 	const code = Array.isArray(route.query.code)
 		? (route.query.code[0] ?? "")
 		: (route.query.code ?? "");
@@ -30,69 +29,87 @@ async function reset() {
 		newPassword: unref(password),
 	});
 }
+
+watch(resetPasswordStatus, (v) => {
+	if (v === "success") {
+		setTimeout(() => goBack(), 2000);
+	}
+});
 </script>
 
 <template>
   <AppPage>
-    <!-- Main content -->
-    <Panel>
-      <transition
-        name="pop"
-        mode="out-in"
-        appear
-      >
-        <div
-          v-if="resetPasswordStatus === 'success'"
-          class="success"
+    <main>
+      <Panel :max-width="600">
+        <transition
+          name="pop"
+          mode="out-in"
+          appear
         >
-          <Check
-            :size="64"
-            :stroke-width="1.33"
-          />
-        </div>
-        <div
-          v-else-if="resetPasswordStatus === 'error'"
-          class="error"
-        >
-          <OctagonAlert
-            :size="64"
-            :stroke-width="1.33"
-          />
-          <div>Code de confirmation invalide</div>
-        </div>
-        <div
-          v-else
-          class="info"
-        >
-          <KeyRound
-            :size="64"
-            :stroke-width="1.33"
-          />
-          <h1>Réinitialiser votre mot de passe</h1>
-        </div>
-      </transition>
-      <transition
-        name="pop"
-        mode="out-in"
-      >
-        <div
-          v-if="resetPasswordStatus === 'pending'"
-          class="vbox"
-        >
-          <TextButton
-            aspect="flat"
-            size="large"
-            color="neutral"
-            :disabled="passwordStatus !== 'success'"
-            :loading="resetPasswordAsyncStatus === 'loading'"
-            :timeout="0"
-            @click="reset"
+          <div
+            v-if="resetPasswordStatus === 'success'"
+            class="success"
           >
-            Confirmer
-          </TextButton>
-        </div>
-      </transition>
-    </Panel>
+            <Check
+              :size="64"
+              :stroke-width="1.33"
+            />
+            <div>Mot de passe modifié</div>
+          </div>
+          <div
+            v-else-if="resetPasswordStatus === 'error'"
+            class="error"
+          >
+            <OctagonAlert
+              :size="64"
+              :stroke-width="1.33"
+            />
+            <div>Code de confirmation invalide</div>
+          </div>
+          <div
+            v-else
+            class="info"
+          >
+            <KeyRound
+              :size="64"
+              :stroke-width="1.33"
+            />
+            <h1>Réinitialiser votre mot de passe</h1>
+          </div>
+        </transition>
+        <transition
+          name="pop"
+          mode="out-in"
+        >
+          <div
+            v-if="resetPasswordStatus === 'pending'"
+            class="vbox"
+          >
+
+            <AccountPasswordInput
+              v-model:password="password"
+              v-model:valid="valid"
+              msg-placement="top"
+              :tabindex="0"
+              autofocus
+              @next="reset"
+            />
+
+            <TextButton
+              aspect="flat"
+              size="large"
+              color="neutral"
+              :disabled="!valid || resetPasswordAsyncStatus === 'loading'"
+              :loading="resetPasswordAsyncStatus === 'loading'"
+              :timeout="0"
+              @click="reset"
+            >
+              Confirmer
+            </TextButton>
+          </div>
+        </transition>
+      </Panel>
+    </main>
   </AppPage>
 </template>
 
@@ -121,6 +138,8 @@ main {
   }
 
   .success {
+    @include flex-column;
+    gap: 1rem;
     color: $primary-400;
   }
 
