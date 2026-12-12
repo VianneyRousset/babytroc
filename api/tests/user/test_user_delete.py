@@ -1,3 +1,4 @@
+from fastapi import status
 from httpx import AsyncClient
 
 from babytroc.domains.item.schemas.read import ItemRead
@@ -121,7 +122,7 @@ class TestInvalidUserDelete:
 
         # deleting alice should fail
         resp = await alice_client.delete("/api/v1/me")
-        assert not resp.is_success
+        assert resp.status_code == status.HTTP_409_CONFLICT
 
         # ensure user still exists
         resp = await client.get(f"/api/v1/users/{alice.id}")
@@ -129,7 +130,7 @@ class TestInvalidUserDelete:
 
         # deleting bob should fail
         resp = await bob_client.delete("/api/v1/me")
-        assert not resp.is_success
+        assert resp.status_code == status.HTTP_409_CONFLICT
 
         # ensure user still exists
         resp = await client.get(f"/api/v1/users/{bob.id}")
