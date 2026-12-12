@@ -9,6 +9,7 @@ export type TextInputProps = {
 	status?: "idle" | "pending" | "success" | "error";
 	disabled?: boolean;
 	readonly?: boolean;
+	autocomplete?: string;
 };
 
 const model = defineModel<string>();
@@ -50,12 +51,12 @@ const _type = computed(() => {
       v-model.trim="model"
       :size="1"
       :placeholder="props.placeholder"
-      :type="type"
+      :type="_type"
       :disabled="props.disabled"
       :readonly="props.readonly"
       :tabindex="props.tabindex"
       :autofocus="props.autofocus"
-      :class="[status]"
+      :class="[status, type]"
       @blur="emit('blur')"
     >
     <div
@@ -141,6 +142,10 @@ const _type = computed(() => {
 
     &.error {
       border-color: $red-600;
+    }
+
+    &.password:not(:placeholder-shown) {
+      font-family: monospace;
     }
   }
 
