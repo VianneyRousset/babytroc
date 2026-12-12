@@ -1,6 +1,5 @@
 from uuid import UUID
 
-from fastapi import BackgroundTasks
 from fastapi_mail import FastMail
 from sqlalchemy import select, update
 from sqlalchemy.exc import NoResultFound
@@ -58,7 +57,6 @@ async def send_validation_email(
     user_id: int,
     *,
     email_client: FastMail,
-    background_tasks: BackgroundTasks,
     config: Config,
     check_validation_state: bool = True,
 ) -> None:
@@ -73,9 +71,8 @@ async def send_validation_email(
         raise AuthAccountAlreadyValidatedError()
 
     # send email
-    send_account_validation_email(
+    await send_account_validation_email(
         email_client=email_client,
-        background_tasks=background_tasks,
         host_name=config.host_name,
         app_name=config.app_name,
         username=user.name,

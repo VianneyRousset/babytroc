@@ -35,9 +35,9 @@ async def create_user(
     await db.flush()
 
     if send_validation_email:
-        send_account_validation_email(
+        background_tasks.add_task(
+            send_account_validation_email,
             email_client=email_client,
-            background_tasks=background_tasks,
             host_name=host_name,
             app_name=app_name,
             username=db_user.name,

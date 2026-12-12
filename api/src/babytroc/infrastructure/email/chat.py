@@ -38,7 +38,10 @@ async def send_unseen_chat_messages_email(
         raise ValueError(msg)
 
     template = env.get_template("email_unseen_chat_messages.html")
-    body = await template.render_async(chat_notifications=chat_notifications)
+    body = await template.render_async(
+        host_name=host_name,
+        chat_notifications=chat_notifications,
+    )
 
     message = MessageSchema(
         subject=f"[{app_name}] Nouveaux messages",
