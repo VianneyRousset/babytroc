@@ -20,6 +20,7 @@ const email = computed(() => me.value?.email ?? "");
 const capToken = ref("");
 const website = ref("");
 const capResetSignal = ref(0);
+const showResetPasswordPopup = ref(false);
 
 const capConfigured = computed<boolean>(
 	() => cap.apiUrl !== "" && cap.siteKey !== "",
@@ -29,7 +30,6 @@ const {
 	askPasswordReset,
 	isLoading: resetIsLoading,
 	status: resetStatus,
-	validationStatus,
 } = useAskPasswordReset(email, capToken);
 
 function mapErrorToToast(err: FetchError | null): void {
@@ -49,7 +49,6 @@ function mapErrorToToast(err: FetchError | null): void {
 
 const canSubmit = computed<boolean>(
 	() =>
-		validationStatus.value === "success" &&
 		capToken.value !== "" &&
 		website.value === "" &&
 		capConfigured.value &&
@@ -61,6 +60,7 @@ async function requestPasswordReset() {
 
 	try {
 		await askPasswordReset();
+		showResetPasswordPopup.value = false;
 		$toast.success("Email de réinitialisation envoyé");
 	} catch (err) {
 		mapErrorToToast(err as FetchError);
@@ -77,7 +77,40 @@ async function requestPasswordReset() {
       Connecté en tant que {{ me?.email }}
     </PanelBanner>
 
-    <template v-if="resetStatus !== 'success'">
+    <div class="actions">
+      <TextButton
+        aspect="outline"
+        size="large"
+        :loading="resetIsLoading"
+        @click="showResetPasswordPopup = true"
+      >
+        <template v-if="resetStatus === 'success'">
+          Email envoyé
+        </template>
+        <template v-else>
+          Modifier mon mot de passe
+        </template>
+      </TextButton>
+
+      <TextButton
+        aspect="outline"
+        size="large"
+        color="red"
+        :loading="isLoading"
+        :disabled="isLoading"
+        @click="logout"
+      >
+        Se déconnecter
+      </TextButton>
+    </div>
+
+    <PopupOverlay v-model="showResetPasswordPopup">
+			<RotateCcw
+        :size="128"
+        :stroke-width="1"
+      />
+      <div>En cliquant sur <b>continuer</b>, vous allez recevoir un email de pour réinitialiser votre mot de passe.</div>
+
       <Honeypot v-model="website" />
 
       <CapWidget
@@ -96,35 +129,28 @@ async function requestPasswordReset() {
       >
         Captcha indisponible.
       </PanelBanner>
-    </template>
 
-    <div class="actions">
-      <TextButton
-        aspect="outline"
-        size="large"
-        :loading="resetIsLoading"
-        :disabled="!canSubmit || resetIsLoading"
-        @click="requestPasswordReset"
-      >
-        <template v-if="resetStatus === 'success'">
-          Email envoyé
-        </template>
-        <template v-else>
-          Modifier le mot de passe
-        </template>
-      </TextButton>
-
-      <TextButton
-        aspect="outline"
-        size="large"
-        color="red"
-        :loading="isLoading"
-        :disabled="isLoading"
-        @click="logout"
-      >
-        Se déconnecter
-      </TextButton>
-    </div>
+      <template #actions>
+        <TextButton
+          aspect="flat"
+          size="large"
+          color="primary"
+          :loading="resetIsLoading"
+					:disabled="!canSubmit"
+          @click="requestPasswordReset"
+        >
+          Continuer
+        </TextButton>
+        <TextButton
+          aspect="outline"
+          size="large"
+          color="neutral"
+          @click="showResetPasswordPopup = false"
+        >
+          Annuler
+        </TextButton>
+      </template>
+    </PopupOverlay>
   </Panel>
 </template>
 

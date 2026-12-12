@@ -42,7 +42,7 @@ tryOnUnmounted(stop);
           name="fade"
           mode="out-in"
         >
-          <AccountLoginPanel v-if="loggedIn === false" />
+          <AccountLoginPanel v-if="loggedIn === false"/>
           <AccountLogoutPanel v-else />
         </transition>
       </WithLoading>
