@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, OctagonAlert, X } from "lucide-vue-next";
+import { Check, OctagonAlert, X } from "@lucide/vue";
 
 definePageMeta({
 	layout: "me-account-pending-validation",
