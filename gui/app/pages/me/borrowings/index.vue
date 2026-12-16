@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Archive, MessageCircleQuestion } from "lucide-vue-next";
+import { Archive, MessageCircleQuestion } from "@lucide/vue";
 
 definePageMeta({
 	layout: "me",
@@ -13,10 +13,28 @@ const { loans, isLoading, error, loadMore } = useMeBorrowings({ active: true });
 <template>
   <AppPage
     logged-in-only
+    with-header
+    :max-width="600"
     infinite-scroll
     :infinite-scroll-distance="1200"
     @more="loadMore"
   >
+
+    <!-- Header bar (mobile only) -->
+    <template #mobile-header-bar>
+      <AppBack />
+      <h1>Mes emprunts</h1>
+    </template>
+
+    <!-- Header (desktop only) -->
+    <template #desktop>
+      <AppHeaderDesktop>
+        <template #buttons-left>
+          <AppBack />
+        </template>
+      </AppHeaderDesktop>
+    </template>
+  
     <!-- Main content -->
     <main>
       <Panel>

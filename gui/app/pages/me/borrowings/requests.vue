@@ -16,10 +16,28 @@ const {
 <template>
   <AppPage
     logged-in-only
+    with-header
+    :max-width="600"
     infinite-scroll
     :infinite-scroll-distance="1200"
     @more="loadMore"
   >
+
+    <!-- Header bar (mobile only) -->
+    <template #mobile-header-bar>
+      <AppBack />
+      <h1>Mes prêts</h1>
+    </template>
+
+    <!-- Header (desktop only) -->
+    <template #desktop>
+      <AppHeaderDesktop>
+        <template #buttons-left>
+          <AppBack />
+        </template>
+      </AppHeaderDesktop>
+    </template>
+
     <!-- Main content -->
     <main>
       <Panel>
@@ -32,9 +50,10 @@ const {
         <SlabList v-else>
           <LoanRequestSlab
             v-for="request in requests"
+            perspective="borrower"
             :key="`request${request.id}`"
             :loan-request="request"
-            :target="`/explore/item/${request.item.id}`"
+            :target="`/chats/${request.chat_id}`"
             chevron
           />
         </SlabList>

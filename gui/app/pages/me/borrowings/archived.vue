@@ -5,7 +5,7 @@ definePageMeta({
 	appTitle: "Anciens emprunts",
 });
 
-const { loans, isLoading, error, loadMore } = useMeBorrowings({
+const { loans, isLoading, error, loadMore, reset } = useMeBorrowings({
 	active: false,
 });
 </script>
@@ -13,10 +13,28 @@ const { loans, isLoading, error, loadMore } = useMeBorrowings({
 <template>
   <AppPage
     logged-in-only
+    with-header
+    :max-width="600"
     infinite-scroll
     :infinite-scroll-distance="1200"
     @more="loadMore"
   >
+
+    <!-- Header bar (mobile only) -->
+    <template #mobile-header-bar>
+      <AppBack />
+      <h1>Mes prêts</h1>
+    </template>
+
+    <!-- Header (desktop only) -->
+    <template #desktop>
+      <AppHeaderDesktop>
+        <template #buttons-left>
+          <AppBack />
+        </template>
+      </AppHeaderDesktop>
+    </template>
+
     <!-- Main content -->
     <main>
       <Panel>
@@ -36,6 +54,7 @@ const { loans, isLoading, error, loadMore } = useMeBorrowings({
           />
         </SlabList>
         <ListLoader v-if="isLoading" />
+        <TextButton @click="reset">Reset</TextButton>
       </Panel>
     </main>
   </AppPage>
