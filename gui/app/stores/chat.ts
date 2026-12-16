@@ -15,21 +15,23 @@ export const useLiveChatStore = defineStore("live-chat", () => {
 	function addMessage(message: ChatMessage) {
 		unref(messages).set(message.id, message);
 
-		switch (message.message_type) {
-			case ChatMessageType.loan_request_created:
-			case ChatMessageType.loan_request_accepted:
-			case ChatMessageType.loan_request_cancelled:
-			case ChatMessageType.loan_request_accepted:
-			case ChatMessageType.loan_request_rejected:
-			case ChatMessageType.loan_started:
-			case ChatMessageType.loan_ended:
-				queryCache.invalidateQueries({ key: ["me", "loans"] });
-				queryCache.invalidateQueries({ key: ["me", "borrowings"] });
-			case ChatMessageType.item_not_available:
-			case ChatMessageType.item_available:
-				queryCache.invalidateQueries({ key: ["item", message.item_id] });
-				queryCache.invalidateQueries({ key: ["me", "items", message.item_id] });
-				break;
+		if (message.message_type !== ChatMessageType.text) {
+			queryCache.invalidateQueries({ key: ["item", message.item_id] });
+			queryCache.invalidateQueries({ key: ["me", "items", message.item_id] });
+		}
+
+		if (
+			[
+				ChatMessageType.loan_request_created,
+				ChatMessageType.loan_request_cancelled,
+				ChatMessageType.loan_request_accepted,
+				ChatMessageType.loan_request_rejected,
+				ChatMessageType.loan_started,
+				ChatMessageType.loan_ended,
+			].includes(message.message_type)
+		) {
+			queryCache.invalidateQueries({ key: ["me", "loans"] });
+			queryCache.invalidateQueries({ key: ["me", "borrowings"] });
 		}
 	}
 
