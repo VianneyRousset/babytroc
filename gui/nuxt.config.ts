@@ -1,4 +1,4 @@
-import * as LucideIcons from "lucide-vue-next";
+import * as LucideIcons from "@lucide/vue";
 import RadixVueResolver from "radix-vue/resolver";
 import Components from "unplugin-vue-components/vite";
 
@@ -9,7 +9,7 @@ function LucideIconsResolver() {
 		type: "component" as const,
 		resolve: (name: string) => {
 			if (lucideIconNames.has(name)) {
-				return { name, from: "lucide-vue-next" };
+				return { name, from: "@lucide/vue" };
 			}
 		},
 	};

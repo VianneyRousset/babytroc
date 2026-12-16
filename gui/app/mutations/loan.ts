@@ -24,6 +24,9 @@ export const useAcceptLoanRequestMutation = defineMutation(() => {
 			queryCache.invalidateQueries({
 				key: ["me", "items", itemId, "requests"],
 			});
+			queryCache.invalidateQueries({
+				key: ["me", "loans"],
+			});
 		},
 	});
 });
@@ -53,12 +56,16 @@ export const useRejectLoanRequestMutation = defineMutation(() => {
 			queryCache.invalidateQueries({
 				key: ["me", "items", itemId, "requests"],
 			});
+			queryCache.invalidateQueries({
+				key: ["me", "loans"],
+			});
 		},
 	});
 });
 
 export const useExecuteLoanRequestMutation = defineMutation(() => {
 	const { $api, $toast } = useNuxtApp();
+	const queryCache = useQueryCache();
 
 	return useMutation({
 		mutation: ({ loanRequestId }: { loanRequestId: number }) =>
@@ -70,6 +77,10 @@ export const useExecuteLoanRequestMutation = defineMutation(() => {
 			}),
 		onSuccess: () => $toast.success("Emprunt commencé."),
 		onError: () => $toast.error("Échec de l'emprunt."),
+		onSettled: () =>
+			queryCache.invalidateQueries({
+				key: ["me", "borrowings"],
+			}),
 	});
 });
 
@@ -87,8 +98,9 @@ export const useEndLoanMutation = defineMutation(() => {
 			}),
 		onSuccess: () => $toast.success("Fin de l'emprunt"),
 		onError: () => $toast.error("Une erreur s'est produite"),
-		onSettled: (_data, _error, { loanId }) => {
-			queryCache.invalidateQueries({ key: ["me", "loans", loanId] });
-		},
+		onSettled: () =>
+			queryCache.invalidateQueries({
+				key: ["me", "loans"],
+			}),
 	});
 });

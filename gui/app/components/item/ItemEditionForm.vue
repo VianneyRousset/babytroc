@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="ItemData extends Pick<Item, 'name' | 'description' | 'targeted_age_months' | 'image_names' | 'region_ids' | 'category_slugs' | 'blocked'>">
-import { OctagonAlert } from "lucide-vue-next";
+import { OctagonAlert } from "@lucide/vue";
 
 const emit = defineEmits<(event: "submit", data: ItemFormData) => void>();
 
@@ -54,12 +54,8 @@ const studioOverlay = ref(false);
 const tmpStudioImages = ref<Array<StudioImage>>([]);
 
 // cap
-const { cap } = useRuntimeConfig().public;
 const capToken = ref("");
 const capResetSignal = ref(0);
-const capConfigured = computed<boolean>(
-	() => cap.apiUrl !== "" && cap.siteKey !== "",
-);
 
 // read terms of use
 const acceptedTerms = ref(false);
@@ -95,7 +91,7 @@ const valid = computed(
 		[nameValid, descriptionValid, regionsValid, imagesValid].every(
 			(v) => unref(v) === true,
 		) &&
-		(!props.captcha || (unref(capConfigured) && unref(capToken) !== "")) &&
+		(!props.captcha || unref(capToken) !== "") &&
 		unref(imagesStatus) === "success" &&
 		unref(images).every((img: string | undefined) => img != null) &&
 		unref(acceptedTerms),
@@ -143,7 +139,6 @@ function onclick() {
 		cap_token: unref(capToken),
 	});
 
-	capToken.value = "";
 	capResetSignal.value += 1;
 }
 </script>
@@ -226,21 +221,11 @@ function onclick() {
     <Honeypot v-model="website" />
 
     <CapWidget
-      v-if="capConfigured && captcha "
-      :api-url="cap.apiUrl"
-      :site-key="cap.siteKey"
+      v-if="captcha"
+      v-model="capToken"
       :reset-signal="capResetSignal"
       :disabled="isLoading"
-      @solve="capToken = $event"
-      @expire="capToken = ''"
     />
-    <PanelBanner
-      v-else-if="captcha"
-      color="red"
-      :icon="OctagonAlert"
-    >
-      Captcha indisponible. Création désactivée.
-    </PanelBanner>
 
     <div class="checkbox">
       <input v-model="acceptedTerms" type="checkbox" id="terms-of-use" name="terms-of-use" />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trash,  OctagonX } from "@lucide/vue";
+import { OctagonX, Trash } from "@lucide/vue";
 import type { FetchError } from "ofetch";
 
 const { loggedIn } = useAuth({ fallbackRoute: "/me/account" });
@@ -37,7 +37,7 @@ async function requestDeleteAccount() {
 	try {
 		//await askPasswordReset();
 		$toast.success("Email de réinitialisation envoyé");
-    setTimeout(goBack, 3000);
+		setTimeout(goBack, 3000);
 	} catch (err) {
 		mapErrorToToast(err as FetchError);
 	}
@@ -47,23 +47,27 @@ async function requestDeleteAccount() {
 const {
 	loans,
 	isLoading: loansIsLoading,
-	error: loansError
+	error: loansError,
 } = useMeLoans({ active: true });
 
 // active borrowings
 const {
 	loans: borrowings,
 	isLoading: borrowingsIsLoading,
-	error: borrowingsError
+	error: borrowingsError,
 } = useMeBorrowings({ active: true });
 
 const valid = computed<boolean>(
 	() =>
-	unref(understood) === true &&
+		unref(understood) === true &&
 		unref(resetStatus) !== "success" &&
 		// no active loan or borrowing
-		!unref(loansIsLoading) && !unref(loansError) && unref(loans).length === 0 &&
-		!unref(borrowingsIsLoading) && !unref(borrowingsError) && unref(borrowings).length === 0
+		!unref(loansIsLoading) &&
+		!unref(loansError) &&
+		unref(loans).length === 0 &&
+		!unref(borrowingsIsLoading) &&
+		!unref(borrowingsError) &&
+		unref(borrowings).length === 0,
 );
 </script>
 

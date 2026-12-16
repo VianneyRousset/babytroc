@@ -6,7 +6,7 @@ import {
 	ShieldAlert,
 	Trash,
 	X,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 definePageMeta({
 	layout: "explore",

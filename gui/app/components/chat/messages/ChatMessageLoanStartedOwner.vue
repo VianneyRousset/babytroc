@@ -30,7 +30,7 @@ async function end() {
     :me="me"
     :message="message"
   >
-    <Gift
+    <Import
       :size="24"
       :stroke-width="1.33"
     />

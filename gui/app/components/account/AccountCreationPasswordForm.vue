@@ -17,9 +17,7 @@ const emit = defineEmits(["next"]);
 
 const canSubmit = computed<boolean>(
 	() =>
-		unref(valid) === true &&
-		unref(capToken) !== "" &&
-		unref(website) === ""
+		unref(valid) === true && unref(capToken) !== "" && unref(website) === "",
 );
 
 const resetSignal = ref(0);

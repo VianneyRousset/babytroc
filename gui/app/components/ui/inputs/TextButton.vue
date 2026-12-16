@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LucideIcon } from "lucide-vue-next";
+import type { LucideIcon } from "@lucide/vue";
 import type { RouteLocationGeneric } from "vue-router";
 
 const props = withDefaults(
@@ -96,7 +96,7 @@ const NuxtLink = resolveComponent("NuxtLink");
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
-  border-radius: $radius-pill;
+  border-radius: $radius-md;
 
   padding: 0 $space-6;
   height: 40px;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OctagonAlert, KeyRound } from "@lucide/vue";
+import { KeyRound, OctagonAlert } from "@lucide/vue";
 import type { FetchError } from "ofetch";
 
 const { loggedIn } = useAuth({ fallbackRoute: "/me/account" });
@@ -11,7 +11,6 @@ definePageMeta({
 	layout: "me",
 	appBack: true,
 });
-
 
 // fields
 const email = computed(() => me.value?.email ?? "");
@@ -53,7 +52,7 @@ async function requestPasswordReset() {
 	try {
 		await askPasswordReset();
 		$toast.success("Email de réinitialisation envoyé");
-    setTimeout(goBack, 3000);
+		setTimeout(goBack, 3000);
 	} catch (err) {
 		mapErrorToToast(err as FetchError);
 		capResetSignal.value += 1;

@@ -102,6 +102,7 @@ section {
   }
 
   ol {
+    margin-left: 2rem;
     list-style: decimal;
   }
 

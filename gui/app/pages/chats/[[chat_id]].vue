@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, MessageSquare, Package, ShieldAlert } from "lucide-vue-next";
+import { Menu, MessageSquare, Package, ShieldAlert } from "@lucide/vue";
 
 definePageMeta({
 	layout: "chats",

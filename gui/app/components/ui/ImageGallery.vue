@@ -3,7 +3,7 @@ import "vue3-carousel/carousel.css";
 import type { ComponentProps } from "vue-component-type-helpers";
 import type { Carousel } from "vue3-carousel";
 import "vue3-carousel/carousel.css";
-import { Image, Pencil } from "lucide-vue-next";
+import { Image, Pencil } from "@lucide/vue";
 
 type CarouselConfig = ComponentProps<typeof Carousel>;
 

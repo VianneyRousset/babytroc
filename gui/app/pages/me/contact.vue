@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OctagonAlert, Send } from "lucide-vue-next";
+import { Send } from "@lucide/vue";
 import type { FetchError } from "ofetch";
 
 definePageMeta({
@@ -9,7 +9,6 @@ definePageMeta({
 });
 
 const { $toast } = useNuxtApp();
-const { cap } = useRuntimeConfig().public;
 
 const { loggedIn } = useAuth();
 const { me } = useMe();
@@ -37,10 +36,6 @@ watch(
 	{ immediate: true },
 );
 
-const capConfigured = computed<boolean>(
-	() => cap.apiUrl !== "" && cap.siteKey !== "",
-);
-
 const messageTooLong = computed<boolean>(() => unref(message).length > 5000);
 
 const emailValid = computed<boolean>(() =>
@@ -55,8 +50,7 @@ const valid = computed<boolean>(
 		unref(emailValid) &&
 		!unref(messageTooLong) &&
 		unref(capToken) !== "" &&
-		unref(website) === "" && // honeypot must remain empty
-		unref(capConfigured),
+		unref(website) === "", // honeypot must remain empty
 );
 
 function mapErrorToToast(err: FetchError | null): void {
@@ -190,21 +184,10 @@ function resetForNewMessage() {
             <Honeypot v-model="website" />
 
             <CapWidget
-              v-if="capConfigured"
-              :api-url="cap.apiUrl"
-              :site-key="cap.siteKey"
+              v-model="capToken"
               :reset-signal="capResetSignal"
               :disabled="isLoading"
-              @solve="capToken = $event"
-              @expire="capToken = ''"
             />
-            <PanelBanner
-              v-else
-              color="red"
-              :icon="OctagonAlert"
-            >
-              Captcha indisponible. Le formulaire est désactivé.
-            </PanelBanner>
 
             <TextButton
               aspect="flat"

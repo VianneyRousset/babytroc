@@ -1,20 +1,15 @@
 <script setup lang="ts">
-import { Check, KeyRound, OctagonAlert } from "lucide-vue-next";
+import { Check, KeyRound, OctagonAlert } from "@lucide/vue";
 import type { FetchError } from "ofetch";
 
 const emit = defineEmits(["done"]);
 
 const { $toast } = useNuxtApp();
-const { cap } = useRuntimeConfig().public;
 
 const email = ref("");
 const capToken = ref("");
-const website = ref("");
 const capResetSignal = ref(0);
-
-const capConfigured = computed<boolean>(
-	() => cap.apiUrl !== "" && cap.siteKey !== "",
-);
+const website = ref("");
 
 const {
 	askPasswordReset,
@@ -43,8 +38,7 @@ const canSubmit = computed<boolean>(
 	() =>
 		unref(validationStatus) === "success" &&
 		unref(capToken) !== "" &&
-		unref(website) === "" &&
-		unref(capConfigured),
+		unref(website) === "",
 );
 
 async function go() {
@@ -55,7 +49,6 @@ async function go() {
 		emit("done");
 	} catch (err) {
 		mapErrorToToast(err as FetchError);
-		capToken.value = "";
 		capResetSignal.value += 1;
 	}
 }
@@ -99,13 +92,9 @@ async function go() {
     <p>Pas de soucis, on ne vous en veut pas. Entrez ici votre adresse email et nous vous enverrons un courriel pour le réinitialiser.</p>
 
     <CapWidget
-      v-if="capConfigured"
-      :api-url="cap.apiUrl"
-      :site-key="cap.siteKey"
+			v-model="capToken"
       :reset-signal="capResetSignal"
       :disabled="isLoading"
-      @solve="capToken = $event"
-      @expire="capToken = ''"
     />
 		
     <WithDropdownMessage
@@ -127,14 +116,6 @@ async function go() {
     </WithDropdownMessage>
 
     <Honeypot v-model="website" />
-
-    <PanelBanner
-      v-if="!capConfigured"
-      color="red"
-      :icon="OctagonAlert"
-    >
-      Captcha indisponible.
-    </PanelBanner>
 
     <TextButton
       aspect="flat"

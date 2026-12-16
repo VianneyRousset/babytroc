@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import {
-	ArrowLeft,
-	Filter,
-	Grid3x3,
-	LayoutGrid,
-	Repeat,
-	X,
-} from "lucide-vue-next";
+import { ArrowLeft, Filter, Grid3x3, LayoutGrid, Repeat, X } from "@lucide/vue";
 
 /**
  * Explore items page.

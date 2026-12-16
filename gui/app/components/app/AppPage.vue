@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { HeartCrack } from "lucide-vue-next";
+import { HeartCrack } from "@lucide/vue";
 
 /**
  *

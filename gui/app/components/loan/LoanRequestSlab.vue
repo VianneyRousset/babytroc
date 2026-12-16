@@ -20,12 +20,18 @@ const { firstImageName: itemImageName } = useItemFirstImage(
 );
 
 const otherUser = computed(() =>
-	props.perspective === "borrower" ? unref(loanRequest).owner : unref(loanRequest).borrower,
+	props.perspective === "borrower"
+		? unref(loanRequest).owner
+		: unref(loanRequest).borrower,
 );
 
 const details = computed(() => {
-	return "Demandé " + (unref(perspective) === "owner" ? "par " : "à ") + unref(otherUser).name;
-})
+	return (
+		"Demandé " +
+		(unref(perspective) === "owner" ? "par " : "à ") +
+		unref(otherUser).name
+	);
+});
 
 const stateLabel = computed(() => {
 	switch (unref(loanRequest).state) {
@@ -37,7 +43,6 @@ const stateLabel = computed(() => {
 			return "";
 	}
 });
-
 </script>
 
 <template>
