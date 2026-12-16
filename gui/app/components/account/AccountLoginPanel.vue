@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, LockKeyholeOpen, OctagonAlert } from "lucide-vue-next";
+import { Check, LockKeyholeOpen, OctagonAlert } from "@lucide/vue";
 
 const { login: _login, isLoading, status } = useLogin();
 

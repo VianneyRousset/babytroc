@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart, MessageSquare, Plus, Search, UserRound } from "lucide-vue-next";
+import { Heart, MessageSquare, Plus, Search, UserRound } from "@lucide/vue";
 import type { FunctionalComponent } from "vue";
 
 const { appSectionUrls, activeAppSection } = useNavigation();

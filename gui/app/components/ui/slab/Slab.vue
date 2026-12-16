@@ -7,11 +7,11 @@ const props = withDefaults(
 		target?: string | RouteLocationGeneric;
 		icon?: LucideIcon;
 		chevron?: boolean;
-    wrap?: boolean;
+		wrap?: boolean;
 	}>(),
 	{
 		chevron: false,
-    wrap: false,
+		wrap: false,
 	},
 );
 

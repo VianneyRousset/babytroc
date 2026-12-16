@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends {active_loan?: Loan | null}">
-import { Box, Import, MessageCircleQuestion } from "lucide-vue-next";
+import { Box, Import, MessageCircleQuestion } from "@lucide/vue";
 
 const props = defineProps<{
 	item: T;

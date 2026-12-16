@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Package, ShieldAlert } from "lucide-vue-next";
+import { Package, ShieldAlert } from "@lucide/vue";
 
 const props = defineProps<{
 	chatId: string;

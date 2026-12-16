@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LucideIcon } from "lucide-vue-next";
+import type { LucideIcon } from "@lucide/vue";
 import {
 	AtSign,
 	Gift,
@@ -11,7 +11,7 @@ import {
 	Scale,
 	Timer,
 	UserPen,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 definePageMeta({
 	layout: "me",

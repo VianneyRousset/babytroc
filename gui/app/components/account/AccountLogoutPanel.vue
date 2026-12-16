@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  KeyRound,
-  LockKeyhole,
-  Trash,
-} from "@lucide/vue";
+import { KeyRound, LockKeyhole, Trash } from "@lucide/vue";
 
 const { data: me } = useMeQuery();
 const { logout: _logout, isLoading } = useLogout();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Box, LogIn, LogOut, Settings } from "lucide-vue-next";
+import { Box, LogIn, LogOut, Settings } from "@lucide/vue";
 
 const props = withDefaults(
 	defineProps<{

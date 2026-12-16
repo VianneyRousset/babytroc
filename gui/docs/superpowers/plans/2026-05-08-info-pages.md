@@ -289,7 +289,7 @@ Replace the entire file content with:
 
 ```vue
 <script setup lang="ts">
-import { Send } from 'lucide-vue-next'
+import { Send } from '@lucide/vue'
 
 definePageMeta({
   layout: 'me',

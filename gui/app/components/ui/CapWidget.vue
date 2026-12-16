@@ -16,7 +16,9 @@ const props = withDefaults(
 
 const { disabled, resetSignal } = toRefs(props);
 
-const { cap: { apiUrl, siteKey } } = useRuntimeConfig().public;
+const {
+	cap: { apiUrl, siteKey },
+} = useRuntimeConfig().public;
 
 const _token = ref<string>("");
 
@@ -41,8 +43,8 @@ useHead({
 const el = useTemplateRef<CapWidgetElement>("el");
 
 watchEffect(() => {
-	token.value = (unref(disabled) && unref(configured)) ? "" : unref(token);
-})
+	token.value = unref(disabled) && unref(configured) ? "" : unref(token);
+});
 
 function onSolve(event: Event) {
 	const detail = (event as CapSolveEvent).detail;
