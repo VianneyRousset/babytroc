@@ -111,7 +111,6 @@ export function useApiPaginatedQuery<
 		return p.pages.length > 1 && lastPageParam == null;
 	});
 
-
 	async function loadMore() {
 		if (unref(error) != null || unref(end) || unref(isLoading)) return;
 		await loadNextPage();
