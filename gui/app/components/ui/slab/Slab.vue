@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LucideIcon } from "lucide-vue-next";
+import type { LucideIcon } from "@lucide/vue";
 import type { RouteLocationGeneric } from "vue-router";
 
 const props = withDefaults(
@@ -7,13 +7,15 @@ const props = withDefaults(
 		target?: string | RouteLocationGeneric;
 		icon?: LucideIcon;
 		chevron?: boolean;
+    wrap?: boolean;
 	}>(),
 	{
 		chevron: false,
+    wrap: false,
 	},
 );
 
-const { target, icon, chevron } = toRefs(props);
+const { target, icon, chevron, wrap } = toRefs(props);
 
 const slots = useSlots();
 const NuxtLink = resolveComponent("NuxtLink");
@@ -38,7 +40,7 @@ const NuxtLink = resolveComponent("NuxtLink");
     </slot>
 
     <div class="title">
-      <div>
+      <div :class="{wrap: wrap}">
         <slot />
       </div>
       <div
@@ -115,10 +117,13 @@ a {
     overflow: hidden;
 
     div {
-      @include ellipsis-overflow;
       color: $text-primary;
       font-size: 0.95rem;
       font-weight: 500;
+
+      &:not(.wrap) {
+        @include ellipsis-overflow;
+      }
 
       &.sub {
         color: $text-secondary;
