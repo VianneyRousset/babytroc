@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { CheckCircle, Clock, XCircle } from "lucide-vue-next";
 import type { RouteLocationGeneric } from "vue-router";
 
 const props = withDefaults(
@@ -7,46 +6,59 @@ const props = withDefaults(
 		loanRequest: LoanRequest;
 		target?: string | RouteLocationGeneric;
 		chevron?: boolean;
+		perspective: "borrower" | "owner";
 	}>(),
 	{
 		chevron: false,
 	},
 );
 
-const { loanRequest } = toRefs(props);
+const { loanRequest, perspective } = toRefs(props);
+
+const { firstImageName: itemImageName } = useItemFirstImage(
+	() => unref(loanRequest).item,
+);
+
+const otherUser = computed(() =>
+	props.perspective === "borrower" ? unref(loanRequest).owner : unref(loanRequest).borrower,
+);
+
+const details = computed(() => {
+	return "Demandé " + (unref(perspective) === "owner" ? "par " : "à ") + unref(otherUser).name;
+})
 
 const stateLabel = computed(() => {
 	switch (unref(loanRequest).state) {
 		case 1:
-			return "En attente";
+			return "Demande en attente";
 		case 3:
-			return "Acceptée";
+			return "Demande acceptée";
 		default:
 			return "";
 	}
 });
 
-const stateIcon = computed(() => {
-	switch (unref(loanRequest).state) {
-		case 1:
-			return Clock;
-		case 3:
-			return CheckCircle;
-		default:
-			return XCircle;
-	}
-});
 </script>
 
 <template>
   <Slab
     :target="target"
     :chevron="chevron"
-    :icon="stateIcon"
   >
     {{ loanRequest.item.name }}
 
+    <template #icon>
+      <ImageAndAvatar
+        :image-name="itemImageName"
+        :avatar="otherUser.avatar_seed"
+      />
+    </template>
+
     <template #sub>
+			{{ details }}
+    </template>
+
+    <template #mini>
       {{ stateLabel }}
     </template>
   </Slab>
