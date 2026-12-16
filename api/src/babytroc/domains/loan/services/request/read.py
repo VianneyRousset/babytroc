@@ -47,8 +47,12 @@ async def get_many_loan_requests(
     stmt = query_filter.filter_read(
         select(LoanRequest).where(LoanRequest.id.in_(loan_request_ids))
     ).options(
-        selectinload(LoanRequest.item).undefer(Item.first_image_name),
+        # request -> borrower
         selectinload(LoanRequest.borrower),
+        # request -> item -> owner
+        selectinload(LoanRequest.item).selectinload(Item.owner),
+        # request -> item -> first_image_name
+        selectinload(LoanRequest.item).undefer(Item.first_image_name),
     )
 
     res = await db.execute(stmt)
@@ -80,8 +84,12 @@ async def list_loan_requests(
 
     # selection
     stmt = select(LoanRequest).options(
-        selectinload(LoanRequest.item).undefer(Item.first_image_name),
+        # request -> borrower
         selectinload(LoanRequest.borrower),
+        # request -> item -> owner
+        selectinload(LoanRequest.item).selectinload(Item.owner),
+        # request -> item -> first_image_name
+        selectinload(LoanRequest.item).undefer(Item.first_image_name),
     )
 
     # apply filtering
