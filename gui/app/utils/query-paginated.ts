@@ -35,7 +35,6 @@ export type ApiPaginatedQueryReturn<TData, TError> = {
 	isLoading: Ref<boolean>;
 	end: Ref<boolean>;
 	loadMore: () => Promise<void>;
-	reset: () => void;
 };
 
 export function useApiPaginatedQuery<
@@ -112,16 +111,13 @@ export function useApiPaginatedQuery<
 		return p.pages.length > 1 && lastPageParam == null;
 	});
 
-	function reset() {
-		pages.value = undefined;
-	}
 
 	async function loadMore() {
 		if (unref(error) != null || unref(end) || unref(isLoading)) return;
 		await loadNextPage();
 	}
 
-	return { pages, data, error, isLoading, end, loadMore, reset };
+	return { pages, data, error, isLoading, end, loadMore };
 }
 
 function extractNextCursorFromHeaders(headers: Headers): Cursor {
