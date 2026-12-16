@@ -14,12 +14,17 @@ definePageMeta({
 const understood = ref(false);
 const showPopup = ref(false);
 
+const {
+	deleteAccount,
+	isLoading: deleteIsLoading,
+	status: deleteStatus,
+} = useDeleteAccount();
+const { logout, isLoading: logoutIsLoading } = useLogout();
+
 function mapErrorToToast(err: FetchError | null): void {
 	const code = err?.status;
 	if (code === 422) {
 		$toast.error("Champs invalides.");
-	} else if (code === 429) {
-		$toast.error("Trop d'envois. Réessayez dans quelques minutes.");
 	} else if (typeof code === "number" && code >= 500) {
 		$toast.error("Erreur serveur. Réessayez plus tard.");
 	} else {
@@ -27,16 +32,13 @@ function mapErrorToToast(err: FetchError | null): void {
 	}
 }
 
-// tmp
-const resetStatus = ref("pending");
-const deleteIsLoading = ref(false);
-
 async function requestDeleteAccount() {
 	if (!unref(valid)) return;
 
 	try {
-		//await askPasswordReset();
-		$toast.success("Email de réinitialisation envoyé");
+		await deleteAccount();
+		$toast.success("Compte supprimé");
+		await logout();
 		setTimeout(goBack, 3000);
 	} catch (err) {
 		mapErrorToToast(err as FetchError);
@@ -59,14 +61,16 @@ const {
 
 const valid = computed<boolean>(
 	() =>
-		unref(understood) === true &&
-		unref(resetStatus) !== "success" &&
+		unref(deleteStatus) !== "success" &&
+		// nothing is loading,
+		unref(loansIsLoading) === false &&
+		unref(borrowingsIsLoading) === false &&
+		unref(deleteIsLoading) === false &&
+		unref(logoutIsLoading) === false &&
 		// no active loan or borrowing
-		!unref(loansIsLoading) &&
-		!unref(loansError) &&
+		unref(loansError) === null &&
 		unref(loans).length === 0 &&
-		!unref(borrowingsIsLoading) &&
-		!unref(borrowingsError) &&
+		unref(borrowingsError) === null &&
 		unref(borrowings).length === 0,
 );
 </script>
@@ -148,9 +152,9 @@ const valid = computed<boolean>(
             size="large"
             color="red"
 						class="delete"
-						:disabled="valid"
+						:disabled="!valid"
             :loading="deleteIsLoading"
-            @click="showPopup = true"
+            @click="if (valid) {showPopup = true;}"
           >
             Supprimer mon compte
           </TextButton>
