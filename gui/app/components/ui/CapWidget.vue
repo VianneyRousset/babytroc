@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { OctagonAlert } from "@lucide/vue";
+
+const token = defineModel<string>();
+
 const props = withDefaults(
 	defineProps<{
-		apiUrl: string;
-		siteKey: string;
 		disabled?: boolean;
 		resetSignal?: number | string;
 	}>(),
@@ -12,12 +14,15 @@ const props = withDefaults(
 	},
 );
 
-const emit = defineEmits<{
-	(e: "solve", token: string): void;
-	(e: "expire"): void;
-}>();
+const { disabled, resetSignal } = toRefs(props);
 
-const { apiUrl, siteKey, disabled, resetSignal } = toRefs(props);
+const { cap: { apiUrl, siteKey } } = useRuntimeConfig().public;
+
+const _token = ref<string>("");
+
+const configured = computed<boolean>(
+	() => unref(apiUrl) !== "" && unref(siteKey) !== "",
+);
 
 const endpoint = computed(
 	() => `${unref(apiUrl).replace(/\/$/, "")}/${unref(siteKey)}/`,
@@ -35,15 +40,17 @@ useHead({
 
 const el = useTemplateRef<CapWidgetElement>("el");
 
+watchEffect(() => {
+	token.value = (unref(disabled) && unref(configured)) ? "" : unref(token);
+})
+
 function onSolve(event: Event) {
-	if (unref(disabled)) return;
 	const detail = (event as CapSolveEvent).detail;
-	emit("solve", detail.token);
+	_token.value = detail.token;
 }
 
 function onExpire() {
-	if (unref(disabled)) return;
-	emit("expire");
+	_token.value = "";
 }
 
 onMounted(() => {
@@ -69,10 +76,18 @@ watch(resetSignal, () => {
 <template>
   <div class="CapWidget">
     <cap-widget
+      v-if="configured"
       ref="el"
       :data-cap-api-endpoint="endpoint"
       :disabled="disabled || undefined"
     />
+    <PanelBanner
+      v-else
+      color="red"
+      :icon="OctagonAlert"
+    >
+      Erreur. Captcha indisponible.
+    </PanelBanner>
   </div>
 </template>
 
