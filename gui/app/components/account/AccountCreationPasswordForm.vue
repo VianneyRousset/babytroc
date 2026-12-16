@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { OctagonAlert } from "lucide-vue-next";
+import { OctagonAlert } from "@lucide/vue";
 
 const props = defineProps<{
 	loading?: boolean;
 	disabled?: boolean;
-	apiUrl: string;
-	siteKey: string;
 }>();
 
-const { loading, disabled, apiUrl, siteKey } = toRefs(props);
+const { loading, disabled } = toRefs(props);
 
 const password = defineModel<string>("password", { default: "" });
 const valid = defineModel<boolean>("valid");
@@ -17,23 +15,17 @@ const website = defineModel<string>("website", { default: "" });
 
 const emit = defineEmits(["next"]);
 
-const capConfigured = computed<boolean>(
-	() => unref(apiUrl) !== "" && unref(siteKey) !== "",
-);
-
 const canSubmit = computed<boolean>(
 	() =>
 		unref(valid) === true &&
 		unref(capToken) !== "" &&
-		unref(website) === "" &&
-		unref(capConfigured),
+		unref(website) === ""
 );
 
 const resetSignal = ref(0);
 
 function bumpResetSignal() {
 	resetSignal.value += 1;
-	capToken.value = "";
 }
 
 defineExpose({ bumpResetSignal });
@@ -47,21 +39,10 @@ const next = () => unref(canSubmit) && emit("next");
     <Honeypot v-model="website" />
 
     <CapWidget
-      v-if="capConfigured"
-      :api-url="apiUrl"
-      :site-key="siteKey"
+      v-model="capToken"
       :reset-signal="resetSignal"
       :disabled="loading"
-      @solve="capToken = $event"
-      @expire="capToken = ''"
     />
-    <PanelBanner
-      v-else
-      color="red"
-      :icon="OctagonAlert"
-    >
-      Captcha indisponible.
-    </PanelBanner>
 
     <AccountPasswordInput
       v-model:password="password"

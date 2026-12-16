@@ -6,7 +6,7 @@ import {
 	KeyRound,
 	OctagonAlert,
 	UserRoundPlus,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import type { FetchError } from "ofetch";
 
 definePageMeta({
@@ -188,8 +188,6 @@ function previous() {
             v-model:website="website"
             :loading="isLoading"
             :disabled="freeze"
-            :api-url="cap.apiUrl"
-            :site-key="cap.siteKey"
             @next="next"
           />
         </Panel>

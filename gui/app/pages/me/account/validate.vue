@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AtSign, Check, OctagonAlert } from "lucide-vue-next";
+import { AtSign, Check, OctagonAlert } from "@lucide/vue";
 
 definePageMeta({
 	layout: "me-account-validate",
