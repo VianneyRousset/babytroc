@@ -4,7 +4,7 @@
 export function useRedirect() {
 	const route = useRoute();
 
-	function redirect(fallback: string = "/explore") {
+	function redirect() {
 		const target = route.query.redirect;
 		if (
 			typeof target === "string" &&
@@ -12,7 +12,6 @@ export function useRedirect() {
 			!target.startsWith("//")
 		)
 			navigateTo(target);
-		else navigateTo(fallback);
 	}
 
 	return { redirect };
