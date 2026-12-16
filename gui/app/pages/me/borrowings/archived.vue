@@ -5,7 +5,7 @@ definePageMeta({
 	appTitle: "Anciens emprunts",
 });
 
-const { loans, isLoading, error, loadMore, reset } = useMeBorrowings({
+const { loans, isLoading, error, loadMore } = useMeBorrowings({
 	active: false,
 });
 </script>
@@ -54,7 +54,6 @@ const { loans, isLoading, error, loadMore, reset } = useMeBorrowings({
           />
         </SlabList>
         <ListLoader v-if="isLoading" />
-        <TextButton @click="reset">Reset</TextButton>
       </Panel>
     </main>
   </AppPage>
