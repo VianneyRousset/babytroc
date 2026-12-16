@@ -1,6 +1,8 @@
 import { defineStore } from "pinia";
 
 export const useLiveChatStore = defineStore("live-chat", () => {
+	const queryCache = useQueryCache();
+
 	// all the stored messages
 	const messages = ref(new Map<number, ChatMessage>());
 
@@ -12,6 +14,23 @@ export const useLiveChatStore = defineStore("live-chat", () => {
 	// add the given message to the collection of messages
 	function addMessage(message: ChatMessage) {
 		unref(messages).set(message.id, message);
+
+		switch (message.message_type) {
+			case ChatMessageType.loan_request_created:
+			case ChatMessageType.loan_request_accepted:
+			case ChatMessageType.loan_request_cancelled:
+			case ChatMessageType.loan_request_accepted:
+			case ChatMessageType.loan_request_rejected:
+			case ChatMessageType.loan_started:
+			case ChatMessageType.loan_ended:
+				queryCache.invalidateQueries({ key: ["me", "loans"] });
+				queryCache.invalidateQueries({ key: ["me", "borrowings"] });
+			case ChatMessageType.item_not_available:
+			case ChatMessageType.item_available:
+				queryCache.invalidateQueries({ key: ["item", message.item_id] });
+				queryCache.invalidateQueries({ key: ["me", "items", message.item_id] });
+				break;
+		}
 	}
 
 	// get all stored messages from the given chat ID
