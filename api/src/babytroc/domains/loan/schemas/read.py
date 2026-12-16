@@ -16,6 +16,7 @@ from .base import LoanBase, LoanRequestBase
 class LoanRequestRead(LoanRequestBase, ReadBase):
     id: int
     item: ItemPreviewRead
+    owner: UserPreviewRead
     borrower: UserPreviewRead
     chat_id: ChatId
     state: LoanRequestState

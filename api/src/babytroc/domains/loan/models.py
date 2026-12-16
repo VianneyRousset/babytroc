@@ -70,6 +70,10 @@ class LoanRequest(IntegerIdentifier, CreationDate, Base):
             borrower_id=self.borrower_id,
         )
 
+    @hybrid_property
+    def owner(self) -> "User":
+        return self.item.owner
+
     __table_args__ = (
         ExcludeConstraint(
             (item_id, "="),
