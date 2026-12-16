@@ -10,7 +10,6 @@ const props = withDefaults(
 	}>(),
 	{
 		chevron: false,
-		perspective: "borrower",
 	},
 );
 
