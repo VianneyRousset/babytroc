@@ -1,6 +1,6 @@
 {
 	"openapi": "3.1.0",
-	"info": { "title": "FastAPI", "version": "0.1.0" },
+	"info": { "title": "Babytroc", "version": "0.1.0" },
 	"paths": {
 		"/": {
 			"get": {
@@ -4222,6 +4222,131 @@
 				}
 			}
 		},
+		"/v1/moderation/reportings": {
+			"get": {
+				"summary": "List Items",
+				"description": "List moderation reportings.",
+				"operationId": "list_items_v1_moderation_reportings_get",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "mrid",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"anyOf": [{ "type": "integer" }, { "type": "null" }],
+							"title": "Mrid"
+						}
+					},
+					{
+						"name": "type",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{ "$ref": "#/components/schemas/ModerationReportingType" },
+								{ "type": "null" }
+							],
+							"title": "Filter by type of reporting"
+						}
+					},
+					{
+						"name": "treated",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"$ref": "#/components/schemas/ModerationReportingQueryTreated"
+								},
+								{ "type": "null" }
+							],
+							"title": "Filter by state of treatment of the reporting.",
+							"examples": ["y", "n", "a"],
+							"default": "n"
+						}
+					},
+					{
+						"name": "n",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "integer",
+							"maximum": 256,
+							"exclusiveMinimum": 0,
+							"title": "Limit results count",
+							"description": "Limit the number of results.",
+							"default": 64
+						},
+						"description": "Limit the number of results."
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/ModerationReportingRead"
+									},
+									"title": "Response List Items V1 Moderation Reportings Get"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/moderation/reportings/{moderation_reporting_id}": {
+			"get": {
+				"summary": "Get Item",
+				"description": "Get moderation reporting by id.",
+				"operationId": "get_item_v1_moderation_reportings__moderation_reporting_id__get",
+				"security": [{ "OAuth2PasswordBearer": [] }],
+				"parameters": [
+					{
+						"name": "moderation_reporting_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"minimum": 0,
+							"title": "The ID of the reporting."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ModerationReportingRead"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
 		"/v1/users/{user_id}/items": {
 			"get": {
 				"summary": "List Items Owned By User",
@@ -4735,10 +4860,7 @@
 					"id": { "type": "integer", "title": "Id" },
 					"chat_id": { "$ref": "#/components/schemas/ChatId" },
 					"message_type": { "$ref": "#/components/schemas/ChatMessageType" },
-					"sender_id": {
-						"anyOf": [{ "type": "integer" }, { "type": "null" }],
-						"title": "Sender Id"
-					},
+					"sender_id": { "type": "integer", "title": "Sender Id" },
 					"creation_date": {
 						"type": "string",
 						"format": "date-time",
@@ -5084,6 +5206,13 @@
 						"anyOf": [{ "type": "boolean" }, { "type": "null" }],
 						"title": "Blocked",
 						"default": false
+					},
+					"categories": {
+						"anyOf": [
+							{ "items": { "type": "string" }, "type": "array" },
+							{ "type": "null" }
+						],
+						"title": "Categories"
 					}
 				},
 				"additionalProperties": false,
@@ -5137,12 +5266,13 @@
 				"properties": {
 					"id": { "type": "integer", "title": "Id" },
 					"item": { "$ref": "#/components/schemas/ItemPreviewRead" },
+					"owner": { "$ref": "#/components/schemas/UserPreviewRead" },
 					"borrower": { "$ref": "#/components/schemas/UserPreviewRead" },
 					"chat_id": { "$ref": "#/components/schemas/ChatId" },
 					"state": { "$ref": "#/components/schemas/LoanRequestState" }
 				},
 				"type": "object",
-				"required": ["id", "item", "borrower", "chat_id", "state"],
+				"required": ["id", "item", "owner", "borrower", "chat_id", "state"],
 				"title": "LoanRequestRead"
 			},
 			"LoanRequestState": {
@@ -5182,6 +5312,54 @@
 				"type": "object",
 				"required": ["message", "context"],
 				"title": "ModerationReportingCreate"
+			},
+			"ModerationReportingQueryTreated": {
+				"type": "string",
+				"enum": ["y", "n", "a"],
+				"title": "ModerationReportingQueryTreated",
+				"x-enum-varnames": ["yes", "no", "all"]
+			},
+			"ModerationReportingRead": {
+				"properties": {
+					"id": { "type": "integer", "title": "Id" },
+					"description": { "type": "string", "title": "Description" },
+					"type": { "$ref": "#/components/schemas/ModerationReportingType" },
+					"reporter": { "$ref": "#/components/schemas/UserPreviewRead" },
+					"creation_date": {
+						"type": "string",
+						"format": "date-time",
+						"title": "Creation Date"
+					},
+					"saved_info": {
+						"additionalProperties": true,
+						"type": "object",
+						"title": "Saved Info"
+					},
+					"context": {
+						"additionalProperties": true,
+						"type": "object",
+						"title": "Context"
+					},
+					"treated": { "type": "boolean", "title": "Treated" }
+				},
+				"type": "object",
+				"required": [
+					"id",
+					"description",
+					"type",
+					"reporter",
+					"creation_date",
+					"saved_info",
+					"context",
+					"treated"
+				],
+				"title": "ModerationReportingRead"
+			},
+			"ModerationReportingType": {
+				"type": "integer",
+				"enum": [1, 2, 3],
+				"title": "ModerationReportingType",
+				"x-enum-varnames": ["user", "item", "chat"]
 			},
 			"MonthRange": { "type": "string", "title": "MonthRange" },
 			"PasswordResetRequest": {
