@@ -21,14 +21,14 @@ definePageMeta({
         </details>
 
         <details>
-          <summary>Babytroc est-il responsable si un objet pose problème&nbsp;?</summary>
-          <p>Non. Babytroc est un simple intermédiaire technique. L’état, la sécurité et la conformité des objets, ainsi que le déroulement du prêt, relèvent de la responsabilité du prêteur et de l’emprunteur. Babytroc ne garantit ni l’exactitude des annonces, ni l’identité ou le sérieux des membres.</p>
-        </details>
-
-        <details>
           <summary>Pourquoi babytroc ne contrôle pas les objets&nbsp;?</summary>
           <p>Parce que les objets passent directement de main en main, sans jamais transiter par la plateforme. C’est à vous de les inspecter avant de les utiliser, en particulier pour tout ce qui touche à la sécurité de votre enfant.</p>
           <p><b>Notre conseil:</b> faites un état des lieux, prenez quelques photos de l’objet au moment de la remise et du retour.</p>
+        </details>
+
+        <details>
+          <summary>Babytroc est-il responsable si un objet pose problème&nbsp;?</summary>
+          <p>Non. Babytroc est un simple intermédiaire technique. L’état, la sécurité et la conformité des objets, ainsi que le déroulement du prêt, relèvent de la responsabilité du prêteur et de l’emprunteur. Babytroc ne garantit ni l’exactitude des annonces, ni l’identité ou le sérieux des membres.</p>
         </details>
 
         <details>
@@ -48,18 +48,17 @@ definePageMeta({
         <details>
           <summary>Avec qui est-ce que je conclus le prêt&nbsp;?</summary>
           <p>Avec l’autre membre concerné par le prêt. En droit suisse, prêter un objet gratuitement est un «&nbsp;prêt à usage&nbsp;» (art.&nbsp;305 et suivants du Code des obligations). Le prêt existe dès que l’objet est remis, même en l’absence de toute preuve écrite ou signature.</p>
-          <p><b>Notre conseil:</b> noter les coordonnées exactes du prêteur ou de l’emprunter (nom, prénom, adresse), ainsi que son numéro de téléphone, afin de vous assurer que vous avez d’autres moyens de communication que la plateforme babytroc.ch.</p>
+          <p><b>Notre conseil:</b> noter les coordonnées exactes du prêteur ou de l’emprunteur (nom, prénom, adresse), ainsi que son numéro de téléphone, afin de vous assurer que vous avez d’autres moyens de communication que la plateforme babytroc.ch.</p>
         </details>
 
         <details>
           <summary>Le prêt est-il vraiment gratuit&nbsp;?</summary>
           <p>Oui. Aucune somme ne peut être demandée pour l’usage d’un objet, ni location déguisée («&nbsp;participation aux frais&nbsp;»), ni caution. Aucun frais n’est appliqué pour publier une annonce.</p>
-          <p><b>Notre conseil:</b> ne prêtez pas d’objets fragiles, de grande valeur ou auxquels vous tenez particulièrement.</p>
         </details>
 
         <details>
           <summary>Puis-je utiliser babytroc pour vendre ou louer&nbsp;?</summary>
-          <p>Non, babytroc est réservés aux prêts gratuits entre particuliers. Sont interdits : la vente, la location, l’échange contre paiement, la publicité et les comptes de professionnels (magasins, loueurs, crèches qui équipent leurs structures).</p>
+          <p>Non, babytroc est réservé aux prêts gratuits entre particuliers. Sont interdits : la vente, la location, l’échange contre paiement, la publicité et les comptes de professionnels (magasins, loueurs, crèches qui équipent leurs structures).</p>
         </details>
 
         <details>
@@ -76,7 +75,7 @@ definePageMeta({
           <summary>Que doit faire le prêteur&nbsp;?</summary>
           <ul>
             <li>Décrire l’objet honnêtement: défauts, pièces manquantes, âge, historique (ancienneté ou réparation)</li>
-            <li>Publiez des photos authentiques de l’objet (pas de photos de catalogue). Ne publiez jamais de photos montrant le visage d’enfants. Montrez le minimum nécessaire de votre intérieur.</li>
+            <li>Publiez des photos authentiques de l’objet (pas de photos de catalogue). Ne publiez jamais de photos d’enfants. Montrez le minimum nécessaire de votre intérieur.</li>
             <li>Signaler tout défaut connu qui pourrait mettre un enfant en danger.</li>
             <li>Si disponible et utile, fournir la notice d’utilisation</li>
           </ul>
@@ -112,10 +111,10 @@ definePageMeta({
             <li>Les sièges auto ayant subi un accident, trop anciens (la législation fixe un délai de 7&nbsp;ans dès la date de fabrication inscrite sur le siège auto) ou non-réglementaires en Suisse (mention ECE&nbsp;R44 ou ECE&nbsp;R129 / «&nbsp;i-Size&nbsp;»).</li>
             <li>Les casques de ski ou de vélo, pour raisons de sécurité.</li>
             <li>Les objets ayant fait l’objet d’un rappel par le fabricant ou des autorités.</li>
-            <li>Les petits objets d’hygiène personnelle ou d’alimentation (tétines, biberons, téterelle, thermomètres, cuillères).</li>
+            <li>Les petits objets d’hygiène personnelle ou d’alimentation (tétines, biberons, téterelles, thermomètres, cuillères).</li>
             <li>Les habits quotidiens et maillots de bain (sont admis les combinaisons d’hiver, gigoteuses, autres vêtements fonctionnels).</li>
             <li>Les tire-laits pour raisons d’hygiène.</li>
-            <li>Les dispositifs médicaux soumis à réglementation</li>
+            <li>Les dispositifs médicaux soumis à réglementation.</li>
             <li>Tout ce qui n’est pas du matériel de puériculture.</li>
           </ul>
         </details>
@@ -131,7 +130,7 @@ definePageMeta({
 
         <details>
           <summary>Comment contacter un prêteur&nbsp;?</summary>
-          <p>Allez sur la page de l’objet qui vous intéresse, puis utilisez le bouton de contact pour envoyer un message au prêteur via notre messagerie intégrée.</p>
+          <p>Allez sur la page de l’objet qui vous intéresse, puis utilisez le bouton «&nbsp;Demander&nbsp;» pour envoyer un message au prêteur via notre messagerie intégrée.</p>
         </details>
 
         <details>
@@ -146,11 +145,12 @@ definePageMeta({
         <details>
           <summary>L’objet m’est rendu abîmé, que faire&nbsp;?</summary>
           <ol>
-            <li>Prenez des photos et écrivez à l’emprunteur dans la messagerie, en restant factuel</li>
+            <li>Prenez des photos et écrivez à l’emprunteur dans la messagerie, en restant factuel.</li>
             <li>Cherchez un accord: réparation, remplacement ou dédommagement.</li>
-            <li>L’usure normale n’est pas un dommage. L’emprunter répond des dégâts causés par un usage anormal ou négligent.</li>
+            <li>L’usure normale n’est pas un dommage. L’emprunteur répond des dégâts causés par un usage anormal ou négligent.</li>
             <li>Votre assurance responsabilité civile&nbsp;(RC) privée, ou celle de l’emprunteur, peut souvent couvrir le dommage. Renseignez-vous quant aux «&nbsp;objets confiés&nbsp;» ou «&nbsp;dommages matériels à des tiers&nbsp;» auprès de vos assurances respectives.</li>
           </ol>
+          <p><b>Notre conseil:</b> ne prêtez pas d’objets fragiles, de grande valeur ou auxquels vous tenez particulièrement.</p>
         </details>
 
         <details>
@@ -158,9 +158,9 @@ definePageMeta({
           <ol>
             <li>Relancez par la messagerie, en rappelant la date convenue.</li>
             <li>Sans réponse après quelques jours, signalez le membre à babytroc. Nous pouvons contacter la personne par email ou suspendre son compte.</li>
-            <li>Pour récupérer l’objet ou sa valeur, la démarche se fait entre vous, au besoin devant l’autorité de conciliation de votre commune ou par une plainte pénale (abus de confiance). Babytroc ne peut pas le faire à votre place.</li>
+            <li>Pour récupérer l’objet ou sa valeur, la démarche se fait entre vous, au besoin devant l’autorité de conciliation de votre commune ou par une plainte pénale. Babytroc ne peut pas le faire à votre place.</li>
           </ol>
-          <p><b>Notre conseil:</b> au moment du prêt, notez les coordonnées exactes du prêteur ou de l’emprunter (nom, prénom, adresse), ainsi que son numéro de téléphone, afin d’avoir d’autres moyens de communication que la plateforme babytroc.</p>
+          <p><b>Notre conseil:</b> au moment du prêt, notez les coordonnées exactes du prêteur ou de l’emprunteur (nom, prénom, adresse), ainsi que son numéro de téléphone, afin d’avoir d’autres moyens de communication que la plateforme babytroc.</p>
         </details>
 
         <details>
