@@ -104,7 +104,7 @@ class Loan(IntegerIdentifier, CreationDate, Base):
         Integer,
         ForeignKey(
             "user.id",
-            ondelete="RESTRICT",
+            ondelete="CASCADE",
             onupdate="CASCADE",
         ),
     )

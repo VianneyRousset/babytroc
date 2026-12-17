@@ -78,7 +78,7 @@ def create_loan_table():
             ["borrower_id"],
             ["user.id"],
             onupdate="CASCADE",
-            ondelete="RESTRICT",
+            ondelete="CASCADE",
         ),
         sa.ForeignKeyConstraint(
             ["item_id"],
