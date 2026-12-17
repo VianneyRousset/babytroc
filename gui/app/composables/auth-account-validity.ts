@@ -5,7 +5,7 @@ export function useAccountNameValidity(
 	touched?: Ref<boolean>,
 ) {
 	// delayed propagation of the name
-	const { value: throttledName } = useThrottle(name, 1000);
+	const { value: throttledName } = useThrottle(name, 600);
 
 	// retrieve user name avability from API
 	const {
@@ -39,7 +39,7 @@ export function useAccountEmailValidity(
 	touched?: Ref<boolean>,
 ) {
 	// delayed propagation of the email
-	const { value: throttledEmail } = useThrottle(email, 1000);
+	const { value: throttledEmail } = useThrottle(email, 600);
 
 	// retrieve user email avability from API
 	const {

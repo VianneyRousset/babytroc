@@ -18,7 +18,7 @@ const router = useRouter();
 
 watch(loggedIn, (state) => {
 	if (state !== true) return;
-  router.replace({ path: '/me' })
+	router.replace({ path: "/me" });
 	setTimeout(() => navigateTo("/me/account"), 1200);
 });
 
