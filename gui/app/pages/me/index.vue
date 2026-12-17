@@ -17,6 +17,8 @@ definePageMeta({
 	layout: "me",
 });
 
+const device = useDevice();
+
 // auth session
 const { loggedIn } = useAuth();
 
@@ -28,6 +30,7 @@ type SlabData = {
 
 type SectionData = {
 	title: string;
+	mobileOnly?: boolean;
 	logged?: boolean;
 	slabs: Array<SlabData>;
 };
@@ -37,6 +40,7 @@ const sections = computed<Array<SectionData>>(() =>
 		{
 			title: "Mes activités",
 			logged: true,
+			mobileOnly: true,
 			slabs: [
 				{ icon: Package, target: "/me/items", text: "Mes objets" },
 				{ icon: Gift, target: "/me/loans", text: "Mes prêts" },
@@ -67,7 +71,11 @@ const sections = computed<Array<SectionData>>(() =>
 				{ icon: AtSign, target: "/me/contact", text: "Contact" },
 			],
 		},
-	].filter((sec) => sec.logged == null || unref(loggedIn) === sec.logged),
+	].filter(
+		(sec) =>
+			(sec.logged == null || unref(loggedIn) === sec.logged) &&
+			(!sec.mobileOnly || device.isMobile),
+	),
 );
 </script>
 

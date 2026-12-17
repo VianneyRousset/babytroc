@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Box, LogIn, LogOut, Settings } from "@lucide/vue";
+import { Box, Gift, LogIn, LogOut, Settings, Timer } from "@lucide/vue";
 
 const props = withDefaults(
 	defineProps<{
@@ -50,6 +50,20 @@ const open = ref(false);
       target="/me/items"
     >
       Mes Objets
+    </DropdownItem>
+    <DropdownItem
+      v-if="loggedIn === true"
+      :icon="Gift"
+      target="/me/loans"
+    >
+      Mes prêts
+    </DropdownItem>
+    <DropdownItem
+      v-if="loggedIn === true"
+      :icon="Timer"
+      target="/me/borrowings"
+    >
+      Mes emprunts
     </DropdownItem>
     <DropdownItem
       :icon="Settings"
