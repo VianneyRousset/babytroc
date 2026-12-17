@@ -43,7 +43,7 @@ useHead({
 const el = useTemplateRef<CapWidgetElement>("el");
 
 watchEffect(() => {
-	token.value = (unref(disabled) || !unref(configured)) ? "" : unref(_token);
+	token.value = unref(disabled) || !unref(configured) ? "" : unref(_token);
 });
 
 function onSolve(event: Event) {

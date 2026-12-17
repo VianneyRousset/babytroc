@@ -22,13 +22,13 @@ export function defineValidityFunction<T>(
 		// throttled touched
 		const { value: touched } = useThrottle(
 			useTouched<T>(value, options?.initialValue, options?.compare),
-			options?.throttle ?? 1000,
+			options?.throttle ?? 600,
 		);
 
 		// throttled value
 		const { value: throttledValue, synced } = useThrottle(
 			value,
-			options?.throttle ?? 1000,
+			options?.throttle ?? 600,
 		);
 
 		// sync with the given touched value if given
