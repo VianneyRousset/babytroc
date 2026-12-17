@@ -14,16 +14,16 @@ const {
 const error = ref<boolean>(false);
 const { loggedIn } = useAuth();
 const { $api } = useNuxtApp();
+const router = useRouter();
 
 watch(loggedIn, (state) => {
 	if (state !== true) return;
-
+  router.replace({ path: '/me' })
 	setTimeout(() => navigateTo("/me/account"), 1200);
 });
 
 // resend validation email if specified
 const route = useRoute();
-const router = useRouter();
 if (route.query.sendEmail !== undefined) {
 	resendValidationEmail();
 	router.replace({ query: {} });
