@@ -108,7 +108,7 @@ function resetForNewMessage() {
           Une question, un problème ou une suggestion&nbsp;? Contactez-nous&nbsp;!
         </p>
         <p>
-          Email&nbsp;: <a href="mailto:contact@babytroc.ch">contact@babytroc.ch</a>
+          Email&nbsp;: <NuxtLink to="mailto:contact@babytroc.ch">contact@babytroc.ch</NuxtLink>
         </p>
       </section>
 

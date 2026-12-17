@@ -33,7 +33,7 @@ definePageMeta({
 
         <details>
           <summary>Est-ce que babytroc peut intervenir en cas de litige&nbsp;?</summary>
-          <p>Nous pouvons suspendre un compte qui ne respecte pas les règles, mais nous ne sommes ni arbitre, ni assurance. Un désaccord se règle entre les deux personnes concernées (voir <a href="#damaged-lost-items">Objet abîmé, perdu ou non rendu</a>).</p>
+          <p>Nous pouvons suspendre un compte qui ne respecte pas les règles, mais nous ne sommes ni arbitre, ni assurance. Un désaccord se règle entre les deux personnes concernées (voir <NuxtLink to="#damaged-lost-items">Objet abîmé, perdu ou non rendu</NuxtLink>).</p>
         </details>
 
       </section>
@@ -126,7 +126,7 @@ definePageMeta({
 
         <details>
           <summary>Comment est créé mon compte&nbsp;?</summary>
-          <p>Suivez les instructions depuis <a :href="`/me/account/new`">la page de connexion</a> pour créer votre compte. Vous aurez besoin d'une adresse email valide.</p>
+          <p>Suivez les instructions depuis <NuxtLink to="/me/account/new">la page de connexion</NuxtLink> pour créer votre compte. Vous aurez besoin d'une adresse email valide.</p>
         </details>
 
         <details>
@@ -136,7 +136,7 @@ definePageMeta({
 
         <details>
           <summary>Quelles données collectez-vous&nbsp;?</summary>
-          <p>Nous prenons la protection de vos données très au sérieux. Nous collectons le strict nécessaire pour les besoins de la plateforme (gestion du compte, communication entre utilisateurs et amélioration du service). Consultez notre page <a href="/me/politics#privacy">Politique de confidentialité</a> pour plus d’informations.</p>
+          <p>Nous prenons la protection de vos données très au sérieux. Nous collectons le strict nécessaire pour les besoins de la plateforme (gestion du compte, communication entre utilisateurs et amélioration du service). Consultez notre page <NuxtLink to="/me/politics#privacy">Politique de confidentialité</NuxtLink> pour plus d’informations.</p>
         </details>
 
         </section>
@@ -180,7 +180,7 @@ definePageMeta({
 
         <details>
           <summary>Que puis-je signaler&nbsp;?</summary>
-          <p>Une annonce d’objet interdit ou dangereux (voir <a href="#item-safety">sécurité des objets</a>), une demande d’argent, un objet non rendu, un message insultant ou insistant, un faux profil, une tentative d’arnaque, ou tout comportement inquiétant envers des enfants. </p>
+          <p>Une annonce d’objet interdit ou dangereux (voir <NuxtLink to="#item-safety">sécurité des objets</NuxtLink>), une demande d’argent, un objet non rendu, un message insultant ou insistant, un faux profil, une tentative d’arnaque, ou tout comportement inquiétant envers des enfants. </p>
         </details>
 
         <details>

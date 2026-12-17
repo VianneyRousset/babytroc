@@ -229,7 +229,7 @@ function onclick() {
 
     <div class="checkbox">
       <input v-model="acceptedTerms" type="checkbox" id="terms-of-use" name="terms-of-use" />
-      <label for="term-of-use">J'ai lu et accepté les <a href="/me/politics#terms-of-use" target="_blank" rel="noopener">conditions d'utilisation</a></label>
+      <label for="term-of-use">J'ai lu et accepté les <NuxtLink to="/me/politics#terms-of-use" target="_blank" rel="noopener">conditions d'utilisation</NuxtLink></label>
     </div>
 
     <TextButton
