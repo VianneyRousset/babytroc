@@ -42,9 +42,9 @@ definePageMeta({
 
       <section>
         <h2>Nos valeurs</h2>
-        <p><b>Confiance</b> Babytroc souhaite créer une communauté fondée sur la confiance entre parents.</p>
-        <p><b>Durabilité:</b> babytroc permet de donner une seconde vie aux objets, plutôt que d’acheter du neuf</p>
-        <p><b>Communauté:</b> Babytroc connecte les familles à l’échelle local et renforce les liens de voisinage.</p>
+        <p><b>Confiance:</b> Babytroc souhaite créer une communauté fondée sur la confiance entre parents.</p>
+        <p><b>Durabilité:</b> Babytroc permet de donner une seconde vie aux objets, plutôt que d’acheter du neuf.</p>
+        <p><b>Communauté:</b> Babytroc connecte les familles à l’échelle locale et renforce les liens de voisinage.</p>
       </section>
     </main>
   </AppPage>
