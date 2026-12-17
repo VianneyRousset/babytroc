@@ -17,11 +17,11 @@ const tabs = computed<Array<ClassSpecifications>>(() => {
 	if (unref(loggedIn) === true)
 		return [
 			{ section: "explore", name: "Explorer" },
-			{ section: "saved", name: "Favorits" },
+			{ section: "saved", name: "Favoris" },
 			{ section: "chats", name: "Chats", badge: unref(hot) },
 			{
 				section: "newitem",
-				name: "Partager un objet",
+				name: "Ajouter un objet",
 				target: "/me/items/new",
 				class: { highlight: true },
 			},

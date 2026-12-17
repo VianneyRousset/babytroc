@@ -54,8 +54,8 @@ async function end() {
         :stroke-width="1"
       />
       <div>
-        <b>{{ chat.borrower.name }}</b> a accepté de vous prêter de l'objet <b>{{ chat.item.name }}</b> vous a-t'il
-        bien rendu l'objet <b>{{ chat.item.name }}</b> ? Une fois confirmé, l'emprunt sera officiellement terminé.
+        Est-ce que <b>{{ chat.borrower.name }}</b> vous a bien rendu l''objet <b>{{ chat.item.name }}</b> ?
+        Une fois confirmé, l'emprunt sera officiellement terminé.
       </div>
       <template #actions>
         <TextButton

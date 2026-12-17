@@ -123,7 +123,7 @@ tryOnUnmounted(stop);
       class="forgotten-password"
       to="/me/account/forgotten-password"
     >
-      Mot de pass oublié
+      Mot de passe oublié
     </NuxtLink>
     <div class="hr-container">
       <hr>

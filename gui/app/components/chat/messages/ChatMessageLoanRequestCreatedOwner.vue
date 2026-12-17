@@ -110,7 +110,8 @@ async function accept() {
       />
       <div>
         Êtes-vous sûr d'accepter de prêter l'objet <b>{{ chat.item.name }}</b> ?<br>La prochaine étape sera de
-        rencontrer <b>{{ chat.borrower.name }}</b> pour lui transporter l'objet.
+        rencontrer <b>{{ chat.borrower.name }}</b> pour lui transmettre l'objet. N'oubliez pas de fixer une
+        date de fin !
       </div>
       <template #actions>
         <TextButton

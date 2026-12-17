@@ -68,7 +68,7 @@ async function submitSave() {
 		$toast.error("Échec de l'enregistrement de l'objet");
 		throw err;
 	});
-	$toast.success("Objet enregistré dans vos favorits", {
+	$toast.success("Objet enregistré dans vos favoris", {
 		icon: () => h(HeartPlus),
 	});
 }
@@ -78,7 +78,7 @@ async function submitUnsave() {
 		$toast.error("Échec de l'oubli de l'objet");
 		throw err;
 	});
-	$toast.success("Objet enlevé de vos favorits", {
+	$toast.success("Objet enlevé de vos favoris", {
 		icon: () => h(HeartMinus),
 	});
 }

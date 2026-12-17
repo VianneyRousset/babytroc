@@ -18,7 +18,7 @@ type ClassSpecifications = {
 
 const tabs = computed<Array<ClassSpecifications>>(() => [
 	{ section: "explore", name: "Explorer", icon: Search },
-	{ section: "saved", name: "Favorits", icon: Heart },
+	{ section: "saved", name: "Favoris", icon: Heart },
 	{ section: "newitem", target: "/me/items/new", icon: Plus, iconSize: 53 },
 	{ section: "chats", icon: MessageSquare, name: "Chats", badge: unref(hot) },
 	{ section: "me", icon: UserRound, name: "Moi" },

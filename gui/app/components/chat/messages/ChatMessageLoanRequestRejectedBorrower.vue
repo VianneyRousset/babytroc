@@ -18,6 +18,6 @@ const { me, chat, message } = toRefs(props);
       :size="24"
       :stroke-width="1.33"
     />
-    <div><b>{{ chat.owner.name }}</b> a refusé de vous prêter de l'objet <b>{{ chat.item.name }}</b></div>
+    <div><b>{{ chat.owner.name }}</b> a refusé de vous prêter l'objet <b>{{ chat.item.name }}</b></div>
   </ChatMessage>
 </template>
