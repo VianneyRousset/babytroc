@@ -43,6 +43,7 @@ definePageMeta({
         <details>
           <summary>Comment emprunter un objet&nbsp;?</summary>
           <p>Créez un compte, publiez les objets que vous souhaitez prêter, et parcourez les annonces pour trouver ce dont vous avez besoin. Contactez le prêteur via la messagerie intégrée pour organiser l'emprunt.</p>
+          <p><b>Notre conseil: </b>Ne donnez votre adresse qu’une fois le rendez-vous fixé ou retrouvez-vous dans un lieu public. Ne communiquez jamais de mot de passe ou de coordonnées bancaires.</p>
         </details>
 
         <details>
