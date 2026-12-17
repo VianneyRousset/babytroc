@@ -36,7 +36,7 @@ async function execute() {
       :size="24"
       :stroke-width="1.33"
     />
-    <div><b>{{ chat.owner.name }}</b> a accepté de vous prêter de l'objet <b>{{ chat.item.name }}</b></div>
+    <div><b>{{ chat.owner.name }}</b> a accepté de vous prêter l'objet <b>{{ chat.item.name }}</b></div>
     <template
       v-if="loanRequest?.state === LoanRequestState.accepted"
       #buttons

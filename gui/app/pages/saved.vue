@@ -17,7 +17,7 @@ const { items, error, isLoading, loadMore } = useSavedItems();
   >
     <!-- Header bar (mobile only) -->
     <template #mobile-header-bar>
-      <h1>Mes Favorits</h1>
+      <h1>Mes Favoris</h1>
     </template>
 
     <!-- Header (desktop only) -->
