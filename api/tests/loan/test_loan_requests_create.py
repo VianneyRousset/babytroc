@@ -3,7 +3,6 @@ from fastapi import status
 from httpx import AsyncClient
 
 from babytroc.domains.item.schemas.read import ItemRead
-from babytroc.domains.loan.schemas.read import LoanRead
 
 
 @pytest.mark.usefixtures("items")
@@ -145,7 +144,7 @@ class TestLoanRequestCreateInvalidRequestOwnItem:
 class TestLoanRequestCreateInvalidRequestBorrowed:
     """Check that a client cannot request an item currently borrowed by the latter."""
 
-    async def test_cannot_request_own_item(
+    async def test_cannot_request_borrowed_item(
         self,
         alice_new_item: ItemRead,
         alice_client: AsyncClient,
@@ -168,4 +167,4 @@ class TestLoanRequestCreateInvalidRequestBorrowed:
 
         # now bob should'nt be able to request the item he just borrowed
         resp = await bob_client.post(f"/api/v1/items/{alice_new_item.id}/request")
-        assert not resp.is_success
+        assert resp.status_code == status.HTTP_409_CONFLICT

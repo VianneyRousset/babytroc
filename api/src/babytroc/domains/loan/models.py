@@ -4,6 +4,7 @@ from sqlalchemy import (
     Enum,
     ForeignKey,
     Integer,
+    func,
     text,
 )
 from sqlalchemy.dialects.postgresql import (
@@ -157,6 +158,10 @@ class Loan(IntegerIdentifier, CreationDate, Base):
     @hybrid_property
     def active(self) -> bool:
         return self.during.upper is None
+
+    @active.inplace.expression
+    def _active(cls):  # noqa: N805
+        return func.upper(Loan.during).is_(None)
 
     __table_args__ = (
         ExcludeConstraint(

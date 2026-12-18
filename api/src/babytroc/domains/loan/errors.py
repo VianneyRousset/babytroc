@@ -15,7 +15,6 @@ class LoanError(ApiError):
     """Exception related to a loan."""
 
 
-
 class LoanNotFoundError(LoanError, NotFoundError):
     """Exception raised when a loan is not found."""
 
@@ -35,7 +34,6 @@ class LoanAlreadyInactiveError(LoanError, ConflictError):
 
 class LoanRequestError(ApiError):
     """Exception related to a loan request."""
-
 
 
 class LoanRequestNotFoundError(LoanRequestError, NotFoundError):
@@ -87,4 +85,12 @@ class LoanRequestOwnItemError(LoanRequestError, BadRequestError):
         super().__init__(
             "Cannot add loan request where the borrower is also the owner "
             f"(item {item_id})."
+        )
+
+
+class LoanRequestBorrowedItemError(LoanRequestError, ConflictError):
+    def __init__(self, loan_id: int | set[int]):
+        super().__init__(
+            "Cannot add loan request where the borrower is also already borrowing "
+            f"the item (loan {loan_id})."
         )

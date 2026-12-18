@@ -2,7 +2,7 @@ from collections.abc import Iterable
 from itertools import repeat
 from typing import cast
 
-from sqlalchemy import ColumnClause, insert, select, values
+from sqlalchemy import ColumnClause, insert, select, tuple_, values
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,12 +11,15 @@ from babytroc.domains.item.services import get_many_items
 from babytroc.domains.loan.enums import LoanRequestState
 from babytroc.domains.loan.errors import (
     LoanRequestAlreadyExistsError,
+    LoanRequestBorrowedItemError,
     LoanRequestOwnItemError,
 )
 from babytroc.domains.loan.events import LoanRequestCreated
-from babytroc.domains.loan.models import LoanRequest
+from babytroc.domains.loan.models import Loan, LoanRequest
 from babytroc.domains.loan.schemas.base import ItemBorrowerId
-from babytroc.domains.loan.schemas.query import LoanRequestReadQueryFilter
+from babytroc.domains.loan.schemas.query import (
+    LoanRequestReadQueryFilter,
+)
 from babytroc.domains.loan.schemas.read import LoanRequestRead
 from babytroc.domains.loan.services.request.read import list_loan_requests
 from babytroc.infrastructure.events import emit
@@ -66,15 +69,22 @@ async def create_many_loan_requests(
     ).data([(req.item_id, req.borrower_id) for req in loan_requests])
 
     # insert loan request while preventing the borrower to be the owner of the object
-    # (implemented using from_select where the source item owner must be different
-    # than the borrower)
+    # or to be already borrowing the item (implemented using from_select where
+    # the source item owner and the item active borrower must be different than the
+    # user making the request)
     stmt = (
         insert(LoanRequest)
         .from_select(
             [LoanRequest.item_id, LoanRequest.borrower_id],  # type: ignore[list-item]
             select(data.c.item_id, data.c.borrower_id)
             .join(Item, Item.id == data.c.item_id)
-            .where(Item.owner_id != data.c.borrower_id),
+            .outerjoin(
+                Loan,
+                (Loan.item_id == data.c.item_id)
+                & (Loan.borrower_id == data.c.borrower_id),
+            )
+            .where(Item.owner_id != data.c.borrower_id)
+            .where(Loan.id.is_(None) | ~Loan.active),
         )
         .returning(LoanRequest)
     )
@@ -86,7 +96,7 @@ async def create_many_loan_requests(
 
     # integrity error can be raise:
     # 1. if the borrower does not exist
-    # 2. the item does not exist TODO
+    # 2. if the item does not exist
     # 3. if the loan requests aleady exists
     except IntegrityError as error:
         from babytroc.domains.user.services import get_many_users
@@ -131,7 +141,9 @@ async def create_many_loan_requests(
 
     # if not all items created a loan request, it means either:
     # 1. the item is owned by the borrower
-    # 2. unexpected error
+    # 2. the borrower owns the item
+    # 3. the borrower is already borrowing the item
+    # 4. unexpected error
     if len(inserted_loan_requests) != len(loan_requests):
         # find missing (item_id, borrower_id)
         missing_loan_requests = loan_requests - {
@@ -142,7 +154,7 @@ async def create_many_loan_requests(
             for req in inserted_loan_requests
         }
 
-        # raise ItemNotFoundError if the item does not exist
+        # 1. raise ItemNotFoundError if the item does not exist
         items = {
             item.id: item
             for item in await get_many_items(
@@ -151,7 +163,7 @@ async def create_many_loan_requests(
             )
         }
 
-        # raise LoanRequestOwnItemError if the item is owned by the borrower (3.)
+        # 2. raise LoanRequestOwnItemError if the item is owned by the borrower
         if item_ids_owned_by_borrower := {
             req.item_id
             for req in missing_loan_requests
@@ -159,7 +171,29 @@ async def create_many_loan_requests(
         }:
             raise LoanRequestOwnItemError(item_ids_owned_by_borrower)
 
-        # unexpected error (2.)
+        # 3. the borrower is already borrowing the item
+        active_loan_ids_from_borrower = (
+            (
+                await db.execute(
+                    select(Loan.id)
+                    .where(
+                        tuple_(Loan.item_id, Loan.borrower_id).in_(
+                            [
+                                (req.item_id, req.borrower_id)
+                                for req in missing_loan_requests
+                            ]
+                        )
+                    )
+                    .where(Loan.active)
+                )
+            )
+            .unique()
+            .scalar()
+        )
+        if active_loan_ids_from_borrower:
+            raise LoanRequestBorrowedItemError(active_loan_ids_from_borrower)
+
+        # 4. unexpected error
         msg = (
             "The number of created loan requests does not match the number of given "
             "item ids. The reason is unexpected."
