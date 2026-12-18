@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from sqlalchemy import func, tuple_
+from sqlalchemy import tuple_
 
 from babytroc.domains.item.models import Item
 from babytroc.domains.loan.enums import LoanRequestState
@@ -134,11 +134,10 @@ class LoanQueryFilterItem(QueryFilter):
     item_id: int | None = None
 
     def _filter(self, stmt: StatementT) -> StatementT:
-        return super()._filter(
-            stmt.where(Loan.item_id == self.item_id)
-            if self.item_id is not None
-            else stmt
-        )
+        if self.item_id is None:
+            return super()._filter(stmt)
+
+        return super()._filter(stmt.where(Loan.item_id == self.item_id))
 
 
 class LoanQueryFilterActivity(QueryFilter):
@@ -148,11 +147,7 @@ class LoanQueryFilterActivity(QueryFilter):
 
     def _filter(self, stmt: StatementT) -> StatementT:
         if self.active is not None:
-            stmt = (
-                stmt.where(func.upper_inf(Loan.during))
-                if self.active
-                else stmt.where(func.upper(Loan.during).is_not(None))
-            )
+            stmt = stmt.where(Loan.active if self.active else ~Loan.active)
 
         return super()._filter(stmt)
 
